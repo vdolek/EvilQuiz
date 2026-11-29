@@ -1,0 +1,19 @@
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db, type Answer } from '@/data/db';
+
+/** Stores answers given at one moment. */
+export async function addAnswers(answers: Omit<Answer, 'id' | 'answeredAt'>[]) {
+  const answeredAt = Date.now();
+  await db.answers.bulkAdd(answers.map((answer) => ({ ...answer, answeredAt })));
+}
+
+/** The last answer to each answered question, by question id; undefined while loading. */
+export function useLastAnswers() {
+  return useLiveQuery(async () => {
+    const last = new Map<string, Answer>();
+    for (const answer of await db.answers.orderBy('answeredAt').toArray()) {
+      last.set(answer.questionId, answer);
+    }
+    return last;
+  });
+}
