@@ -14,8 +14,10 @@ import { EqListItem } from '@/components/eq/EqListItem';
 import { EqPageHeader } from '@/components/eq/EqPageHeader';
 import { EqSearchField } from '@/components/eq/EqSearchField';
 import { EqSelect } from '@/components/eq/EqSelect';
+import { EqStatus } from '@/components/eq/EqStatus';
 import { categories, categoryById, comments, questions, testName, tests } from '@/content/content';
 import { fold } from '@/content/search';
+import { useLastAnswers } from '@/data/answers';
 
 const pageSize = 50;
 const plural = new Intl.PluralRules('cs');
@@ -32,6 +34,11 @@ const entries = questions
 const categoryCounts = new Map(
   categories.map((category) => [category.id, questions.filter((question) => question.category === category.id).length]),
 );
+const states = [
+  { value: 'nezodpovezene', label: 'Nezodpovězené', result: 'none' },
+  { value: 'spravne', label: 'Naposledy správně', result: 'right' },
+  { value: 'spatne', label: 'Naposledy špatně', result: 'wrong' },
+] as const;
 const testOptions = [
   { value: '', label: 'Všechny testy' },
   ...tests.toSorted((a, b) => b.id.localeCompare(a.id)).map((test) => ({ value: test.id, label: testName(test.id) })),
@@ -40,6 +47,7 @@ const testOptions = [
 export function QuestionsPage() {
   const [params, setParams] = useSearchParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const last = useLastAnswers();
 
   const query = params.get('q') ?? '';
   const words = fold(query)
@@ -47,11 +55,17 @@ export function QuestionsPage() {
     .filter((word) => word !== '');
   const selected = categories.filter((category) => params.getAll('kategorie').includes(category.id));
   const test = tests.find((candidate) => candidate.id === params.get('test'));
+  const state = states.find((candidate) => candidate.value === params.get('stav'));
   const warnedOnly = params.has('pozor');
   const shown = Math.max(pageSize, Number(params.get('pocet')) || 0);
 
+  const resultOf = (id: string) => {
+    const correct = last?.get(id)?.correct;
+    return correct === undefined ? 'none' : correct ? 'right' : 'wrong';
+  };
   const found = entries.filter(
     (entry) =>
+      (state === undefined || resultOf(entry.question.id) === state.result) &&
       (selected.length === 0 || selected.some((category) => category.id === entry.question.category)) &&
       (test === undefined || entry.question.occurrences.some((occurrence) => occurrence.test === test.id)) &&
       (!warnedOnly || entry.warned) &&
@@ -85,6 +99,16 @@ export function QuestionsPage() {
             label: testName(test.id),
             remove: (next: URLSearchParams) => {
               next.delete('test');
+            },
+          },
+        ]),
+    ...(state === undefined
+      ? []
+      : [
+          {
+            label: state.label,
+            remove: (next: URLSearchParams) => {
+              next.delete('stav');
             },
           },
         ]),
@@ -194,7 +218,26 @@ export function QuestionsPage() {
                 });
               }}
             />
-            {/* The answer status filters come with the answer history. */}
+            <EqFieldset legend="Můj stav">
+              {[{ value: '', label: 'Vše' }, ...states].map((option) => (
+                <EqCheckbox
+                  key={option.value}
+                  type="radio"
+                  name="stav"
+                  label={option.label}
+                  checked={(state?.value ?? '') === option.value}
+                  onChange={() => {
+                    change((next) => {
+                      if (option.value === '') {
+                        next.delete('stav');
+                      } else {
+                        next.set('stav', option.value);
+                      }
+                    });
+                  }}
+                />
+              ))}
+            </EqFieldset>
             <EqCheckbox
               label="Jen s upozorněním Pozor"
               checked={warnedOnly}
@@ -259,6 +302,7 @@ export function QuestionsPage() {
                   key={question.id}
                   to={`/otazky/${question.id}`}
                   state={{ back: true }}
+                  status={<EqStatus result={resultOf(question.id)} />}
                   meta={
                     <EqChipRow>
                       <EqChip short={category.short}>{category.name}</EqChip>
