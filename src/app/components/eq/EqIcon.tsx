@@ -57,9 +57,9 @@ export type EqIconName = keyof typeof shapes;
 
 /**
  * `tab` is the navigation size: large in the mobile tab bar, smaller in the desktop header.
- * `verdict` grows on desktop. `compact` sits in a compact button: small on mobile, medium on desktop.
+ * `compact` sits in a compact button: small on mobile, medium on desktop.
  */
-export type EqIconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'tab' | 'verdict' | 'compact';
+export type EqIconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'tab' | 'compact';
 
 export function EqIcon({ name, size, bold = false }: { name: EqIconName; size: EqIconSize; bold?: boolean }) {
   return (

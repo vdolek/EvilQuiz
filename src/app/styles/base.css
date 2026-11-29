@@ -5,6 +5,8 @@
 }
 
 html {
+  /* Keeps the content width the same whether the page scrolls or not. */
+  scrollbar-gutter: stable;
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
