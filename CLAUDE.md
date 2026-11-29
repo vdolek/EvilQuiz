@@ -22,6 +22,7 @@ and the code. Everything outside it belongs to the repository as a whole.
 - `src/e2e/` the Playwright tests, run against the production build on desktop and mobile.
 - `deploy/nginx/` the server configuration of the image.
 - `docs/design/` the canvas exports of the screens.
+- `docs/visual-proof.md` how a pull request gets its screenshots.
 
 The rules are in `.claude/rules/` and load themselves — always, or when a file in their area is read.
 
@@ -36,3 +37,4 @@ Run everything from `src/`.
 - `pnpm e2e` — Playwright tests against `pnpm preview` of the last `pnpm build`
 - `pnpm ai-check` — verify the AI instruction length limits
 - `pnpm verify` — all of the above
+- `pnpm screenshots <dir> <name>=<path>…` — desktop and mobile screenshots for a pull request

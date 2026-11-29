@@ -18,6 +18,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
+    "screenshots": "node scripts/screenshots.ts",
     "ai-check": "node ../.github/scripts/check-instruction-limits.ts",
     "verify": "pnpm ai-check && pnpm format:check && pnpm lint && pnpm build && pnpm test && pnpm e2e"
   },
