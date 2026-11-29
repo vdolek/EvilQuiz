@@ -1,0 +1,13 @@
+.halves {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eq-space-4-5);
+}
+
+@media (min-width: 48rem) {
+  .halves {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--eq-space-7);
+  }
+}

@@ -9,6 +9,11 @@ function renderAt(path: string) {
   render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />);
 }
 
+async function startTest() {
+  renderAt('/cvicny-test');
+  fireEvent.click(await main().findByRole('button', { name: 'Začít test' }));
+}
+
 const main = () => within(screen.getByRole('main'));
 // The test page draws with Math.random fixed at 0.
 const [one, two] = drawTest(() => 0) as [TestItem, TestItem];
@@ -26,17 +31,23 @@ describe('PracticeTestPage', () => {
     vi.restoreAllMocks();
   });
 
-  it('starts a test of 60 questions with an hour', async () => {
+  it('opens on the start screen without running the clock', async () => {
     renderAt('/cvicny-test');
 
-    expect(await main().findByRole('heading', { level: 1, name: first.text })).toBeInTheDocument();
+    expect(await main().findByRole('heading', { level: 1, name: 'Cvičný test' })).toBeInTheDocument();
+    expect(main().queryByRole('timer')).not.toBeInTheDocument();
+  });
+
+  it('starts a test of 60 questions with an hour', async () => {
+    await startTest();
+
+    expect(main().getByRole('heading', { level: 1, name: first.text })).toBeInTheDocument();
     expect(main().getAllByText('Otázka 1 z 60').length).toBeGreaterThan(0);
     expect(main().getByRole('timer')).toHaveTextContent('60:00');
   });
 
   it('moves between questions, keeps changed answers and scores them on submit', async () => {
-    renderAt('/cvicny-test');
-    await main().findByRole('heading', { level: 1, name: first.text });
+    await startTest();
 
     fireEvent.keyDown(window, { key: key(one, (first.correct + 1) % 4) });
     fireEvent.keyDown(window, { key: key(one, first.correct) });
@@ -66,8 +77,7 @@ describe('PracticeTestPage', () => {
 
   it('submits when the hour runs out', async () => {
     vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] });
-    renderAt('/cvicny-test');
-    await main().findByRole('heading', { level: 1, name: first.text });
+    await startTest();
 
     act(() => {
       vi.advanceTimersByTime(60 * 60 * 1000);
@@ -75,5 +85,14 @@ describe('PracticeTestPage', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Výsledek cvičného testu' })).toBeInTheDocument();
     expect(screen.getByText(/čas 60:00/)).toBeInTheDocument();
+  });
+
+  it('returns to the start screen for a new test', async () => {
+    await startTest();
+    fireEvent.click(main().getByRole('button', { name: 'Odevzdat test' }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Nový cvičný test' }));
+
+    expect(main().getByRole('button', { name: 'Začít test' })).toBeInTheDocument();
   });
 });
