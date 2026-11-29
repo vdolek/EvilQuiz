@@ -2,15 +2,22 @@ import { useEffect, useEffectEvent, useState } from 'react';
 import { EqActionBar } from '@/components/eq/EqActionBar';
 import { EqBreakdown } from '@/components/eq/EqBreakdown';
 import { EqButton } from '@/components/eq/EqButton';
+import { EqCheckList } from '@/components/eq/EqCheckList';
 import { EqChip } from '@/components/eq/EqChip';
 import { EqChoice } from '@/components/eq/EqChoice';
 import { EqChoiceList } from '@/components/eq/EqChoiceList';
+import { EqCountList } from '@/components/eq/EqCountList';
 import { EqDialog } from '@/components/eq/EqDialog';
+import { EqFacts } from '@/components/eq/EqFacts';
+import { EqFormFooter } from '@/components/eq/EqFormFooter';
+import { EqHalves } from '@/components/eq/EqHalves';
 import { EqHint } from '@/components/eq/EqHint';
 import { EqIcon } from '@/components/eq/EqIcon';
+import { EqKbd } from '@/components/eq/EqKbd';
 import { EqLinkButton } from '@/components/eq/EqLinkButton';
 import { EqMarkdown } from '@/components/eq/EqMarkdown';
 import { EqMobileHeader } from '@/components/eq/EqMobileHeader';
+import { EqNarrow } from '@/components/eq/EqNarrow';
 import { EqNote } from '@/components/eq/EqNote';
 import { EqPageHeader } from '@/components/eq/EqPageHeader';
 import { EqPanel } from '@/components/eq/EqPanel';
@@ -34,7 +41,10 @@ import { addAnswers } from '@/data/answers';
 import { leftToFocus } from '@/practice/keys';
 import { drawTest, passShare, scoreTest, type TestItem } from '@/practice/practice';
 
-const duration = 60 * 60 * 1000;
+const minutes = 60;
+const duration = minutes * 60 * 1000;
+const questionCount = categories.reduce((sum, category) => sum + category.count, 0);
+const threshold = Math.ceil(questionCount * passShare);
 const reviewPage = 10;
 const commentById = new Map(comments.map((comment) => [comment.id, comment]));
 const plural = new Intl.PluralRules('cs');
@@ -65,13 +75,14 @@ function clock(ms: number) {
 }
 
 export function PracticeTestPage() {
-  const [test, setTest] = useState(start);
-  const [now, setNow] = useState(test.startedAt);
+  const [test, setTest] = useState<Test>();
+  const [now, setNow] = useState(0);
   const [gridOpen, setGridOpen] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const [reviewShown, setReviewShown] = useState(reviewPage);
-  const running = test.submittedAt === undefined;
+  const running = test !== undefined && test.submittedAt === undefined;
 
-  function submit() {
+  function submit(test: Test) {
     const submittedAt = Math.min(Date.now(), test.startedAt + duration);
     void addAnswers(
       test.items.flatMap((item, index) => {
@@ -90,41 +101,54 @@ export function PracticeTestPage() {
     );
     setTest({ ...test, submittedAt });
     setGridOpen(false);
+    setConfirming(false);
   }
 
-  function choose(original: number) {
+  // Asks first while some question is unanswered.
+  function requestSubmit(test: Test) {
+    if (test.items.every((_, index) => test.answers[index] !== undefined)) {
+      submit(test);
+    } else {
+      setConfirming(true);
+    }
+  }
+
+  function choose(test: Test, original: number) {
     const answers = [...test.answers];
     answers[test.current] = original;
     setTest({ ...test, answers });
   }
 
-  function go(index: number) {
+  function go(test: Test, index: number) {
     if (index >= 0 && index < test.items.length) {
       setTest({ ...test, current: index });
     }
   }
 
   const tick = useEffectEvent(() => {
+    if (test === undefined) {
+      return;
+    }
     const time = Date.now();
     if (time >= test.startedAt + duration) {
-      submit();
+      submit(test);
     } else {
       setNow(time);
     }
   });
   const onKey = useEffectEvent((event: KeyboardEvent) => {
-    if (leftToFocus(event)) {
+    if (test === undefined || confirming || gridOpen || leftToFocus(event)) {
       return;
     }
     const option = test.items[test.current]?.order[Number(event.key) - 1];
     if (/^[1-4]$/.test(event.key) && option !== undefined) {
-      choose(option);
+      choose(test, option);
     } else if (event.key === 'Enter' || event.key === 'ArrowRight') {
       event.preventDefault();
-      go(test.current + 1);
+      go(test, test.current + 1);
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      go(test.current - 1);
+      go(test, test.current - 1);
     }
   });
   useEffect(() => {
@@ -139,11 +163,78 @@ export function PracticeTestPage() {
     };
   }, [running]);
 
+  if (test === undefined) {
+    return (
+      <EqNarrow>
+        <EqPageHeader
+          title="Cvičný test"
+          description={
+            <>
+              <EqVisible on="desktop">
+                Test nanečisto podle metodiky: náhodné otázky z minulých testů v daném poměru kategorií.
+              </EqVisible>
+              <EqVisible on="mobile">Test nanečisto podle metodiky z otázek minulých testů.</EqVisible>
+            </>
+          }
+        />
+        <EqPanel form>
+          <EqFacts
+            facts={[
+              { value: String(questionCount), label: 'otázek' },
+              { value: `${String(minutes)} min`, label: 'časový limit' },
+              {
+                value: `${String(threshold)} bodů`,
+                label: (
+                  <>
+                    k úspěchu<EqVisible on="desktop"> ({String(passShare * 100)} %)</EqVisible>
+                  </>
+                ),
+              },
+            ]}
+          />
+          <EqHalves>
+            <EqCountList
+              title="Otázky podle kategorií"
+              rows={categories.map((category) => ({ label: category.name, count: category.count }))}
+            />
+            <EqCheckList
+              title="Pravidla"
+              items={[
+                'Odpovědi a komentáře uvidíš až po odevzdání.',
+                'Mezi otázkami se můžeš volně vracet a odpověď změnit.',
+                `Po uplynutí ${String(minutes)} minut se test odevzdá sám.`,
+                'Nezodpovězená otázka je za 0 bodů.',
+              ]}
+            />
+          </EqHalves>
+          <EqFormFooter
+            hint={
+              <>
+                Odpovídáš klávesami <EqKbd>1</EqKbd>–<EqKbd>4</EqKbd>, šipky přepínají otázky.
+              </>
+            }
+          >
+            <EqButton
+              size="lg"
+              onClick={() => {
+                const next = start();
+                setTest(next);
+                setNow(next.startedAt);
+              }}
+            >
+              Začít test
+              <EqIcon name="arrowRight" size="lg" />
+            </EqButton>
+          </EqFormFooter>
+        </EqPanel>
+      </EqNarrow>
+    );
+  }
+
   if (test.submittedAt !== undefined) {
     const result = scoreTest(test.items, test.answers);
     const total = test.items.length;
     const percent = `${String(Math.round((result.score / total) * 100))} %`;
-    const threshold = Math.ceil(total * passShare);
     const date = new Date(test.submittedAt);
     const when = `${String(date.getDate())}. ${String(date.getMonth() + 1)}. ${String(date.getFullYear())}, ${String(date.getHours())}:${String(date.getMinutes()).padStart(2, '0')}`;
     const more = Math.min(reviewPage, result.wrong.length - reviewShown);
@@ -167,9 +258,7 @@ export function PracticeTestPage() {
             </EqLinkButton>
             <EqButton
               onClick={() => {
-                const next = start();
-                setTest(next);
-                setNow(next.startedAt);
+                setTest(undefined);
                 setReviewShown(reviewPage);
               }}
             >
@@ -284,9 +373,22 @@ export function PracticeTestPage() {
             </EqStat>
             <EqStat label="Zodpovězeno">{`${String(answeredCount)} z ${String(total)}`}</EqStat>
           </EqStatRow>
-          <EqQuestionGrid label="Otázky testu" answered={answered} current={test.current} onSelect={go} />
+          <EqQuestionGrid
+            label="Otázky testu"
+            answered={answered}
+            current={test.current}
+            onSelect={(index) => {
+              go(test, index);
+            }}
+          />
           <EqHint small>{ranges}</EqHint>
-          <EqButton onClick={submit}>Odevzdat test</EqButton>
+          <EqButton
+            onClick={() => {
+              requestSubmit(test);
+            }}
+          >
+            Odevzdat test
+          </EqButton>
         </>
       }
     >
@@ -296,7 +398,12 @@ export function PracticeTestPage() {
         end={
           <>
             <EqTimerPill>{remaining}</EqTimerPill>
-            <EqButton variant="ghost" onClick={submit}>
+            <EqButton
+              variant="ghost"
+              onClick={() => {
+                requestSubmit(test);
+              }}
+            >
               Odevzdat
             </EqButton>
           </>
@@ -334,7 +441,7 @@ export function PracticeTestPage() {
               number={index + 1}
               selected={original === chosen}
               onSelect={() => {
-                choose(original);
+                choose(test, original);
               }}
             >
               {item.question.options[original] ?? ''}
@@ -347,7 +454,7 @@ export function PracticeTestPage() {
             variant="secondary"
             disabled={test.current === 0}
             onClick={() => {
-              go(test.current - 1);
+              go(test, test.current - 1);
             }}
           >
             <EqIcon name="chevronLeft" size="md" />
@@ -356,7 +463,7 @@ export function PracticeTestPage() {
           <EqButton
             disabled={test.current === total - 1}
             onClick={() => {
-              go(test.current + 1);
+              go(test, test.current + 1);
             }}
           >
             Další
@@ -376,10 +483,39 @@ export function PracticeTestPage() {
           answered={answered}
           current={test.current}
           onSelect={(index) => {
-            go(index);
+            go(test, index);
             setGridOpen(false);
           }}
         />
+      </EqDialog>
+      <EqDialog
+        title="Odevzdat test?"
+        open={confirming}
+        onClose={() => {
+          setConfirming(false);
+        }}
+        actions={
+          <>
+            <EqButton
+              variant="secondary"
+              onClick={() => {
+                setConfirming(false);
+              }}
+            >
+              Pokračovat v testu
+            </EqButton>
+            <EqButton
+              onClick={() => {
+                submit(test);
+              }}
+            >
+              Odevzdat
+            </EqButton>
+          </>
+        }
+      >
+        Nezodpovězených otázek: <strong>{`${String(total - answeredCount)} z ${String(total)}`}</strong>. Každá je za 0
+        bodů. Do konce zbývá {remaining}.
       </EqDialog>
     </EqTestLayout>
   );

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
+import { EqDialog } from '@/components/eq/EqDialog';
 import { EqButton } from '@/components/eq/EqButton';
 import { EqCard } from '@/components/eq/EqCard';
-import { EqConfirmDialog } from '@/components/eq/EqConfirmDialog';
 import { EqFilterBar } from '@/components/eq/EqFilterBar';
 import { EqHistoryDay } from '@/components/eq/EqHistoryDay';
 import { EqHistoryRow } from '@/components/eq/EqHistoryRow';
@@ -251,20 +251,39 @@ export function HistoryPage() {
           ))}
         </EqHistoryTable>
       )}
-      <EqConfirmDialog
+      <EqDialog
         title="Smazat celou historii?"
         open={confirming}
-        confirm="Smazat historii"
-        onConfirm={() => {
-          setConfirming(false);
-          void deleteAnswers();
-        }}
+        danger
         onClose={() => {
           setConfirming(false);
         }}
+        actions={
+          <>
+            <EqButton
+              variant="secondary"
+              size="tall"
+              onClick={() => {
+                setConfirming(false);
+              }}
+            >
+              Zrušit
+            </EqButton>
+            <EqButton
+              variant="danger"
+              size="tall"
+              onClick={() => {
+                setConfirming(false);
+                void deleteAnswers();
+              }}
+            >
+              Smazat historii
+            </EqButton>
+          </>
+        }
       >
         {removed} i statistiky a začneš znovu od nuly. Otázky a komentáře zůstanou. Tuto akci nelze vrátit.
-      </EqConfirmDialog>
+      </EqDialog>
     </>
   );
 }

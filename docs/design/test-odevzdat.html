@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odevzdat test – desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.r{font-family:Inter,system-ui,sans-serif;color:#15202B;background:#F3F5F7;font-size:16px;line-height:1.5;font-feature-settings:"tnum" 1}
+.btn{background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px/1.2 Inter,sans-serif;border:1px solid transparent;cursor:pointer;box-sizing:border-box}
+.btn-s{background:#fff;color:#15202B;border-color:#CED5DD}
+.btn-p{background:#2B4FB8;color:#fff}
+.muted{color:#55606C}
+</style>
+</head>
+<body>
+<div class="r" style="width:1440px;height:900px;position:relative;overflow:hidden">
+  <div aria-hidden="true" style="height:64px;background:#fff;border-bottom:1px solid #DDE2E8"></div>
+  <div aria-hidden="true" style="width:1120px;margin:32px auto 0;display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:24px">
+    <div style="height:620px;border-radius:16px;background:#fff;border:1px solid #DDE2E8"></div>
+    <div style="height:520px;border-radius:16px;background:#fff;border:1px solid #DDE2E8"></div>
+  </div>
+  <div style="position:absolute;inset:0;background:rgba(21,32,43,.45);display:grid;place-items:center">
+    <div role="dialog" aria-modal="true" aria-labelledby="dlg-t" style="width:480px;background:#fff;border-radius:16px;padding:28px;box-shadow:0 16px 48px rgba(21,32,43,.24);display:flex;flex-direction:column;gap:16px">
+      <div style="width:44px;height:44px;border-radius:12px;background:#FFF3D6;color:#9A6400;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg></div>
+      <h2 id="dlg-t" style="margin:0;font-size:22px;font-weight:700">Odevzdat test?</h2>
+      <p style="margin:0;line-height:1.6" class="muted">Nezodpovězených otázek: <b style="color:#15202B">12 z 60</b>. Každá je za 0 bodů. Do konce zbývá 23:41.</p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px">
+        <button class="btn btn-s" type="button">Pokračovat v testu</button>
+        <button class="btn btn-p" type="button">Odevzdat</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

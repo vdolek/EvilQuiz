@@ -13,9 +13,8 @@
   --eq-divider: #eef1f4;
   --eq-track: #e6eaee;
   --eq-shadow: 0 8px 24px rgb(21 32 43 / 12%);
-  --eq-backdrop: rgb(21 32 43 / 40%);
-  --eq-shadow-confirm: 0 16px 48px rgb(21 32 43 / 24%);
-  --eq-backdrop-confirm: rgb(21 32 43 / 45%);
+  --eq-shadow-dialog: 0 16px 48px rgb(21 32 43 / 24%);
+  --eq-backdrop: rgb(21 32 43 / 45%);
   --eq-highlight: #fff0b3;
   --eq-key-bg: #f7f8fa;
 
@@ -52,13 +51,13 @@
   --eq-font-size-subtitle: 1.0625rem;
   --eq-font-size-lg: 1.125rem;
   --eq-font-size-question: 1.25rem;
-  --eq-font-size-confirm: 1.25rem;
-  --eq-font-size-confirm-desktop: 1.375rem;
   --eq-font-size-question-desktop: 1.5rem;
   --eq-font-size-quiz: 1.3125rem;
   --eq-font-size-answered: 1.1875rem;
   --eq-font-size-answered-desktop: 1.375rem;
   --eq-font-size-stat: 1.25rem;
+  --eq-font-size-dialog: 1.25rem;
+  --eq-font-size-dialog-desktop: 1.375rem;
   --eq-font-size-timer: 2.125rem;
   --eq-font-size-score: 3rem;
   --eq-font-size-figure: 2.5rem;
@@ -126,7 +125,6 @@
   --eq-chip-height: 26px;
   --eq-checkbox-size: 18px;
   --eq-option-number-size: 28px;
-  --eq-confirm-icon-size: 44px;
   --eq-action-icon-size: 40px;
   --eq-choice-number-size: 30px;
   --eq-choice-height: 60px;
@@ -154,6 +152,7 @@
   --eq-icon-stroke: 2;
   --eq-icon-stroke-bold: 3;
   --eq-logo-size: 30px;
+  --eq-dialog-icon-size: 44px;
   --eq-content-width: 70rem;
   --eq-narrow-width: 47.5rem;
   --eq-filter-width: 17.5rem;
@@ -165,6 +164,5 @@
   --eq-result-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   --eq-overview-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   --eq-category-columns: minmax(0, 2.2fr) minmax(0, 3fr) 5.625rem 5.625rem;
-  --eq-dialog-width: 27.5rem;
-  --eq-confirm-width: 30rem;
+  --eq-dialog-width: 30rem;
 }

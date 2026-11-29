@@ -18,7 +18,9 @@ Open a file directly in a browser. Links and forms do nothing.
 | [`kviz-otazka.html`](kviz-otazka.html), [`kviz-otazka-mobil.html`](kviz-otazka-mobil.html) | Quiz question before answering | `/kviz` |
 | [`kviz-spravne.html`](kviz-spravne.html), [`kviz-spravne-mobil.html`](kviz-spravne-mobil.html) | Quiz after a right answer | `/kviz` |
 | [`kviz-spatne.html`](kviz-spatne.html), [`kviz-spatne-mobil.html`](kviz-spatne-mobil.html) | Quiz after a wrong answer | `/kviz` |
+| [`test-uvod.html`](test-uvod.html), [`test-uvod-mobil.html`](test-uvod-mobil.html) | Practice test start | `/cvicny-test` |
 | [`test-probiha.html`](test-probiha.html), [`test-probiha-mobil.html`](test-probiha-mobil.html) | Practice test in progress | `/cvicny-test` |
+| [`test-odevzdat.html`](test-odevzdat.html), [`test-odevzdat-mobil.html`](test-odevzdat-mobil.html) | Practice test submit confirmation | `/cvicny-test` |
 | [`test-vysledek.html`](test-vysledek.html), [`test-vysledek-mobil.html`](test-vysledek-mobil.html) | Practice test result | `/cvicny-test` |
 | [`historie.html`](historie.html), [`historie-mobil.html`](historie-mobil.html) | Answer history | `/historie` |
 | [`historie-smazat.html`](historie-smazat.html), [`historie-smazat-mobil.html`](historie-smazat-mobil.html) | Delete history confirmation | `/historie` |

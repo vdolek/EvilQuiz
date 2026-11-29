@@ -7,12 +7,12 @@ import { db } from '@/data/db';
 // jsdom does not scroll; the router's scroll restoration calls it.
 window.scrollTo = () => undefined;
 
-// jsdom has no modal dialog.
-HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
-  this.open = true;
+// jsdom has no modal dialog; open and close toggle the attribute.
+HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {
+  this.setAttribute('open', '');
 };
-HTMLDialogElement.prototype.close = function (this: HTMLDialogElement) {
-  this.open = false;
+HTMLDialogElement.prototype.close = function close(this: HTMLDialogElement) {
+  this.removeAttribute('open');
   this.dispatchEvent(new Event('close'));
 };
 
