@@ -1,0 +1,31 @@
+.footer {
+  display: grid;
+}
+
+.hint {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--eq-space-4);
+    padding-top: var(--eq-space-5);
+    border-top: 1px solid var(--eq-divider);
+  }
+
+  .footer > :last-child {
+    padding: 0 var(--eq-space-7);
+  }
+
+  .hint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--eq-space-1-5);
+    color: var(--eq-text-muted);
+    font-size: var(--eq-font-size-sm);
+  }
+}

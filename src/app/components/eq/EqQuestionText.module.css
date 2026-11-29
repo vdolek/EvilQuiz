@@ -4,8 +4,21 @@
   line-height: var(--eq-line-height-question);
 }
 
+.quiz {
+  font-size: var(--eq-font-size-quiz);
+}
+
+.answered {
+  font-size: var(--eq-font-size-answered);
+  line-height: var(--eq-line-height-answered);
+}
+
 @media (min-width: 48rem) {
   .text {
     font-size: var(--eq-font-size-question-desktop);
+  }
+
+  .answered {
+    font-size: var(--eq-font-size-answered-desktop);
   }
 }

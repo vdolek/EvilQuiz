@@ -1,0 +1,27 @@
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.end {
+  align-items: flex-end;
+}
+
+.label {
+  color: var(--eq-text-muted);
+  font-size: var(--eq-font-size-xs);
+  font-weight: var(--eq-font-weight-bold);
+  letter-spacing: var(--eq-letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.value {
+  font-size: var(--eq-font-size-stat);
+  font-weight: var(--eq-font-weight-bold);
+}
+
+.timer .value {
+  font-size: var(--eq-font-size-timer);
+  font-weight: var(--eq-font-weight-heavy);
+  line-height: var(--eq-line-height-stat);
+}

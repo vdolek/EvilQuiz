@@ -1,0 +1,112 @@
+import { categories, questions, type CategoryId, type Question } from '@/content/content';
+
+/** A random number in [0, 1), `Math.random` outside tests. */
+export type Random = () => number;
+
+/** The order in which a question shows its options, as indexes into `options`. */
+export function optionOrder(question: Question, random: Random) {
+  const order = [0, 1, 2, 3];
+  if (question.fixedOrder !== true) {
+    shuffle(order, random);
+  }
+  return order;
+}
+
+function shuffle<T>(items: T[], random: Random) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [items[i], items[j]] = [items[j] as T, items[i] as T];
+  }
+  return items;
+}
+
+/** Questions answered wrong come back this many questions later, where the pool has more. */
+export const returnAfter = 5;
+const recentWindow = 10;
+
+/**
+ * The next quiz question from `pool`. `last` is the last answer of a question (true when right),
+ * `shown` the questions shown so far, oldest first, and `due` the length `shown` has when a wrong
+ * question comes back.
+ */
+export function pickNext({
+  pool,
+  last,
+  shown,
+  due,
+  random,
+}: {
+  pool: string[];
+  last: (id: string) => boolean | undefined;
+  shown: string[];
+  due: ReadonlyMap<string, number>;
+  random: Random;
+}) {
+  const previous = shown.at(-1);
+  const members = new Set(pool);
+  const back = [...due]
+    .filter(([id, at]) => at <= shown.length && id !== previous && members.has(id))
+    .sort((a, b) => a[1] - b[1])[0];
+  if (back !== undefined) {
+    return back[0];
+  }
+
+  const window = Math.min(recentWindow, pool.length - 1);
+  const recent = new Set(window > 0 ? shown.slice(-window) : []);
+  const candidates = pool.filter((id) => !recent.has(id));
+  const weighted = (candidates.length > 0 ? candidates : pool).map((id) => {
+    const right = last(id);
+    return { id, weight: right === undefined ? 3 : right ? 1 : 5 };
+  });
+  let point = random() * weighted.reduce((sum, entry) => sum + entry.weight, 0);
+  for (const entry of weighted) {
+    point -= entry.weight;
+    if (point < 0) {
+      return entry.id;
+    }
+  }
+  return weighted.at(-1)?.id;
+}
+
+/** One question of a practice test with the order of its options. */
+export interface TestItem {
+  question: Question;
+  order: number[];
+}
+
+/** A practice test: the methodology's count of random questions per category, in category order. */
+export function drawTest(random: Random): TestItem[] {
+  return categories.flatMap((category) =>
+    shuffle(
+      questions.filter((question) => question.category === category.id),
+      random,
+    )
+      .slice(0, category.count)
+      .map((question) => ({ question, order: optionOrder(question, random) })),
+  );
+}
+
+/** The share of points a practice test passes with. */
+export const passShare = 0.8;
+
+/** The score of a practice test; `answers` holds the chosen original option index of each item. */
+export function scoreTest(items: TestItem[], answers: (number | undefined)[]) {
+  const right = items.map((item, index) => answers[index] === item.question.correct);
+  const byCategory = new Map<CategoryId, { right: number; total: number }>();
+  items.forEach((item, index) => {
+    const entry = byCategory.get(item.question.category) ?? { right: 0, total: 0 };
+    entry.total += 1;
+    entry.right += right[index] ? 1 : 0;
+    byCategory.set(item.question.category, entry);
+  });
+  const score = right.filter(Boolean).length;
+  return {
+    score,
+    passed: score >= Math.ceil(items.length * passShare),
+    byCategory: categories.map((category) => ({
+      category,
+      ...(byCategory.get(category.id) ?? { right: 0, total: 0 }),
+    })),
+    wrong: items.flatMap((_, index) => (right[index] ? [] : [index])),
+  };
+}

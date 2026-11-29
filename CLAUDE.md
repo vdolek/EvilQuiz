@@ -20,6 +20,7 @@ and the code. Everything outside it belongs to the repository as a whole.
 - `src/app/content/` the questions of the past tests and their comments as JSON, read through
   `content.ts`.
 - `src/app/data/` the IndexedDB database and everything that reads or writes it.
+- `src/app/practice/` the quiz selection, the practice test draw and scoring, and the keyboard shortcuts.
 - `src/app/pwa/` the service worker registration.
 - `src/e2e/` the Playwright tests, run against the production build on desktop and mobile.
 - `deploy/nginx/` the server configuration of the image.

@@ -1,0 +1,18 @@
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--eq-space-2);
+}
+
+.label {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .label {
+    display: inline;
+    font-size: var(--eq-font-size-base);
+    font-weight: var(--eq-font-weight-bold);
+  }
+}

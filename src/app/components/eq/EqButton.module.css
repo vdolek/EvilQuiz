@@ -39,6 +39,22 @@
   background: var(--eq-bg);
 }
 
+.ghost {
+  padding: 0 var(--eq-space-2-5);
+  background: transparent;
+  color: var(--eq-accent);
+}
+
+.ghost:hover:not(:disabled) {
+  color: var(--eq-accent-hover);
+}
+
+.lg {
+  min-height: var(--eq-control-height-lg);
+  padding: 0 var(--eq-space-6);
+  font-size: var(--eq-font-size-md);
+}
+
 .sm {
   min-height: var(--eq-control-height-sm);
   padding: 0 var(--eq-space-3);
@@ -46,7 +62,7 @@
 }
 
 @media (min-width: 48rem) {
-  .md {
+  .md:not(.ghost) {
     padding: 0 var(--eq-space-4-5);
   }
 }

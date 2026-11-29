@@ -1,0 +1,56 @@
+.layout {
+  display: grid;
+  grid-template-areas:
+    'header'
+    'score'
+    'actions'
+    'breakdown'
+    'review';
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--eq-space-4);
+}
+
+.header {
+  grid-area: header;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column-reverse;
+  grid-area: actions;
+  gap: var(--eq-space-2-5);
+}
+
+.score {
+  grid-area: score;
+}
+
+.breakdown {
+  grid-area: breakdown;
+}
+
+.review {
+  grid-area: review;
+}
+
+.review:empty {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .layout {
+    grid-template-areas:
+      'header actions'
+      'score breakdown'
+      'review review';
+    grid-template-columns: var(--eq-result-columns);
+    gap: var(--eq-space-6);
+    align-items: start;
+  }
+
+  .actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-self: end;
+  }
+}
