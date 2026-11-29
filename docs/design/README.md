@@ -24,4 +24,5 @@ Open a file directly in a browser. Links and forms do nothing.
 | [`test-vysledek.html`](test-vysledek.html), [`test-vysledek-mobil.html`](test-vysledek-mobil.html) | Practice test result | `/cvicny-test` |
 | [`historie.html`](historie.html), [`historie-mobil.html`](historie-mobil.html) | Answer history | `/historie` |
 | [`historie-smazat.html`](historie-smazat.html), [`historie-smazat-mobil.html`](historie-smazat-mobil.html) | Delete history confirmation | `/historie` |
+| [`radky.html`](radky.html), [`radky-mobil.html`](radky-mobil.html) | Hover, press and focus of a clickable row | `/otazky`, `/historie` |
 | [`logo.html`](logo.html) | Logo variants; the app uses variant 4 | `public/favicon.svg` |

@@ -3,10 +3,7 @@ import { EqDateTime } from './EqDateTime';
 import { EqStatus } from './EqStatus';
 import styles from './EqHistoryRow.module.css';
 
-/**
- * One answer of `EqHistoryDay`, with `correctAnswer` under a wrong one; on mobile the whole row
- * links to the question.
- */
+/** One answer of `EqHistoryDay`, with `correctAnswer` under a wrong one; the whole row links to the question. */
 export function EqHistoryRow({
   at,
   to,
