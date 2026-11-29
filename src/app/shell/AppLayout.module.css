@@ -151,24 +151,12 @@
   }
 
   .navLink {
-    position: relative;
     flex-direction: row;
     gap: var(--eq-space-2);
     min-height: var(--eq-control-height-nav);
     padding: 0 var(--eq-space-3-5);
     border-radius: var(--eq-radius-md);
     font-size: var(--eq-font-size-base);
-  }
-
-  /* Extends the hit area to the touch target. */
-  .navLink::after {
-    position: absolute;
-    top: 50%;
-    right: 0;
-    left: 0;
-    height: var(--eq-touch-target);
-    transform: translateY(-50%);
-    content: '';
   }
 
   .navLink[aria-current='page'] {

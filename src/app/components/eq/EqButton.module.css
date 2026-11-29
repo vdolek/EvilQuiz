@@ -40,21 +40,9 @@
 }
 
 .sm {
-  position: relative;
   min-height: var(--eq-control-height-sm);
   padding: 0 var(--eq-space-3);
   font-size: var(--eq-font-size-sm);
-}
-
-/* Extends the hit area to the touch target. */
-.sm::after {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  left: 0;
-  height: var(--eq-touch-target);
-  transform: translateY(-50%);
-  content: '';
 }
 
 @media (min-width: 48rem) {
