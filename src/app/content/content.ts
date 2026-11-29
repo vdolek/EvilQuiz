@@ -18,6 +18,8 @@ export type CategoryId = (typeof categories)[number]['id'];
 export interface Test {
   id: string;
   label: string;
+  /** The prosecution office that held the test, where the source names it. */
+  office?: string;
   source: string;
 }
 
