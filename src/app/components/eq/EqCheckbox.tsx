@@ -1,13 +1,17 @@
 import styles from './EqCheckbox.module.css';
 
-/** `count` is shown at the end of the row; `separated` draws a divider above it. */
+/** `count` is shown at the end of the row; `separated` draws a divider above it. `radio` joins the group `name`. */
 export function EqCheckbox({
+  type = 'checkbox',
+  name,
   label,
   count,
   checked,
   onChange,
   separated = false,
 }: {
+  type?: 'checkbox' | 'radio';
+  name?: string;
   label: string;
   count?: number;
   checked: boolean;
@@ -17,7 +21,8 @@ export function EqCheckbox({
   return (
     <label className={[styles.row, separated && styles.separated].filter(Boolean).join(' ')}>
       <input
-        type="checkbox"
+        type={type}
+        name={name}
         className={styles.input}
         checked={checked}
         onChange={(event) => {

@@ -10,6 +10,7 @@ const navigation = [
   { to: '/otazky', label: 'Otázky', icon: 'list' },
   { to: '/kviz', label: 'Kvíz', icon: 'zap' },
   { to: '/cvicny-test', label: 'Cvičný test', short: 'Test', icon: 'clock' },
+  { to: '/historie', label: 'Historie', icon: 'history' },
 ] as const;
 
 export function AppLayout() {

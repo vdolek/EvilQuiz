@@ -1,0 +1,119 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eq-space-4);
+  padding: var(--eq-space-5);
+  border: 1px solid var(--eq-border);
+  border-radius: var(--eq-radius-xl);
+  background: var(--eq-surface);
+}
+
+.title {
+  color: var(--eq-text-muted);
+  font-size: var(--eq-font-size-xs);
+  font-weight: var(--eq-font-weight-bold);
+  letter-spacing: var(--eq-letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--eq-space-2);
+}
+
+.value {
+  font-size: var(--eq-font-size-figure);
+  font-weight: var(--eq-font-weight-heavy);
+  line-height: var(--eq-line-height-none);
+}
+
+.of {
+  color: var(--eq-text-muted);
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  height: var(--eq-bar-height-progress);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--eq-radius-pill);
+  background: var(--eq-track);
+  appearance: none;
+}
+
+.bar::-webkit-progress-bar {
+  background: var(--eq-track);
+}
+
+.bar::-webkit-progress-value {
+  border-radius: var(--eq-radius-pill);
+  background: var(--eq-accent);
+}
+
+.bar::-moz-progress-bar {
+  border-radius: var(--eq-radius-pill);
+  background: var(--eq-accent);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--eq-space-2);
+  margin: 0;
+  padding: var(--eq-space-3-5) 0 0;
+  border-top: 1px solid var(--eq-track);
+  list-style: none;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.statValue {
+  font-size: var(--eq-font-size-figure-stat);
+  font-weight: var(--eq-font-weight-heavy);
+}
+
+.statLabel {
+  color: var(--eq-text-muted);
+  font-size: var(--eq-font-size-xs);
+  line-height: var(--eq-line-height-snug);
+}
+
+@media (min-width: 48rem) {
+  .card {
+    gap: var(--eq-space-6);
+    padding: var(--eq-space-7);
+  }
+
+  .figure {
+    flex-wrap: nowrap;
+    gap: var(--eq-space-2-5);
+  }
+
+  .value {
+    font-size: var(--eq-font-size-figure-desktop);
+  }
+
+  .of {
+    font-size: var(--eq-font-size-lg);
+  }
+
+  .stats {
+    gap: var(--eq-space-4);
+    padding-top: var(--eq-space-5);
+  }
+
+  .statValue {
+    font-size: var(--eq-font-size-xl);
+  }
+
+  .statLabel {
+    font-size: var(--eq-font-size-sm);
+    line-height: var(--eq-line-height);
+  }
+}

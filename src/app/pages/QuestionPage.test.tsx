@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { addAnswers } from '@/data/answers';
 import { routes } from '@/shell/routes';
 
 function renderAt(path: string) {
@@ -49,5 +50,32 @@ describe('QuestionPage', () => {
     fireEvent.click(await within(screen.getByRole('main')).findByRole('link', { name: 'Zpět na otázky' }));
 
     expect(await screen.findByRole('searchbox', { name: 'Hledat v otázkách a odpovědích' })).toHaveValue('kárným');
+  });
+
+  it('lists own answers to the question newest first', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 10, 19, 21, 40) });
+    await addAnswers([{ questionId: '079a98b8', chosen: 0, correct: false, mode: 'quiz' }]);
+    vi.setSystemTime(new Date(2026, 10, 24, 18, 2));
+    await addAnswers([
+      { questionId: '079a98b8', chosen: 2, correct: true, mode: 'test' },
+      { questionId: '80b61a61', chosen: 1, correct: true, mode: 'quiz' },
+    ]);
+    vi.setSystemTime(new Date(2026, 10, 27, 19, 42));
+    await addAnswers([{ questionId: '079a98b8', chosen: 3, correct: false, mode: 'quiz' }]);
+    vi.useRealTimers();
+
+    renderAt('/otazky/079a98b8');
+
+    const answers = await screen.findByRole('region', { name: 'Moje odpovědi' });
+    expect(answers).toHaveTextContent('1 ze 3 správně');
+    expect(
+      within(answers)
+        .getAllByRole('listitem')
+        .map((row) => row.textContent),
+    ).toEqual([
+      '27. 11. 2026, 19:42ŠpatněKvíz · „trest propadnutí majetku.“',
+      '24. 11. 2026, 18:02SprávněCvičný test · „trest vyhoštění do pěti let“',
+      '19. 11. 2026, 21:40ŠpatněKvíz · „trest odnětí svobody nepodmíněně“',
+    ]);
   });
 });

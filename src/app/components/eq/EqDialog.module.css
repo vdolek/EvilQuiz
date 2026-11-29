@@ -64,6 +64,11 @@
   color: var(--eq-warning-icon);
 }
 
+.danger {
+  background: var(--eq-wrong-soft);
+  color: var(--eq-wrong);
+}
+
 .confirmTitle {
   font-size: var(--eq-font-size-dialog);
   font-weight: var(--eq-font-weight-heavy);

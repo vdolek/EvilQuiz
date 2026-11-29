@@ -1,0 +1,31 @@
+.day {
+  display: flex;
+  flex-direction: column;
+}
+
+.dayRow {
+  display: block;
+  margin-top: var(--eq-space-1-5);
+  margin-bottom: var(--eq-space-3-5);
+}
+
+.dayLabel {
+  display: block;
+  padding: 0;
+  color: var(--eq-text-muted);
+  font-size: var(--eq-font-size-xs);
+  font-weight: var(--eq-font-weight-bold);
+  letter-spacing: var(--eq-letter-spacing-label);
+  text-align: left;
+  text-transform: uppercase;
+}
+
+@media (min-width: 48rem) {
+  .day {
+    display: table-row-group;
+  }
+
+  .dayRow {
+    display: none;
+  }
+}

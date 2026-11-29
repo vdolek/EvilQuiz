@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it } from 'vitest';
+import { addAnswers } from '@/data/answers';
 import { routes } from '@/shell/routes';
 
 function renderAt(path: string) {
@@ -53,5 +54,24 @@ describe('QuestionsPage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Zrušit filtry' }));
     expect(screen.getByRole('status')).toHaveTextContent('Nalezeno 770 otázek');
+  });
+
+  it('filters by the last answer to each question', async () => {
+    await addAnswers([
+      { questionId: '80b61a61', chosen: 0, correct: false, mode: 'quiz' },
+      { questionId: 'b948ce1e', chosen: 0, correct: true, mode: 'quiz' },
+    ]);
+    await addAnswers([{ questionId: '80b61a61', chosen: 1, correct: true, mode: 'quiz' }]);
+    renderAt('/otazky');
+
+    fireEvent.click(await screen.findByRole('radio', { name: 'Naposledy správně' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Nalezeny 2 otázky');
+    expect(screen.getByRole('link', { name: /Čas náleží v rámci skutkové podstaty do:/ })).toHaveTextContent('Správně');
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Naposledy špatně' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Nalezeno 0 otázek');
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Nezodpovězené' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Nalezeno 768 otázek');
   });
 });

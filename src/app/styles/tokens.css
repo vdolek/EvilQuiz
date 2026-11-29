@@ -60,9 +60,13 @@
   --eq-font-size-dialog-desktop: 1.375rem;
   --eq-font-size-timer: 2.125rem;
   --eq-font-size-score: 3rem;
+  --eq-font-size-figure: 2.5rem;
+  --eq-font-size-figure-desktop: 3rem;
+  --eq-font-size-figure-stat: 1.375rem;
   --eq-font-size-score-desktop: 3.5rem;
   --eq-font-size-xl: 1.625rem;
   --eq-font-size-2xl: 1.875rem;
+  --eq-font-weight-regular: 400;
   --eq-font-weight-medium: 500;
   --eq-font-weight-bold: 600;
   --eq-font-weight-heavy: 700;
@@ -71,6 +75,7 @@
   --eq-line-height-none: 1;
   --eq-line-height-stat: 1.1;
   --eq-line-height-compact: 1.25;
+  --eq-line-height-snug: 1.3;
   --eq-line-height-question: 1.35;
   --eq-line-height-answered: 1.4;
   --eq-line-height-note: 1.55;
@@ -110,6 +115,9 @@
   --eq-touch-target: 44px;
   --eq-control-height-sm: 36px;
   --eq-control-height-nav: 40px;
+  --eq-control-height-compact: 40px;
+  --eq-control-height-tall: 48px;
+  --eq-control-height-xl: 56px;
   --eq-control-height-source: 32px;
   --eq-control-height-lg: 52px;
   --eq-pill-height: 32px;
@@ -117,6 +125,7 @@
   --eq-chip-height: 26px;
   --eq-checkbox-size: 18px;
   --eq-option-number-size: 28px;
+  --eq-action-icon-size: 40px;
   --eq-choice-number-size: 30px;
   --eq-choice-height: 60px;
   --eq-choice-height-revealed: 56px;
@@ -127,6 +136,7 @@
   --eq-swatch-size: 14px;
   --eq-bar-height-sm: 6px;
   --eq-bar-height-md: 8px;
+  --eq-bar-height-progress: 10px;
   --eq-bar-height-lg: 12px;
   --eq-bar-mark-width: 2px;
   --eq-pass-mark: 80%;
@@ -146,10 +156,13 @@
   --eq-content-width: 70rem;
   --eq-narrow-width: 47.5rem;
   --eq-filter-width: 17.5rem;
+  --eq-filter-select-width: 12.5rem;
   --eq-aside-width: 21.25rem;
   --eq-aside-width-wide: 23.25rem;
   --eq-breakdown-value-width: 4.375rem;
   --eq-review-number-width: 1.75rem;
   --eq-result-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  --eq-overview-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  --eq-category-columns: minmax(0, 2.2fr) minmax(0, 3fr) 5.625rem 5.625rem;
   --eq-dialog-width: 30rem;
 }

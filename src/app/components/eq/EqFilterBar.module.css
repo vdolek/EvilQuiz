@@ -1,0 +1,32 @@
+.bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eq-space-3);
+}
+
+.toggle {
+  display: flex;
+}
+
+.filters {
+  display: none;
+  flex-direction: column;
+  gap: var(--eq-space-3);
+}
+
+.filters.open {
+  display: flex;
+}
+
+@media (min-width: 48rem) {
+  .toggle {
+    display: none;
+  }
+
+  .filters,
+  .filters.open {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
