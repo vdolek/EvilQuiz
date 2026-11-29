@@ -60,6 +60,9 @@ describe('PracticeTestPage', () => {
     expect(main().queryByRole('status')).not.toBeInTheDocument();
 
     fireEvent.click(main().getByRole('button', { name: 'Odevzdat test' }));
+    fireEvent.click(
+      within(screen.getByRole('dialog', { name: 'Odevzdat test?' })).getByRole('button', { name: 'Odevzdat' }),
+    );
 
     expect(screen.getByRole('heading', { level: 1, name: 'Výsledek cvičného testu' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Výsledek' })).toHaveTextContent('Pod hranicí 80 %');
@@ -73,6 +76,31 @@ describe('PracticeTestPage', () => {
         { questionId: second.id, correct: false, mode: 'test' },
       ]);
     });
+  });
+
+  it('asks before submitting with unanswered questions', async () => {
+    await startTest();
+    fireEvent.keyDown(window, { key: '1' });
+
+    fireEvent.click(main().getByRole('button', { name: 'Odevzdat test' }));
+    const dialog = screen.getByRole('dialog', { name: 'Odevzdat test?' });
+    expect(dialog).toHaveTextContent('59 z 60');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Pokračovat v testu' }));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(main().getByRole('heading', { level: 1, name: first.text })).toBeInTheDocument();
+  });
+
+  it('submits without asking when every question is answered', async () => {
+    await startTest();
+    for (let index = 0; index < 60; index++) {
+      fireEvent.keyDown(window, { key: '1' });
+      fireEvent.keyDown(window, { key: 'Enter' });
+    }
+
+    fireEvent.click(main().getByRole('button', { name: 'Odevzdat test' }));
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Výsledek cvičného testu' })).toBeInTheDocument();
   });
 
   it('submits when the hour runs out', async () => {
@@ -90,6 +118,9 @@ describe('PracticeTestPage', () => {
   it('returns to the start screen for a new test', async () => {
     await startTest();
     fireEvent.click(main().getByRole('button', { name: 'Odevzdat test' }));
+    fireEvent.click(
+      within(screen.getByRole('dialog', { name: 'Odevzdat test?' })).getByRole('button', { name: 'Odevzdat' }),
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'Nový cvičný test' }));
 

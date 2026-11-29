@@ -78,6 +78,7 @@ export function PracticeTestPage() {
   const [test, setTest] = useState<Test>();
   const [now, setNow] = useState(0);
   const [gridOpen, setGridOpen] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const [reviewShown, setReviewShown] = useState(reviewPage);
   const running = test !== undefined && test.submittedAt === undefined;
 
@@ -100,6 +101,16 @@ export function PracticeTestPage() {
     );
     setTest({ ...test, submittedAt });
     setGridOpen(false);
+    setConfirming(false);
+  }
+
+  // Asks first while some question is unanswered.
+  function requestSubmit(test: Test) {
+    if (test.items.every((_, index) => test.answers[index] !== undefined)) {
+      submit(test);
+    } else {
+      setConfirming(true);
+    }
   }
 
   function choose(test: Test, original: number) {
@@ -126,7 +137,7 @@ export function PracticeTestPage() {
     }
   });
   const onKey = useEffectEvent((event: KeyboardEvent) => {
-    if (test === undefined || leftToFocus(event)) {
+    if (test === undefined || confirming || leftToFocus(event)) {
       return;
     }
     const option = test.items[test.current]?.order[Number(event.key) - 1];
@@ -366,7 +377,7 @@ export function PracticeTestPage() {
           <EqHint small>{ranges}</EqHint>
           <EqButton
             onClick={() => {
-              submit(test);
+              requestSubmit(test);
             }}
           >
             Odevzdat test
@@ -383,7 +394,7 @@ export function PracticeTestPage() {
             <EqButton
               variant="ghost"
               onClick={() => {
-                submit(test);
+                requestSubmit(test);
               }}
             >
               Odevzdat
@@ -469,6 +480,35 @@ export function PracticeTestPage() {
             setGridOpen(false);
           }}
         />
+      </EqDialog>
+      <EqDialog
+        title="Odevzdat test?"
+        open={confirming}
+        onClose={() => {
+          setConfirming(false);
+        }}
+        actions={
+          <>
+            <EqButton
+              variant="secondary"
+              onClick={() => {
+                setConfirming(false);
+              }}
+            >
+              Pokračovat v testu
+            </EqButton>
+            <EqButton
+              onClick={() => {
+                submit(test);
+              }}
+            >
+              Odevzdat
+            </EqButton>
+          </>
+        }
+      >
+        Nezodpovězených otázek: <strong>{`${String(total - answeredCount)} z ${String(total)}`}</strong>. Každá je za 0
+        bodů. Do konce zbývá {remaining}.
       </EqDialog>
     </EqTestLayout>
   );

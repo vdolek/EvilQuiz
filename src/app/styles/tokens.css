@@ -13,7 +13,8 @@
   --eq-divider: #eef1f4;
   --eq-track: #e6eaee;
   --eq-shadow: 0 8px 24px rgb(21 32 43 / 12%);
-  --eq-backdrop: rgb(21 32 43 / 40%);
+  --eq-shadow-dialog: 0 16px 48px rgb(21 32 43 / 24%);
+  --eq-backdrop: rgb(21 32 43 / 45%);
   --eq-highlight: #fff0b3;
   --eq-key-bg: #f7f8fa;
 
@@ -55,6 +56,8 @@
   --eq-font-size-answered: 1.1875rem;
   --eq-font-size-answered-desktop: 1.375rem;
   --eq-font-size-stat: 1.25rem;
+  --eq-font-size-dialog: 1.25rem;
+  --eq-font-size-dialog-desktop: 1.375rem;
   --eq-font-size-timer: 2.125rem;
   --eq-font-size-score: 3rem;
   --eq-font-size-score-desktop: 3.5rem;
@@ -139,6 +142,7 @@
   --eq-icon-stroke: 2;
   --eq-icon-stroke-bold: 3;
   --eq-logo-size: 30px;
+  --eq-dialog-icon-size: 44px;
   --eq-content-width: 70rem;
   --eq-narrow-width: 47.5rem;
   --eq-filter-width: 17.5rem;
@@ -147,5 +151,5 @@
   --eq-breakdown-value-width: 4.375rem;
   --eq-review-number-width: 1.75rem;
   --eq-result-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-  --eq-dialog-width: 27.5rem;
+  --eq-dialog-width: 30rem;
 }
