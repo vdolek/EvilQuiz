@@ -1,21 +1,33 @@
 .header {
   display: flex;
   flex-direction: column;
-  gap: var(--eq-space-2);
+  gap: var(--eq-space-1);
 }
 
 .title {
   font-size: var(--eq-font-size-xl);
   font-weight: var(--eq-font-weight-bold);
-  line-height: 1.2;
+  line-height: var(--eq-line-height-tight);
 }
 
 .description {
   color: var(--eq-text-muted);
 }
 
+.desktopOnly {
+  display: none;
+}
+
 @media (min-width: 48rem) {
+  .header {
+    gap: var(--eq-space-1-5);
+  }
+
   .title {
     font-size: var(--eq-font-size-2xl);
+  }
+
+  .desktopOnly {
+    display: block;
   }
 }

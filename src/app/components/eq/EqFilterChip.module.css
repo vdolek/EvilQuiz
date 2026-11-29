@@ -1,0 +1,27 @@
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--eq-space-1-5);
+  min-width: 0;
+  height: var(--eq-control-height-sm);
+  padding: 0 var(--eq-space-1-5) 0 var(--eq-space-3);
+  border: 0;
+  border-radius: var(--eq-radius-pill);
+  background: var(--eq-accent-soft);
+  color: var(--eq-accent);
+  font-size: var(--eq-font-size-sm);
+  font-weight: var(--eq-font-weight-medium);
+  cursor: pointer;
+}
+
+/* Extends the hit area to the touch target. */
+.chip::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: var(--eq-touch-target);
+  transform: translateY(-50%);
+  content: '';
+}

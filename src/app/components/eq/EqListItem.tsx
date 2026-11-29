@@ -1,0 +1,32 @@
+import type { ReactNode } from 'react';
+import { Link } from 'react-router';
+import { EqIcon } from './EqIcon';
+import styles from './EqListItem.module.css';
+
+/** A link row of `EqList`: `meta` above the text clamped to two lines, `detail` below it. */
+export function EqListItem({
+  to,
+  meta,
+  children,
+  detail,
+}: {
+  to: string;
+  meta: ReactNode;
+  children: ReactNode;
+  detail?: ReactNode;
+}) {
+  return (
+    <li>
+      <Link to={to} className={styles.item}>
+        <span className={styles.content}>
+          {meta}
+          <span className={styles.text}>{children}</span>
+          {detail !== undefined && <span className={styles.detail}>{detail}</span>}
+        </span>
+        <span className={styles.chevron}>
+          <EqIcon name="chevronRight" size="lg" />
+        </span>
+      </Link>
+    </li>
+  );
+}

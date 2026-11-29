@@ -7,11 +7,13 @@
   --eq-text: #15202b;
   --eq-text-secondary: #3a4550;
   --eq-text-muted: #55606c;
+  --eq-text-faint: #8a949e;
   --eq-border: #dde2e8;
   --eq-border-strong: #ced5dd;
   --eq-divider: #eef1f4;
   --eq-track: #e6eaee;
   --eq-shadow: 0 8px 24px rgb(21 32 43 / 12%);
+  --eq-highlight: #fff0b3;
 
   /* Accent */
   --eq-accent: #2b4fb8;
@@ -36,40 +38,73 @@
 
   /* Font */
   --eq-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --eq-font-size-2xs: 0.75rem;
   --eq-font-size-xs: 0.8125rem;
   --eq-font-size-sm: 0.875rem;
   --eq-font-size-base: 0.9375rem;
   --eq-font-size-md: 1rem;
+  --eq-font-size-subtitle: 1.0625rem;
   --eq-font-size-lg: 1.125rem;
+  --eq-font-size-question: 1.25rem;
+  --eq-font-size-question-desktop: 1.5rem;
   --eq-font-size-xl: 1.625rem;
   --eq-font-size-2xl: 1.875rem;
   --eq-font-weight-medium: 500;
   --eq-font-weight-bold: 600;
   --eq-font-weight-heavy: 700;
   --eq-line-height: 1.5;
+  --eq-line-height-tight: 1.2;
+  --eq-line-height-question: 1.35;
+  --eq-line-height-note: 1.55;
+  --eq-line-height-prose: 1.6;
+  --eq-letter-spacing-label: 0.02em;
 
   /* Spacing */
+  --eq-space-px: 1px;
+  --eq-space-0-5: 2px;
+  --eq-space-0-75: 3px;
   --eq-space-1: 4px;
+  --eq-space-1-5: 6px;
   --eq-space-2: 8px;
   --eq-space-2-5: 10px;
   --eq-space-3: 12px;
+  --eq-space-3-5: 14px;
   --eq-space-4: 16px;
+  --eq-space-4-5: 18px;
   --eq-space-5: 20px;
+  --eq-space-5-5: 22px;
   --eq-space-6: 24px;
   --eq-space-7: 28px;
   --eq-space-8: 32px;
   --eq-space-10: 40px;
 
   /* Shapes and sizes */
+  --eq-radius-xs: 3px;
   --eq-radius-sm: 8px;
   --eq-radius-md: 10px;
   --eq-radius-lg: 12px;
   --eq-radius-xl: 16px;
   --eq-radius-pill: 999px;
   --eq-touch-target: 44px;
+  --eq-control-height-sm: 36px;
+  --eq-control-height-nav: 40px;
+  --eq-field-height: 48px;
+  --eq-chip-height: 26px;
+  --eq-checkbox-size: 18px;
+  --eq-option-number-size: 28px;
+  --eq-tab-height: 56px;
   --eq-header-height: 56px;
   --eq-header-height-desktop: 64px;
+  --eq-icon-xs: 14px;
+  --eq-icon-sm: 16px;
+  --eq-icon-md: 18px;
+  --eq-icon-lg: 20px;
+  --eq-icon-xl: 22px;
+  --eq-icon-stroke: 2;
+  --eq-icon-stroke-bold: 3;
   --eq-logo-size: 30px;
   --eq-content-width: 70rem;
   --eq-narrow-width: 47.5rem;
+  --eq-filter-width: 17.5rem;
+  --eq-aside-width: 21.25rem;
 }

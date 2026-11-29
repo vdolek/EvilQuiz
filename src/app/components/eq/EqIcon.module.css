@@ -1,0 +1,45 @@
+.icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--eq-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bold {
+  stroke-width: var(--eq-icon-stroke-bold);
+}
+
+.xs {
+  width: var(--eq-icon-xs);
+  height: var(--eq-icon-xs);
+}
+
+.sm {
+  width: var(--eq-icon-sm);
+  height: var(--eq-icon-sm);
+}
+
+.md {
+  width: var(--eq-icon-md);
+  height: var(--eq-icon-md);
+}
+
+.lg {
+  width: var(--eq-icon-lg);
+  height: var(--eq-icon-lg);
+}
+
+.xl,
+.tab {
+  width: var(--eq-icon-xl);
+  height: var(--eq-icon-xl);
+}
+
+@media (min-width: 48rem) {
+  .tab {
+    width: var(--eq-icon-md);
+    height: var(--eq-icon-md);
+  }
+}
