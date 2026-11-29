@@ -24,6 +24,19 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        // The content, the libraries and the app code change apart, so a release keeps the unchanged parts cached.
+        codeSplitting: {
+          groups: [
+            { name: 'content', test: /app\/content\/.*\.json$/ },
+            { name: 'vendor', test: /node_modules/ },
+          ],
+        },
+      },
+    },
+  },
   resolve: {
     tsconfigPaths: true,
   },
