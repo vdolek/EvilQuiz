@@ -6,12 +6,13 @@
 
 .title {
   font-size: var(--eq-font-size-xl);
-  font-weight: var(--eq-font-weight-bold);
+  font-weight: var(--eq-font-weight-heavy);
   line-height: var(--eq-line-height-tight);
 }
 
 .description {
   color: var(--eq-text-muted);
+  font-size: var(--eq-font-size-base);
 }
 
 .desktopOnly {
@@ -25,6 +26,10 @@
 
   .title {
     font-size: var(--eq-font-size-2xl);
+  }
+
+  .description {
+    font-size: var(--eq-font-size-md);
   }
 
   .desktopOnly {
