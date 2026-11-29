@@ -3,13 +3,17 @@ import { EqDateTime } from './EqDateTime';
 import { EqStatus } from './EqStatus';
 import styles from './EqHistoryRow.module.css';
 
-/** One answer of `EqHistoryDay`; on mobile the whole row links to the question. */
+/**
+ * One answer of `EqHistoryDay`, with `correctAnswer` under a wrong one; on mobile the whole row
+ * links to the question.
+ */
 export function EqHistoryRow({
   at,
   to,
   question,
   category,
   answer,
+  correctAnswer,
   right,
   mode,
 }: {
@@ -18,6 +22,7 @@ export function EqHistoryRow({
   question: string;
   category: string;
   answer: string;
+  correctAnswer?: string | undefined;
   right: boolean;
   mode: string;
 }) {
@@ -37,6 +42,9 @@ export function EqHistoryRow({
           <span className={styles.mobile}>Odpověď: </span>
           {answer}
         </span>
+        {correctAnswer !== undefined && (
+          <span className={[styles.clamp, styles.correct].join(' ')}>Správně: {correctAnswer}</span>
+        )}
       </td>
       <td className={styles.result}>
         <EqStatus result={right ? 'right' : 'wrong'} />

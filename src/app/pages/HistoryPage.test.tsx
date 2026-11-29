@@ -49,6 +49,9 @@ describe('HistoryPage', () => {
     renderAt('/historie');
     await rows();
 
+    fireEvent.change(screen.getByRole('combobox', { name: 'Výsledek' }), { target: { value: 'spravne' } });
+    expect(await rows()).toEqual(['Hmotným předmětem útoku je:']);
+
     fireEvent.change(screen.getByRole('combobox', { name: 'Výsledek' }), { target: { value: 'spatne' } });
     expect(await rows()).toEqual(['Čas náleží v rámci skutkové podstaty do:', 'Osobě neznámého pobytu soud ustanoví:']);
 

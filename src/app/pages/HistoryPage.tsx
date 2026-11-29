@@ -30,6 +30,7 @@ const categoryOptions = [
 ];
 const resultOptions = [
   { value: '', label: 'Správně i špatně' },
+  { value: 'spravne', label: 'Jen správně' },
   { value: 'spatne', label: 'Jen špatně' },
 ];
 const modeOptions = [
@@ -66,7 +67,7 @@ export function HistoryPage() {
   }
 
   const category = categories.find((candidate) => candidate.id === params.get('kategorie'));
-  const wrongOnly = params.get('vysledek') === 'spatne';
+  const result = resultOptions.find((option) => option.value === params.get('vysledek'))?.value ?? '';
   const modeParam = params.get('rezim');
   const modeKey = modeParam === 'kviz' || modeParam === 'test' ? modeParam : undefined;
   const mode = modeKey === undefined ? undefined : modeParams[modeKey];
@@ -76,7 +77,8 @@ export function HistoryPage() {
     const question = questionById.get(answer.questionId);
     return question !== undefined &&
       (category === undefined || question.category === category.id) &&
-      (!wrongOnly || !answer.correct) &&
+      (result !== 'spatne' || !answer.correct) &&
+      (result !== 'spravne' || answer.correct) &&
       (mode === undefined || answer.mode === mode)
       ? [{ answer, question }]
       : [];
@@ -119,7 +121,7 @@ export function HistoryPage() {
     );
   }
 
-  const active = [category !== undefined, wrongOnly, mode !== undefined].filter(Boolean).length;
+  const active = [category !== undefined, result !== '', mode !== undefined].filter(Boolean).length;
   const count = numberFormat.format(answers.length);
   const form = plural.select(answers.length);
   const counted = `${count} ${form === 'one' ? 'odpověď' : form === 'few' ? 'odpovědi' : 'odpovědí'}`;
@@ -190,7 +192,7 @@ export function HistoryPage() {
         <EqSelect
           variant="filter"
           label="Výsledek"
-          value={wrongOnly ? 'spatne' : ''}
+          value={result}
           options={resultOptions}
           onChange={(value) => {
             change('vysledek', value);
@@ -243,6 +245,7 @@ export function HistoryPage() {
                   question={question.text}
                   category={categoryById[question.category].short}
                   answer={question.options[answer.chosen] ?? ''}
+                  correctAnswer={answer.correct ? undefined : question.options[question.correct]}
                   right={answer.correct}
                   mode={modeNames[answer.mode]}
                 />
