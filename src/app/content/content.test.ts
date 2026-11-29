@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { categories, questions, tests } from '@/content/content';
+import { categories, comments, questions, tests } from '@/content/content';
 
 describe('content', () => {
   it('keeps every question well formed', () => {
@@ -23,6 +23,17 @@ describe('content', () => {
         .sort((a, b) => a - b);
 
       expect(numbers, test.id).toEqual(Array.from({ length: 60 }, (_, index) => index + 1));
+    }
+  });
+
+  it('gives every question exactly one comment with https sources', () => {
+    expect(comments.map((comment) => comment.id).sort()).toEqual(questions.map((question) => question.id).sort());
+
+    for (const comment of comments) {
+      expect(comment.comment.trim(), comment.id).not.toBe('');
+      for (const source of comment.sources) {
+        expect(source.url, comment.id).toMatch(/^https:\/\//);
+      }
     }
   });
 });
