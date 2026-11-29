@@ -5,13 +5,26 @@
   background: var(--eq-surface);
 }
 
-.title {
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--eq-space-3);
   margin-bottom: var(--eq-space-1-5);
+}
+
+.title {
   color: var(--eq-text-muted);
   font-size: var(--eq-font-size-xs);
   font-weight: var(--eq-font-weight-bold);
   letter-spacing: var(--eq-letter-spacing-label);
   text-transform: uppercase;
+}
+
+.detail {
+  color: var(--eq-text-muted);
+  font-size: var(--eq-font-size-sm);
+  white-space: nowrap;
 }
 
 .rows {
@@ -25,7 +38,7 @@
     padding: var(--eq-space-5) var(--eq-space-6) var(--eq-space-2);
   }
 
-  .title {
+  .head {
     margin-bottom: var(--eq-space-2);
   }
 }

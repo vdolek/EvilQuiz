@@ -17,6 +17,14 @@ export function useAnswers() {
   return useLiveQuery(() => db.answers.orderBy('answeredAt').reverse().toArray());
 }
 
+/** The answers to one question, newest first; undefined while loading. */
+export function useQuestionAnswers(questionId: string) {
+  return useLiveQuery(
+    () => db.answers.where('questionId').equals(questionId).reverse().sortBy('answeredAt'),
+    [questionId],
+  );
+}
+
 /** The last answer to each answered question, by question id; undefined while loading. */
 export function useLastAnswers() {
   return useLiveQuery(async () => {

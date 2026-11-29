@@ -1,0 +1,30 @@
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eq-space-0-5);
+  padding: var(--eq-space-3) 0;
+  border-top: 1px solid var(--eq-divider);
+  font-size: var(--eq-font-size-base);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--eq-space-3);
+}
+
+.when {
+  font-weight: var(--eq-font-weight-medium);
+}
+
+.detail {
+  color: var(--eq-text-muted);
+  font-size: var(--eq-font-size-sm);
+}
+
+@media (min-width: 48rem) {
+  .row {
+    gap: var(--eq-space-1);
+  }
+}

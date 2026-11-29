@@ -1,4 +1,5 @@
 import { useParams } from 'react-router';
+import { EqAnswerRow } from '@/components/eq/EqAnswerRow';
 import { EqCard } from '@/components/eq/EqCard';
 import { EqCardTitle } from '@/components/eq/EqCardTitle';
 import { EqChip } from '@/components/eq/EqChip';
@@ -13,29 +14,47 @@ import { EqRow } from '@/components/eq/EqRow';
 import { EqRowsCard } from '@/components/eq/EqRowsCard';
 import { EqSourceList } from '@/components/eq/EqSourceList';
 import { categoryById, comments, questions, testName } from '@/content/content';
+import { useQuestionAnswers } from '@/data/answers';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
+const modeNames = { quiz: 'Kvíz', test: 'Cvičný test' };
+
 export function QuestionPage() {
-  const { id } = useParams();
+  const { id = '' } = useParams();
+  const answers = useQuestionAnswers(id);
   const question = questions.find((candidate) => candidate.id === id);
   const comment = comments.find((candidate) => candidate.id === id);
   if (question === undefined || comment === undefined) {
     return <NotFoundPage />;
   }
 
+  const right = answers?.filter((answer) => answer.correct).length ?? 0;
+  // "ze" before the single digits read with a leading consonant cluster, as the canvas writes it.
+  const of = answers !== undefined && [2, 3, 4, 6, 7].includes(answers.length) ? 'ze' : 'z';
+
   return (
     <EqColumns
       aside={
-        // "Moje odpovědi" comes with the answer history.
-        <EqRowsCard title="Padla v testech">
-          {question.occurrences
-            .toSorted((a, b) => b.test.localeCompare(a.test))
-            .map((occurrence) => (
-              <EqRow key={occurrence.test} end={`ot. ${String(occurrence.number)}`}>
-                {testName(occurrence.test)}
-              </EqRow>
-            ))}
-        </EqRowsCard>
+        <>
+          {answers !== undefined && answers.length > 0 && (
+            <EqRowsCard title="Moje odpovědi" detail={`${String(right)} ${of} ${String(answers.length)} správně`}>
+              {answers.map((answer) => (
+                <EqAnswerRow key={answer.id} at={answer.answeredAt} right={answer.correct}>
+                  {`${modeNames[answer.mode]} · „${question.options[answer.chosen] ?? ''}“`}
+                </EqAnswerRow>
+              ))}
+            </EqRowsCard>
+          )}
+          <EqRowsCard title="Padla v testech">
+            {question.occurrences
+              .toSorted((a, b) => b.test.localeCompare(a.test))
+              .map((occurrence) => (
+                <EqRow key={occurrence.test} end={`ot. ${String(occurrence.number)}`}>
+                  {testName(occurrence.test)}
+                </EqRow>
+              ))}
+          </EqRowsCard>
+        </>
       }
     >
       <EqCard variant="question">
