@@ -8,8 +8,36 @@
   background: var(--eq-surface);
 }
 
+.question,
+.comment {
+  padding: var(--eq-space-4-5);
+}
+
+.question {
+  gap: var(--eq-space-3-5);
+}
+
+.comment {
+  font-size: var(--eq-font-size-base);
+  line-height: var(--eq-line-height-prose);
+}
+
 @media (min-width: 48rem) {
   .card {
     padding: var(--eq-space-6);
+  }
+
+  .question,
+  .comment {
+    padding: var(--eq-space-7);
+  }
+
+  .question {
+    gap: var(--eq-space-5);
+  }
+
+  .comment {
+    gap: var(--eq-space-4);
+    font-size: var(--eq-font-size-md);
   }
 }

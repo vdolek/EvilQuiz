@@ -1,0 +1,6 @@
+.mark {
+  padding: 0 var(--eq-space-px);
+  border-radius: var(--eq-radius-xs);
+  background: var(--eq-highlight);
+  color: inherit;
+}

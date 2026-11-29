@@ -1,0 +1,48 @@
+import type { ReactNode } from 'react';
+import styles from './EqIcon.module.css';
+
+const shapes = {
+  home: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />,
+  list: <path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" />,
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </>
+  ),
+  filter: <path d="M3 5h18l-7 8v6l-4 2v-8z" />,
+  close: <path d="M18 6 6 18M6 6l12 12" />,
+  check: <path d="M20 6 9 17l-5-5" />,
+  chevronLeft: <path d="m15 6-6 6 6 6" />,
+  chevronRight: <path d="m9 6 6 6-6 6" />,
+  warning: (
+    <>
+      <path d="M12 3 2 20h20z" />
+      <path d="M12 10v4M12 17h.01" />
+    </>
+  ),
+  book: (
+    <>
+      <path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z" />
+      <path d="M4 21V5" />
+    </>
+  ),
+  external: <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
+} satisfies Record<string, ReactNode>;
+
+export type EqIconName = keyof typeof shapes;
+
+/** `tab` is the navigation size: large in the mobile tab bar, smaller in the desktop header. */
+export type EqIconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'tab';
+
+export function EqIcon({ name, size, bold = false }: { name: EqIconName; size: EqIconSize; bold?: boolean }) {
+  return (
+    <svg
+      className={[styles.icon, styles[size], bold && styles.bold].filter(Boolean).join(' ')}
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      {shapes[name]}
+    </svg>
+  );
+}

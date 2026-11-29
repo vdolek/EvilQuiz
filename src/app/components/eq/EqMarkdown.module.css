@@ -1,0 +1,20 @@
+.markdown p,
+.markdown ul {
+  margin: 0 0 var(--eq-space-2-5);
+}
+
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown ul {
+  padding-left: var(--eq-space-5);
+}
+
+.markdown li {
+  margin: var(--eq-space-1) 0;
+}
+
+.markdown strong {
+  font-weight: var(--eq-font-weight-heavy);
+}

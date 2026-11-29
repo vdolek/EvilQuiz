@@ -1,0 +1,12 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--eq-space-1-5);
+}
+
+@media (min-width: 48rem) {
+  .row {
+    gap: var(--eq-space-2);
+  }
+}

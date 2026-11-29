@@ -1,0 +1,13 @@
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--eq-space-3);
+  padding: var(--eq-space-3) 0;
+  border-top: 1px solid var(--eq-divider);
+  font-size: var(--eq-font-size-base);
+}
+
+.end {
+  color: var(--eq-text-muted);
+  white-space: nowrap;
+}

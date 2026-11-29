@@ -1,0 +1,57 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { createMemoryRouter, RouterProvider } from 'react-router';
+import { describe, expect, it } from 'vitest';
+import { routes } from '@/shell/routes';
+
+function renderAt(path: string) {
+  render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />);
+}
+
+describe('QuestionsPage', () => {
+  it('lists every question', async () => {
+    renderAt('/otazky');
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Otázky' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Nalezeno 770 otázek');
+  });
+
+  it('searches the text and the options regardless of case and diacritics', async () => {
+    renderAt('/otazky?q=ZASTUPITELSTVI');
+    const folded = (await screen.findByRole('status')).textContent;
+    const answer = screen.getByRole('link', { name: /Kárným soudem ve věcech státních zástupců je:/ });
+
+    expect(answer).toHaveTextContent('Odpověď: „kárný senát při Nejvyšším státním zastupitelství“');
+
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Hledat v otázkách a odpovědích' }), {
+      target: { value: 'zastupitelství' },
+    });
+
+    expect(screen.getByRole('status')).toHaveTextContent(folded);
+    expect(screen.getByRole('status')).not.toHaveTextContent('Nalezeno 0 otázek');
+  });
+
+  it('requires every searched word', async () => {
+    renderAt('/otazky?q=kárným zastupitelství');
+
+    expect(
+      await screen.findByRole('link', { name: /Kárným soudem ve věcech státních zástupců je:/ }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Role státního zastupitelství/ })).not.toBeInTheDocument();
+  });
+
+  it('combines the category, test and warning filters', async () => {
+    renderAt('/otazky');
+
+    fireEvent.click(await screen.findByRole('checkbox', { name: /Obecné znalosti/ }));
+    expect(screen.getByRole('status')).toHaveTextContent('Nalezeno 140 otázek');
+
+    fireEvent.change(screen.getByRole('combobox', { name: 'Test' }), { target: { value: '2026-03' } });
+    expect(screen.getByRole('status')).toHaveTextContent('Nalezeno 10 otázek');
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Jen s upozorněním Pozor' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Nalezena 1 otázka');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Zrušit filtry' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Nalezeno 770 otázek');
+  });
+});

@@ -5,7 +5,8 @@ export type EqButtonVariant = 'primary' | 'secondary';
 
 export function EqButton({
   variant = 'primary',
+  size = 'md',
   ...props
-}: { variant?: EqButtonVariant } & Omit<ComponentProps<'button'>, 'className'>) {
-  return <button type="button" className={[styles.button, styles[variant]].join(' ')} {...props} />;
+}: { variant?: EqButtonVariant; size?: 'md' | 'sm' } & Omit<ComponentProps<'button'>, 'className'>) {
+  return <button type="button" className={[styles.button, styles[variant], styles[size]].join(' ')} {...props} />;
 }

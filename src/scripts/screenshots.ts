@@ -35,7 +35,7 @@ for (const { width, height, isMobile } of sizes) {
   page.on('pageerror', (error) => broken.push(`${screen} @${String(width)}: ${error.message}`));
 
   for (const target of targets) {
-    const [name, path] = target.split('=', 2);
+    const [name, path] = /^([^=]+)=(.+)$/.exec(target)?.slice(1) ?? [];
     if (name === undefined || path === undefined) {
       console.error(`${target} is not <name>=<path>`);
       process.exit(2);
