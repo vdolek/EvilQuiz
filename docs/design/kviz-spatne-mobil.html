@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kvíz – špatně – mobil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2B4FB8}a:hover{color:#213F96}
+.r{font-family:Inter,system-ui,sans-serif;color:#15202B;background:#F3F5F7;font-size:16px;line-height:1.5;font-feature-settings:"tnum" 1}
+.mtop{height:56px;background:#fff;border-bottom:1px solid #DDE2E8;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;flex:none}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid #DDE2E8;padding-bottom:20px;flex:none}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;font-size:12px;font-weight:500;color:#55606C;text-decoration:none}
+.tabs a.on{color:#2B4FB8}
+.btn{background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;font:600 15px/1.2 Inter,sans-serif;border:1px solid transparent;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn-p{background:#2B4FB8;color:#fff}
+.btn-q{background:transparent;color:#2B4FB8}
+.muted{color:#55606C}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:500;background:#EEF1F4;color:#3A4550;white-space:nowrap}
+.opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:1px solid #DDE2E8;border-radius:12px;background:#fff;color:#55606C;flex-wrap:wrap}
+.opt-n{flex:none;width:28px;height:28px;border-radius:8px;background:#EEF1F4;display:grid;place-items:center;font-weight:600;font-size:14px;color:#3A4550}
+.opt-ok{background:#E6F3EC;border-color:#8CC5A6;color:#15202B}
+.opt-ok .opt-n{background:#1D6B4A;color:#fff}
+.opt-bad{background:#FBEAE5;border-color:#E3A796;color:#15202B}
+.opt-bad .opt-n{background:#A83A1F;color:#fff}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;margin-left:auto}
+.res{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;font-weight:600;font-size:17px}
+.res-bad{background:#FBEAE5;color:#A83A1F}
+.md p{margin:0 0 8px}.md ul{margin:0;padding-left:20px}
+.src{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
+.actbar{background:#fff;border-top:1px solid #DDE2E8;padding:12px 16px;flex:none}
+.md li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="r" style="width:390px;height:1170px;display:flex;flex-direction:column">
+  <header class="mtop">
+    <div style="display:flex;flex-direction:column;line-height:1.25;flex:1;min-width:0">
+      <span style="font-weight:600">Kvíz · 17. otázka</span>
+      <span class="muted" style="font-size:13px;display:flex;align-items:center;gap:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D6B4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>13 z 17 správně</span>
+    </div>
+    <button class="btn btn-q" type="button">Ukončit</button>
+  </header>
+
+  <main style="flex:1;padding:16px;display:flex;flex-direction:column;gap:16px">
+    <div class="res res-bad" role="status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Špatně</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">Ústavní právo</span><span class="chip">padla 1×</span></div>
+    <h1 style="margin:0;font-size:19px;line-height:1.4;font-weight:600">Pro přijetí ústavního zákona je v ČR potřeba:</h1>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="opt"><span class="opt-n">1</span><span style="flex:1;min-width:0">souhlasu nadpoloviční většiny všech poslanců a nadpoloviční většiny všech senátorů</span></div>
+      <div class="opt opt-bad"><span class="opt-n">2</span><span style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:0"><span>souhlasu třípětinové většiny všech poslanců a třípětinové většiny všech senátorů</span><span class="tag" style="margin-left:0;color:#A83A1F"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Tvoje odpověď</span></span></div>
+      <div class="opt opt-ok"><span class="opt-n">3</span><span style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:0"><span>souhlasu třípětinové většiny všech poslanců a třípětinové většiny přítomných senátorů</span><span class="tag" style="margin-left:0;color:#1D6B4A"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Správná odpověď</span></span></div>
+      <div class="opt"><span class="opt-n">4</span><span style="flex:1;min-width:0">souhlasu nadpoloviční většiny všech poslanců a nadpoloviční většiny přítomných senátorů</span></div>
+    </div>
+    <section style="background:#fff;border:1px solid #DDE2E8;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px">
+      <h2 style="margin:0;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B4FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"></path><path d="M4 21V5"></path></svg>Komentář</h2>
+      <div class="md" style="font-size:15px;line-height:1.6">
+        <p>K přijetí <strong>ústavního zákona</strong> je třeba souhlasu <strong>třípětinové většiny všech poslanců</strong> a <strong>třípětinové většiny přítomných senátorů</strong> (čl. 39 odst. 4 Ústavy). Pomůcka: ve Sněmovně se počítají všichni, v Senátu jen přítomní.</p>
+      </div>
+      <a class="src" href="https://www.zakonyprolidi.cz/cs/1993-1#cl39">čl. 39 odst. 4 Ústavy ČR (ústavní zákon č. 1/1993 Sb.)<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+    </section>
+    <p class="muted" style="margin:0;font-size:14px">Otázka se ti brzy vrátí.</p>
+  </main>
+
+  <div class="actbar"><a class="btn btn-p" href="#" style="width:100%;min-height:52px;font-size:16px">Další otázka<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+  <nav class="tabs" aria-label="Hlavní navigace">
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Přehled</a>
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg>Otázky</a>
+    <a class="on" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Kvíz</a>
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M9 2h6"></path></svg>Test</a>
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path></svg>Historie</a>
+  </nav>
+</div>
+</body>
+</html>

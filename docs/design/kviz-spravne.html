@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kvíz – správně – desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2B4FB8}a:hover{color:#213F96}
+.r{font-family:Inter,system-ui,sans-serif;color:#15202B;background:#F3F5F7;font-size:16px;line-height:1.5;font-feature-settings:"tnum" 1}
+.hdr{height:64px;background:#fff;border-bottom:1px solid #DDE2E8;display:flex;justify-content:center;flex:none}
+.hdr-in{width:1120px;display:flex;align-items:center;gap:32px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#15202B;text-decoration:none}
+.logo{width:30px;height:30px;display:block;flex:none}
+.nav{display:flex;gap:4px}
+.nav a{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;color:#55606C;text-decoration:none;font-weight:500;font-size:15px}
+.nav a.on{background:#EAF0FD;color:#2B4FB8}
+.card{background:#fff;border:1px solid #DDE2E8;border-radius:16px}
+.btn{background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px/1.2 Inter,sans-serif;border:1px solid transparent;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn-p{background:#2B4FB8;color:#fff}
+.btn-s{background:#fff;color:#15202B;border-color:#CED5DD}
+.muted{color:#55606C}
+.lbl{font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#55606C}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:500;background:#EEF1F4;color:#3A4550;white-space:nowrap}
+.opt{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px;border:1px solid #DDE2E8;border-radius:12px;background:#fff;color:#55606C}
+.opt-n{flex:none;width:30px;height:30px;border-radius:8px;background:#EEF1F4;display:grid;place-items:center;font-weight:600;font-size:14px;color:#3A4550}
+.opt-ok{background:#E6F3EC;border-color:#8CC5A6;color:#15202B}
+.opt-ok .opt-n{background:#1D6B4A;color:#fff}
+.tag{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;white-space:nowrap}
+.res{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;font-weight:600;font-size:18px}
+.res-ok{background:#E6F3EC;color:#1D6B4A}
+.md p{margin:0}
+.kbd{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 6px;border:1px solid rgba(255,255,255,.55);border-radius:6px;font-size:12px;font-weight:600}
+.src{display:flex;align-items:center;gap:8px;font-size:15px;min-height:32px}
+.md li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="r" style="width:1440px;height:1210px;display:flex;flex-direction:column">
+  <header class="hdr">
+    <div class="hdr-in">
+      <a class="brand" href="#"><svg class="logo" width="30" height="30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="eqlogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C66DA"/><stop offset="1" stop-color="#1F3C93"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#eqlogo)"/><path d="M166 186Q130 128 138 70Q172 116 214 132Z" fill="#fff"/><path d="M346 186Q382 128 374 70Q340 116 298 132Z" fill="#fff"/><path d="M180 226a76 76 0 1 1 112 67c-24 13-36 30-36 54v8" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="420" r="32" fill="#4CC98E"/></svg>EvilQuiz</a>
+      <nav class="nav" aria-label="Hlavní navigace">
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Přehled</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg>Otázky</a>
+        <a class="on" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Kvíz</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M9 2h6"></path></svg>Cvičný test</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path></svg>Historie</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="width:760px;margin:0 auto;padding:32px 0 40px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;flex-direction:column">
+        <span style="font-weight:600">Kvíz · všechny kategorie</span>
+        <span class="muted" style="font-size:14px">16. otázka</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <span style="display:flex;align-items:center;gap:8px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D6B4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>13 z 16 správně</span>
+        <button class="btn btn-s" type="button">Ukončit kvíz</button>
+      </div>
+    </div>
+
+    <section class="card" style="padding:32px;display:flex;flex-direction:column;gap:22px">
+      <div class="res res-ok" role="status"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Správně</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">Trestní právo</span><span class="chip">padla 1×</span></div>
+      <h1 style="margin:0;font-size:22px;line-height:1.4;font-weight:600">Jaká je celková nejvyšší přípustná doba trvání vazby v trestním řízení u dospělého pachatele?</h1>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="opt"><span class="opt-n">1</span><span style="flex:1;min-width:0">5 let</span></div>
+        <div class="opt opt-ok"><span class="opt-n">2</span><span style="flex:1;min-width:0">4 roky</span><span class="tag" style="color:#1D6B4A"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Tvoje odpověď</span></div>
+        <div class="opt"><span class="opt-n">3</span><span style="flex:1;min-width:0">3 roky</span></div>
+        <div class="opt"><span class="opt-n">4</span><span style="flex:1;min-width:0">7 let</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;border-top:1px solid #EEF1F4;padding-top:20px">
+        <h2 style="margin:0;font-size:17px;font-weight:600;display:flex;align-items:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B4FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"></path><path d="M4 21V5"></path></svg>Komentář</h2>
+        <div class="md" style="line-height:1.6">
+          <p>Celková doba vazby nesmí přesáhnout <strong>4 roky</strong>, je-li stíhán <strong>zvlášť závažný zločin, za který lze uložit výjimečný trest</strong> (§ 72a odst. 1 písm. d) tr. ř.). Škála podle písm. a) až d):</p>
+          <ul><li>přečin: 1 rok</li><li>zločin: 2 roky</li><li>zvlášť závažný zločin: 3 roky</li><li>zvlášť závažný zločin s možností výjimečného trestu: 4 roky</li></ul>
+        </div>
+        <a class="src" href="https://www.zakonyprolidi.cz/cs/1961-141#p72a">§ 72a odst. 1 zákona č. 141/1961 Sb., trestní řád<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+      </div>
+    </section>
+
+    <div style="display:flex;justify-content:flex-end">
+      <a class="btn btn-p" href="#" style="min-height:52px;padding:0 24px;font-size:16px">Další otázka<span class="kbd">Enter</span></a>
+    </div>
+  </main>
+</div>
+</body>
+</html>

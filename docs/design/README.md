@@ -1,0 +1,25 @@
+# Design
+
+Static exports of the design canvas. A file is one screen at 1440 px; a file with the `-mobil`
+suffix is the same screen at 390 px. The exports are binding on values: colour, spacing, radius,
+font size and icon come from here. The canvas is drawn in Inter; the app uses the system font
+stack. The data on the screens is real questions and verified comments; the answers and statistics
+are made up.
+
+Open a file directly in a browser. Links and forms do nothing.
+
+| File | Screen | Route |
+| --- | --- | --- |
+| [`prehled.html`](prehled.html), [`prehled-mobil.html`](prehled-mobil.html) | Overview with per-category statistics | `/` |
+| [`otazky.html`](otazky.html), [`otazky-mobil.html`](otazky-mobil.html) | Question list with search and filters | `/otazky` |
+| [`detail.html`](detail.html), [`detail-mobil.html`](detail-mobil.html) | Question detail with comment and own answers | `/otazky/:id` |
+| [`upozorneni.html`](upozorneni.html) | The "Pozor" note on an outdated or disputed answer | detail, quiz |
+| [`kviz-nastaveni.html`](kviz-nastaveni.html), [`kviz-nastaveni-mobil.html`](kviz-nastaveni-mobil.html) | Quiz setup | `/kviz` |
+| [`kviz-otazka.html`](kviz-otazka.html), [`kviz-otazka-mobil.html`](kviz-otazka-mobil.html) | Quiz question before answering | `/kviz` |
+| [`kviz-spravne.html`](kviz-spravne.html), [`kviz-spravne-mobil.html`](kviz-spravne-mobil.html) | Quiz after a right answer | `/kviz` |
+| [`kviz-spatne.html`](kviz-spatne.html), [`kviz-spatne-mobil.html`](kviz-spatne-mobil.html) | Quiz after a wrong answer | `/kviz` |
+| [`test-probiha.html`](test-probiha.html), [`test-probiha-mobil.html`](test-probiha-mobil.html) | Practice test in progress | `/cvicny-test` |
+| [`test-vysledek.html`](test-vysledek.html), [`test-vysledek-mobil.html`](test-vysledek-mobil.html) | Practice test result | `/cvicny-test` |
+| [`historie.html`](historie.html), [`historie-mobil.html`](historie-mobil.html) | Answer history | `/historie` |
+| [`historie-smazat.html`](historie-smazat.html), [`historie-smazat-mobil.html`](historie-smazat-mobil.html) | Delete history confirmation | `/historie` |
+| [`logo.html`](logo.html) | Logo variants; the app uses variant 4 | `public/favicon.svg` |

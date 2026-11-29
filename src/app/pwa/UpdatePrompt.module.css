@@ -16,7 +16,7 @@
   gap: var(--eq-space-3);
   padding: var(--eq-space-4);
   border: 1px solid var(--eq-border);
-  border-radius: var(--eq-radius-lg);
+  border-radius: var(--eq-radius-xl);
   background: var(--eq-surface);
   box-shadow: var(--eq-shadow);
   font-size: var(--eq-font-size-sm);

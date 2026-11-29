@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historie – mobil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2B4FB8}a:hover{color:#213F96}
+.r{font-family:Inter,system-ui,sans-serif;color:#15202B;background:#F3F5F7;font-size:16px;line-height:1.5;font-feature-settings:"tnum" 1}
+.mtop{height:56px;background:#fff;border-bottom:1px solid #DDE2E8;display:flex;align-items:center;gap:10px;padding:0 16px;flex:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#15202B;text-decoration:none}
+.logo{width:30px;height:30px;display:block;flex:none}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid #DDE2E8;padding-bottom:20px;flex:none}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;font-size:12px;font-weight:500;color:#55606C;text-decoration:none}
+.tabs a.on{color:#2B4FB8}
+.card{background:#fff;border:1px solid #DDE2E8;border-radius:16px}
+.btn{background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;font:600 15px/1.2 Inter,sans-serif;border:1px solid transparent;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn-s{background:#fff;color:#15202B;border-color:#CED5DD}
+.btn-dg{background:#fff;color:#A83A1F;border-color:#E3A796}
+.muted{color:#55606C}
+.lbl{font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#55606C}
+.st{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.st-ok{background:#E6F3EC;color:#1D6B4A}
+.st-bad{background:#FBEAE5;color:#A83A1F}
+.h{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-top:1px solid #EEF1F4;text-decoration:none;color:#15202B}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="r" style="width:390px;height:1290px;display:flex;flex-direction:column">
+  <header class="mtop"><a class="brand" href="#"><svg class="logo" width="30" height="30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="eqlogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C66DA"/><stop offset="1" stop-color="#1F3C93"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#eqlogo)"/><path d="M166 186Q130 128 138 70Q172 116 214 132Z" fill="#fff"/><path d="M346 186Q382 128 374 70Q340 116 298 132Z" fill="#fff"/><path d="M180 226a76 76 0 1 1 112 67c-24 13-36 30-36 54v8" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="420" r="32" fill="#4CC98E"/></svg>EvilQuiz</a></header>
+
+  <main style="flex:1;padding:20px 16px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h1 style="margin:0;font-size:26px;line-height:1.2;font-weight:700">Historie</h1>
+      <button class="btn btn-dg" type="button" style="min-height:40px;padding:0 12px;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg>Smazat</button>
+    </div>
+    <p style="margin:0;font-size:14px" class="muted">1 046 odpovědí od 3. 11. 2026, jen v tomto prohlížeči.</p>
+    <div><button class="btn btn-s" type="button" style="min-height:40px;padding:0 12px;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"></path></svg>Filtry</button></div>
+
+    <h2 class="lbl" style="margin:6px 0 0">Dnes, 29. 11. 2026</h2>
+    <div class="card" style="overflow:hidden">
+      <a class="h" href="#" style="border-top:0">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" style="font-size:13px">16:04 · Cvičný test</span><span class="st st-bad"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Špatně</span></div>
+        <span class="clamp" style="font-weight:500;font-size:15px">Nejvyššího státního zástupce jmenuje</span>
+        <span class="muted clamp" style="font-size:14px">Odpověď: prezident republiky na návrh ministra spravedlnosti</span>
+      </a>
+      <a class="h" href="#">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" style="font-size:13px">15:58 · Cvičný test</span><span class="st st-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Správně</span></div>
+        <span class="clamp" style="font-weight:500;font-size:15px">Samosoudce okresního soudu:</span>
+        <span class="muted clamp" style="font-size:14px">Odpověď: může věc projednat ve zjednodušeném řízení</span>
+      </a>
+    </div>
+
+    <h2 class="lbl" style="margin:6px 0 0">Včera, 28. 11. 2026</h2>
+    <div class="card" style="overflow:hidden">
+      <a class="h" href="#" style="border-top:0">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" style="font-size:13px">20:18 · Kvíz</span><span class="st st-bad"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Špatně</span></div>
+        <span class="clamp" style="font-weight:500;font-size:15px">Pro přijetí ústavního zákona je v ČR potřeba:</span>
+        <span class="muted clamp" style="font-size:14px">Odpověď: souhlasu třípětinové většiny všech poslanců a třípětinové většiny všech senátorů</span>
+      </a>
+      <a class="h" href="#">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" style="font-size:13px">20:17 · Kvíz</span><span class="st st-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Správně</span></div>
+        <span class="clamp" style="font-weight:500;font-size:15px">Jaká je celková nejvyšší přípustná doba trvání vazby v trestním řízení u dospělého pachatele?</span>
+        <span class="muted clamp" style="font-size:14px">Odpověď: 4 roky</span>
+      </a>
+      <a class="h" href="#">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" style="font-size:13px">20:15 · Kvíz</span><span class="st st-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Správně</span></div>
+        <span class="clamp" style="font-weight:500;font-size:15px">Určete výrok, který logicky vyplývá z daných výroků: „Není pravda, že něco zajímavého není drahé.“ „Některé prsteny jsou zajímavé.“</span>
+        <span class="muted clamp" style="font-size:14px">Odpověď: Některé prsteny jsou drahé.</span>
+      </a>
+      <a class="h" href="#">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" style="font-size:13px">20:14 · Kvíz</span><span class="st st-bad"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Špatně</span></div>
+        <span class="clamp" style="font-weight:500;font-size:15px">Role státního zastupitelství je v Ústavě ČR zakotvena takto</span>
+        <span class="muted clamp" style="font-size:14px">Odpověď: není v Ústavě ČR zakotvena vůbec, jeho role je upravena samostatným právním předpisem</span>
+      </a>
+    </div>
+    <button class="btn btn-s" type="button">Načíst starší</button>
+  </main>
+
+  <nav class="tabs" aria-label="Hlavní navigace">
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Přehled</a>
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg>Otázky</a>
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Kvíz</a>
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M9 2h6"></path></svg>Test</a>
+    <a class="on" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path></svg>Historie</a>
+  </nav>
+</div>
+</body>
+</html>
