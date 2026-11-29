@@ -2,11 +2,13 @@
   {
     "id": "2019-04-26",
     "label": "Právní čekatelé KSZ Plzeň 26.4.a2.5.2019",
+    "office": "KSZ Plzeň",
     "source": "docs/sources/testy/2019/26. 4. 2019.pdf"
   },
   {
     "id": "2019-10-15",
     "label": "Právní čekatelé KSZ Plzeň 15.10. a 24.10.2019",
+    "office": "KSZ Plzeň",
     "source": "docs/sources/testy/2019/15. 10. 2019.pdf"
   },
   {
@@ -22,6 +24,7 @@
   {
     "id": "2020-09-17",
     "label": "KSZ Plzeň 17. 9. a 5. 10. 2020",
+    "office": "KSZ Plzeň",
     "source": "docs/sources/testy/2020/17. 9. 2020.pdf"
   },
   {
@@ -32,81 +35,97 @@
   {
     "id": "2021-03-01",
     "label": "Právní čekatelé MSZ 2021",
+    "office": "MSZ Praha",
     "source": "docs/sources/testy/2021/1. 3. 2021.pdf"
   },
   {
     "id": "2021-05-03",
     "label": "Právní čekatelé KSZ Plzeň 05_2021",
+    "office": "KSZ Plzeň",
     "source": "docs/sources/testy/2021/3. 5. 2021.pdf"
   },
   {
     "id": "2021-11-05",
     "label": "Právní čekatelé KSZ Plzeň 11_2021",
+    "office": "KSZ Plzeň",
     "source": "docs/sources/testy/2021/5. 11. 2021.pdf"
   },
   {
     "id": "2022-05-11",
     "label": "Právní čekatelé MSZ Praha 11.5. a 24.5.2022",
+    "office": "MSZ Praha",
     "source": "docs/sources/testy/2022/11. 5. 2022.pdf"
   },
   {
     "id": "2022-10-19",
     "label": "Právní čekatelé KSZ Plzeň 10_2022",
+    "office": "KSZ Plzeň",
     "source": "docs/sources/testy/2022/19. 10. 2022.pdf"
   },
   {
     "id": "2022-11-16",
     "label": "Právní čekatelé MSZ Praha 16.11.2022",
+    "office": "MSZ Praha",
     "source": "docs/sources/testy/2022/16. 11. 2022.pdf"
   },
   {
     "id": "2023-09-05",
     "label": "Právní čekatelé KSZ Plzeň 09_2023",
+    "office": "KSZ Plzeň",
     "source": "docs/sources/testy/2023/5. 9. 2023.pdf"
   },
   {
     "id": "2024-01-15",
     "label": "Právní čekatelé MSZ Praha 01_2024",
+    "office": "MSZ Praha",
     "source": "docs/sources/testy/2024/15. 1. 2024.pdf"
   },
   {
     "id": "2024-04-18",
     "label": "Právní čekatelé KSZ Plzeň 04/2024",
+    "office": "KSZ Plzeň",
     "source": "docs/sources/testy/2024/18. 4. 2024.pdf"
   },
   {
     "id": "2024-08-13",
     "label": "Právní čekatelé KSZ Plzeň (08/2024)",
+    "office": "KSZ Plzeň",
     "source": "docs/sources/testy/2024/13. 8. 2024.pdf"
   },
   {
     "id": "2024-11-21",
     "label": "Právní čekatelé KSZ Plzeň (11/2024)",
+    "office": "KSZ Plzeň",
     "source": "docs/sources/testy/2024/21. 11. 2024.pdf"
   },
   {
     "id": "2025-02-28",
     "label": "Právní čekatelé KSZ Praha (02/2025)",
+    "office": "KSZ Praha",
     "source": "docs/sources/testy/2025/28. 2. 2025.pdf"
   },
   {
     "id": "2025-04-16",
     "label": "Právní čekatelé MSZ Praha (04/2025)",
+    "office": "MSZ Praha",
     "source": "docs/sources/testy/2025/16. 4. 2025.pdf"
   },
   {
     "id": "2025-07-29",
     "label": "Právní čekatelé MSZ Praha (07/2025)",
+    "office": "MSZ Praha",
     "source": "docs/sources/testy/2025/29. 7. 2025.pdf"
   },
   {
     "id": "2025-08-11",
     "label": "Právní čekatelé KSZ Plzeň (08/2025)",
+    "office": "KSZ Plzeň",
     "source": "docs/sources/testy/2025/11. 8. 2025.pdf"
   },
   {
     "id": "2026-03",
     "label": "Právní čekatelé MSZ Praha (03/2026)",
+    "office": "MSZ Praha",
     "source": "docs/sources/testy/2026/Testovani_kandidatu_na_cekatele_3_2026.pdf"
   }
 ]
