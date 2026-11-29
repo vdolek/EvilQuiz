@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   gap: var(--eq-space-2-5);
-  min-height: var(--eq-touch-target);
+  min-height: var(--eq-control-height-sm);
   font-size: var(--eq-font-size-base);
   cursor: pointer;
 }
@@ -24,10 +24,4 @@
   margin-left: auto;
   color: var(--eq-text-muted);
   font-size: var(--eq-font-size-sm);
-}
-
-@media (min-width: 48rem) {
-  .row {
-    min-height: var(--eq-control-height-sm);
-  }
 }

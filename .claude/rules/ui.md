@@ -19,7 +19,8 @@ paths:
   from `src/app/styles/tokens.css`; no literal value, no inline style.
 - Mobile first: the base rules are the phone layout, `@media (min-width: 48rem)` adds the desktop
   one. No other breakpoint, never branch layout in code by viewport.
-- No horizontal scroll at 360 px. Touch targets at least `--eq-touch-target`.
+- No horizontal scroll at 360 px. A control takes the size the canvas draws; a control the canvas
+  does not draw is at least `--eq-touch-target`.
 - Fixed and sticky edges respect `env(safe-area-inset-*)`.
 - Light theme only.
 - Icons are our own set in `src/app/components/eq/EqIcon.tsx`, holding only the icons the app uses.

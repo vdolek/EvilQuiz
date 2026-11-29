@@ -12,7 +12,7 @@ import { EqQuestionText } from '@/components/eq/EqQuestionText';
 import { EqRow } from '@/components/eq/EqRow';
 import { EqRowsCard } from '@/components/eq/EqRowsCard';
 import { EqSourceList } from '@/components/eq/EqSourceList';
-import { categoryById, comments, questions, testDate } from '@/content/content';
+import { categoryById, comments, questions, testName } from '@/content/content';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 export function QuestionPage() {
@@ -32,7 +32,7 @@ export function QuestionPage() {
             .toSorted((a, b) => b.test.localeCompare(a.test))
             .map((occurrence) => (
               <EqRow key={occurrence.test} end={`ot. ${String(occurrence.number)}`}>
-                {testDate(occurrence.test)}
+                {testName(occurrence.test)}
               </EqRow>
             ))}
         </EqRowsCard>

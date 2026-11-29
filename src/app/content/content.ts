@@ -20,6 +20,8 @@ export type CategoryId = (typeof categories)[number]['id'];
 export interface Test {
   id: string;
   label: string;
+  /** The prosecution office that held the test, where the source names it. */
+  office?: string;
   source: string;
 }
 
@@ -68,10 +70,15 @@ export const categoryById = Object.fromEntries(categories.map((category) => [cat
 
 const monthFormat = new Intl.DateTimeFormat('cs', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-/** The date of a test in Czech: `5. 9. 2023`, or `březen 2026` where the day is unknown. */
-export function testDate(id: string) {
+const offices = new Map(tests.map((test) => [test.id, test.office]));
+
+/** A test by its date in Czech and its office: `5. 9. 2023 · KSZ Plzeň`, or `březen 2026` where the day is unknown. */
+export function testName(id: string) {
   const [year = 0, month = 1, day] = id.split('-').map(Number);
-  return day === undefined
-    ? monthFormat.format(Date.UTC(year, month - 1))
-    : `${String(day)}. ${String(month)}. ${String(year)}`;
+  const date =
+    day === undefined
+      ? monthFormat.format(Date.UTC(year, month - 1))
+      : `${String(day)}. ${String(month)}. ${String(year)}`;
+  const office = offices.get(id);
+  return office === undefined ? date : `${date} · ${office}`;
 }

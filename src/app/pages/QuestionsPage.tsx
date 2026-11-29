@@ -14,7 +14,7 @@ import { EqListItem } from '@/components/eq/EqListItem';
 import { EqPageHeader } from '@/components/eq/EqPageHeader';
 import { EqSearchField } from '@/components/eq/EqSearchField';
 import { EqSelect } from '@/components/eq/EqSelect';
-import { categories, categoryById, comments, questions, testDate, tests } from '@/content/content';
+import { categories, categoryById, comments, questions, testName, tests } from '@/content/content';
 import { fold } from '@/content/search';
 
 const pageSize = 50;
@@ -34,7 +34,7 @@ const categoryCounts = new Map(
 );
 const testOptions = [
   { value: '', label: 'Všechny testy' },
-  ...tests.toSorted((a, b) => b.id.localeCompare(a.id)).map((test) => ({ value: test.id, label: testDate(test.id) })),
+  ...tests.toSorted((a, b) => b.id.localeCompare(a.id)).map((test) => ({ value: test.id, label: testName(test.id) })),
 ];
 
 export function QuestionsPage() {
@@ -82,7 +82,7 @@ export function QuestionsPage() {
       ? []
       : [
           {
-            label: testDate(test.id),
+            label: testName(test.id),
             remove: (next: URLSearchParams) => {
               next.delete('test');
             },
