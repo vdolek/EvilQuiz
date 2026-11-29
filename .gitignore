@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Local secrets
+.env*
+!.env.example
+
+# Local Claude Code state
+.claude/worktrees/
+.claude/settings.local.json
