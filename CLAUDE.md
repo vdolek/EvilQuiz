@@ -17,6 +17,7 @@ and the code. Everything outside it belongs to the repository as a whole.
 - `src/app/pages/` one component per route.
 - `src/app/components/eq/` the `Eq` primitives every screen is built from.
 - `src/app/styles/` the design tokens and the base styles.
+- `src/app/content/` the questions of the past tests as JSON, read through `content.ts`.
 - `src/app/data/` the IndexedDB database and everything that reads or writes it.
 - `src/app/pwa/` the service worker registration.
 - `src/e2e/` the Playwright tests, run against the production build on desktop and mobile.
