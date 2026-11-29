@@ -5,6 +5,25 @@
   padding: var(--eq-space-3-5) var(--eq-space-4);
   color: var(--eq-text);
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.item:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .item:hover {
+    background: var(--eq-accent-tint);
+  }
+
+  .item:hover .chevron {
+    color: var(--eq-accent);
+  }
+}
+
+.item:active {
+  background: var(--eq-accent-soft);
 }
 
 .content {
