@@ -24,7 +24,6 @@ import { EqSessionBar } from '@/components/eq/EqSessionBar';
 import { EqSourceList } from '@/components/eq/EqSourceList';
 import { EqTile } from '@/components/eq/EqTile';
 import { EqTileGroup } from '@/components/eq/EqTileGroup';
-import { EqVerdict } from '@/components/eq/EqVerdict';
 import { EqVisible } from '@/components/eq/EqVisible';
 import { categories, categoryById, comments, questions, type CategoryId, type Question } from '@/content/content';
 import { addAnswers, useLastAnswers } from '@/data/answers';
@@ -316,16 +315,10 @@ export function QuizPage() {
 
   const { question, order, chosen } = current;
   const comment = commentById.get(question.id);
-  const right = chosen === question.correct;
   return (
     <EqNarrow session>
       {head}
       <EqPanel>
-        {chosen !== undefined && (
-          <EqVerdict right={right} aside={right ? undefined : 'Otázka se ti brzy vrátí.'}>
-            {right ? 'Správně' : 'Špatně'}
-          </EqVerdict>
-        )}
         <EqChipRow>
           <EqChip short={categoryById[question.category].short}>{categoryById[question.category].name}</EqChip>
           <EqChip>padla {question.occurrences.length}×</EqChip>
@@ -375,25 +368,22 @@ export function QuizPage() {
           Odpověz klávesou <EqKbd>1</EqKbd>–<EqKbd>4</EqKbd> nebo kliknutím.
         </EqHint>
       ) : (
-        <>
-          {!right && <EqHint only="mobile">Otázka se ti brzy vrátí.</EqHint>}
-          <EqActionBar variant="next">
-            <EqButton
-              size="lg"
-              onClick={() => {
-                advance(session);
-              }}
-            >
-              Další otázka
-              <EqVisible on="desktop">
-                <EqKbd onAccent>Enter</EqKbd>
-              </EqVisible>
-              <EqVisible on="mobile">
-                <EqIcon name="arrowRight" size="lg" />
-              </EqVisible>
-            </EqButton>
-          </EqActionBar>
-        </>
+        <EqActionBar variant="next">
+          <EqButton
+            size="lg"
+            onClick={() => {
+              advance(session);
+            }}
+          >
+            Další otázka
+            <EqVisible on="desktop">
+              <EqKbd onAccent>Enter</EqKbd>
+            </EqVisible>
+            <EqVisible on="mobile">
+              <EqIcon name="arrowRight" size="lg" />
+            </EqVisible>
+          </EqButton>
+        </EqActionBar>
       )}
     </EqNarrow>
   );

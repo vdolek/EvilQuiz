@@ -33,8 +33,7 @@
 }
 
 .xl,
-.tab,
-.verdict {
+.tab {
   width: var(--eq-icon-xl);
   height: var(--eq-icon-xl);
 }
@@ -44,10 +43,5 @@
   .compact {
     width: var(--eq-icon-md);
     height: var(--eq-icon-md);
-  }
-
-  .verdict {
-    width: var(--eq-icon-2xl);
-    height: var(--eq-icon-2xl);
   }
 }

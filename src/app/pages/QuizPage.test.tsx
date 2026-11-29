@@ -56,7 +56,6 @@ describe('QuizPage', () => {
     expect(main().getByRole('heading', { level: 1, name: question.text })).toBeInTheDocument();
     fireEvent.keyDown(window, { key: key(question, question.correct) });
 
-    expect(main().getByRole('status')).toHaveTextContent('Správně');
     expect(main().getByRole('heading', { name: 'Komentář' })).toBeInTheDocument();
     expect(main().getByText('1 z 1 správně')).toBeInTheDocument();
     await waitFor(async () => {
@@ -67,7 +66,7 @@ describe('QuizPage', () => {
 
     fireEvent.keyDown(window, { key: 'Enter' });
 
-    expect(main().queryByRole('status')).not.toBeInTheDocument();
+    expect(main().queryByRole('heading', { name: 'Komentář' })).not.toBeInTheDocument();
     expect(main().queryByRole('heading', { level: 1, name: question.text })).not.toBeInTheDocument();
     expect(main().getByText('2. otázka')).toBeInTheDocument();
   });
