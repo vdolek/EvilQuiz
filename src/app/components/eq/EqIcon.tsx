@@ -36,15 +36,22 @@ const shapes = {
     </>
   ),
   external: <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
+  history: (
+    <>
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+      <path d="M3 3v5h5M12 7v5l3 2" />
+    </>
+  ),
+  trash: <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />,
 } satisfies Record<string, ReactNode>;
 
 export type EqIconName = keyof typeof shapes;
 
 /**
  * `tab` is the navigation size: large in the mobile tab bar, smaller in the desktop header.
- * `verdict` grows on desktop.
+ * `verdict` grows on desktop. `compact` sits in a compact button: small on mobile, medium on desktop.
  */
-export type EqIconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'tab' | 'verdict';
+export type EqIconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'tab' | 'verdict' | 'compact';
 
 export function EqIcon({ name, size, bold = false }: { name: EqIconName; size: EqIconSize; bold?: boolean }) {
   return (

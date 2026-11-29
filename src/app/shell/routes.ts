@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router';
 import { AppLayout } from '@/shell/AppLayout';
 import { RouteErrorPage } from '@/shell/RouteErrorPage';
+import { HistoryPage } from '@/pages/HistoryPage';
 import { HomePage } from '@/pages/HomePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PracticeTestPage } from '@/pages/PracticeTestPage';
@@ -30,6 +31,7 @@ export const routes: RouteObject[] = [
           },
           { path: 'kviz', Component: QuizPage },
           { path: 'cvicny-test', Component: PracticeTestPage },
+          { path: 'historie', Component: HistoryPage },
           { path: '*', Component: NotFoundPage },
         ],
       },

@@ -14,6 +14,8 @@
   --eq-track: #e6eaee;
   --eq-shadow: 0 8px 24px rgb(21 32 43 / 12%);
   --eq-backdrop: rgb(21 32 43 / 40%);
+  --eq-shadow-confirm: 0 16px 48px rgb(21 32 43 / 24%);
+  --eq-backdrop-confirm: rgb(21 32 43 / 45%);
   --eq-highlight: #fff0b3;
   --eq-key-bg: #f7f8fa;
 
@@ -50,6 +52,8 @@
   --eq-font-size-subtitle: 1.0625rem;
   --eq-font-size-lg: 1.125rem;
   --eq-font-size-question: 1.25rem;
+  --eq-font-size-confirm: 1.25rem;
+  --eq-font-size-confirm-desktop: 1.375rem;
   --eq-font-size-question-desktop: 1.5rem;
   --eq-font-size-quiz: 1.3125rem;
   --eq-font-size-answered: 1.1875rem;
@@ -107,6 +111,8 @@
   --eq-touch-target: 44px;
   --eq-control-height-sm: 36px;
   --eq-control-height-nav: 40px;
+  --eq-control-height-compact: 40px;
+  --eq-control-height-tall: 48px;
   --eq-control-height-source: 32px;
   --eq-control-height-lg: 52px;
   --eq-pill-height: 32px;
@@ -114,6 +120,7 @@
   --eq-chip-height: 26px;
   --eq-checkbox-size: 18px;
   --eq-option-number-size: 28px;
+  --eq-confirm-icon-size: 44px;
   --eq-choice-number-size: 30px;
   --eq-choice-height: 60px;
   --eq-choice-height-revealed: 56px;
@@ -142,10 +149,12 @@
   --eq-content-width: 70rem;
   --eq-narrow-width: 47.5rem;
   --eq-filter-width: 17.5rem;
+  --eq-filter-select-width: 12.5rem;
   --eq-aside-width: 21.25rem;
   --eq-aside-width-wide: 23.25rem;
   --eq-breakdown-value-width: 4.375rem;
   --eq-review-number-width: 1.75rem;
   --eq-result-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   --eq-dialog-width: 27.5rem;
+  --eq-confirm-width: 30rem;
 }

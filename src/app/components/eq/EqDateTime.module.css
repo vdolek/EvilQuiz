@@ -1,0 +1,9 @@
+.desktop {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .desktop {
+    display: inline;
+  }
+}

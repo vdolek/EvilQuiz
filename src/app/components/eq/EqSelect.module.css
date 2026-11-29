@@ -23,3 +23,19 @@
   font: inherit;
   font-size: var(--eq-font-size-base);
 }
+
+.filter .label {
+  position: absolute;
+  width: var(--eq-space-px);
+  height: var(--eq-space-px);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  .filter .select {
+    width: auto;
+    min-width: var(--eq-filter-select-width);
+  }
+}

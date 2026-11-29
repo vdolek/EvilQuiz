@@ -16,7 +16,8 @@
   height: var(--eq-icon-xs);
 }
 
-.sm {
+.sm,
+.compact {
   width: var(--eq-icon-sm);
   height: var(--eq-icon-sm);
 }
@@ -39,7 +40,8 @@
 }
 
 @media (min-width: 48rem) {
-  .tab {
+  .tab,
+  .compact {
     width: var(--eq-icon-md);
     height: var(--eq-icon-md);
   }

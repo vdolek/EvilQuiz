@@ -4,15 +4,36 @@
   gap: var(--eq-space-1);
 }
 
+.withAction {
+  display: grid;
+  grid-template-areas:
+    'title action'
+    'description description';
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--eq-space-3-5) var(--eq-space-3);
+  align-items: center;
+}
+
 .title {
+  grid-area: title;
   font-size: var(--eq-font-size-xl);
   font-weight: var(--eq-font-weight-heavy);
   line-height: var(--eq-line-height-tight);
 }
 
 .description {
+  grid-area: description;
   color: var(--eq-text-muted);
   font-size: var(--eq-font-size-base);
+}
+
+.withAction .description {
+  font-size: var(--eq-font-size-sm);
+}
+
+.action {
+  display: flex;
+  grid-area: action;
 }
 
 .desktopOnly {
@@ -24,11 +45,20 @@
     gap: var(--eq-space-1-5);
   }
 
+  .withAction {
+    grid-template-areas:
+      'title action'
+      'description action';
+    gap: var(--eq-space-1-5) var(--eq-space-6);
+    align-items: end;
+  }
+
   .title {
     font-size: var(--eq-font-size-2xl);
   }
 
-  .description {
+  .description,
+  .withAction .description {
     font-size: var(--eq-font-size-md);
   }
 

@@ -1,0 +1,28 @@
+.status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--eq-space-1-25);
+  height: var(--eq-chip-height);
+  padding: 0 var(--eq-space-2-5);
+  border-radius: var(--eq-radius-pill);
+  font-size: var(--eq-font-size-xs);
+  font-weight: var(--eq-font-weight-bold);
+  white-space: nowrap;
+}
+
+.right {
+  background: var(--eq-right-soft);
+  color: var(--eq-right);
+}
+
+.wrong {
+  background: var(--eq-wrong-soft);
+  color: var(--eq-wrong);
+}
+
+.none {
+  background: var(--eq-surface-muted);
+  color: var(--eq-text-muted);
+  font-weight: var(--eq-font-weight-medium);
+}
