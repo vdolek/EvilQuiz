@@ -1,0 +1,12 @@
+# Only what the image build reads; everything else stays out of the build context.
+*
+!index.html
+!package.json
+!pnpm-lock.yaml
+!public
+!src
+!tsconfig*.json
+!vite.config.ts
+!pwa-assets.config.ts
+!nginx
+!LICENSE.txt

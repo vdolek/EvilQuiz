@@ -1,0 +1,16 @@
+---
+paths:
+  - 'src/data/**'
+---
+
+# Data
+
+All data lives in IndexedDB through the Dexie database in `src/data/db.ts`. Nothing leaves the
+browser.
+
+- A component never touches `db`. It reads through a hook in `src/data/` built on `useLiveQuery`
+  and writes through a function there.
+- A table has a TypeScript type per row and is declared on the database class.
+- A schema change adds a new `version()` with its `upgrade()` where existing rows change; a
+  released version is never edited or removed.
+- `localStorage` holds no data, only a per-device preference.

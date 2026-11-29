@@ -1,0 +1,13 @@
+# Instructions
+
+- A rule says what to do and stops: not why it exists, not where it is enforced, not what it is
+  better than.
+- Instructions state invariants. No state, no progress, no history, no changelog.
+- A rule lives in one file. Other files point at it.
+- `CLAUDE.md` and `.claude/**` change only on the owner's explicit request. Code that falsifies an
+  instruction is a question to the owner, never the edit. Never write down what the code already
+  shows.
+- Whatever is unclear is a question to the owner, asked before the work it concerns goes on.
+- A new rule file raises `maxLinesTotal` in `.claude/instruction-limits.json` by its own length.
+  Otherwise shorten elsewhere to fit a limit; never raise one.
+- No `@path` imports.
