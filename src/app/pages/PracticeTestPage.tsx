@@ -182,7 +182,14 @@ export function PracticeTestPage() {
             facts={[
               { value: String(questionCount), label: 'otázek' },
               { value: `${String(minutes)} min`, label: 'časový limit' },
-              { value: `${String(threshold)} bodů`, label: `k úspěchu (${String(passShare * 100)} %)` },
+              {
+                value: `${String(threshold)} bodů`,
+                label: (
+                  <>
+                    k úspěchu<EqVisible on="desktop"> ({String(passShare * 100)} %)</EqVisible>
+                  </>
+                ),
+              },
             ]}
           />
           <EqHalves>
