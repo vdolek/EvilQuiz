@@ -1,0 +1,90 @@
+name: Docker
+
+# Build the image on every master push and publish a versioned one from a GitHub Release
+on:
+  push:
+    branches:
+      - master
+  release:
+    types:
+      - published
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+  # Required by actions/attest-build-provenance
+  attestations: write
+  id-token: write
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/vdolek/evilquiz
+
+jobs:
+  # Called rather than duplicated, so master and release runs go through the same steps a pull request does
+  ci:
+    name: CI
+    uses: ./.github/workflows/CI.yml
+
+  build-and-push:
+    name: Build and Push Image
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # Buildx is needed for the GitHub Actions build cache
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Semver tags and latest from a release, edge and master-<sha> from master
+      - name: Compute image metadata
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+            type=raw,value=edge,enable=${{ github.ref == 'refs/heads/master' }}
+            type=sha,prefix=master-,enable=${{ github.ref == 'refs/heads/master' }}
+            # A manual run from another branch matches none of the above, and an empty tag list pushes nothing
+            type=ref,event=branch,enable=${{ github.ref != 'refs/heads/master' }}
+          # GitHub reports the proprietary license as "other", which the action turns into an empty label
+          labels: |
+            org.opencontainers.image.licenses=LicenseRef-Proprietary
+            org.opencontainers.image.vendor=Martin Volek
+
+      - name: Build and push
+        id: build
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # Stored on GitHub, not in the registry; `gh attestation verify oci://<image> --repo vdolek/EvilQuiz` checks it
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: false
