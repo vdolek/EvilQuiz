@@ -1,6 +1,6 @@
 import type { RouteObject } from 'react-router';
-import { AppLayout } from '@/app/AppLayout';
-import { RouteErrorPage } from '@/app/RouteErrorPage';
+import { AppLayout } from '@/shell/AppLayout';
+import { RouteErrorPage } from '@/shell/RouteErrorPage';
 import { HomePage } from '@/pages/HomePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 

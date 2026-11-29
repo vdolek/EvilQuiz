@@ -24,7 +24,7 @@ export default defineConfig(
     },
   },
   {
-    files: ['src/**/*.{ts,tsx}'],
+    files: ['app/**/*.{ts,tsx}'],
     extends: [reactRefresh.configs.vite],
     languageOptions: {
       globals: globals.browser,

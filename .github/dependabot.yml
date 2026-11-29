@@ -2,7 +2,7 @@ version: 2
 updates:
   # npm packages, installed by pnpm (package.json, pnpm-lock.yaml)
   - package-ecosystem: 'npm'
-    directory: '/'
+    directory: '/src'
     schedule:
       interval: 'weekly'
       day: 'monday'

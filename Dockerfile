@@ -3,17 +3,17 @@
 FROM node:26-alpine AS build
 WORKDIR /app
 
-COPY package.json pnpm-lock.yaml ./
+COPY src/package.json src/pnpm-lock.yaml ./
 RUN npm install --global --no-audit --no-fund "$(node -p 'require("./package.json").packageManager')" \
     && pnpm install --frozen-lockfile
 
-COPY . .
+COPY src/ ./
 # CI has already type-checked this commit; the image only bundles it.
 RUN pnpm exec vite build
 
 FROM nginxinc/nginx-unprivileged:1.31-alpine AS final
 
-COPY nginx/ /etc/nginx/conf.d/
+COPY deploy/nginx/ /etc/nginx/conf.d/
 COPY --from=build /app/dist/ /usr/share/nginx/html/
 # The image is published to a public registry and travels without the repository around it.
 COPY LICENSE.txt /usr/share/licenses/evilquiz/LICENSE.txt

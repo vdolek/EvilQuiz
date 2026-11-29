@@ -11,5 +11,5 @@ trim_trailing_whitespace = true
 [Dockerfile]
 indent_size = 4
 
-[nginx/*]
+[deploy/nginx/*]
 indent_size = 4
