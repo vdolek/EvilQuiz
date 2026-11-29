@@ -137,7 +137,7 @@ export function PracticeTestPage() {
     }
   });
   const onKey = useEffectEvent((event: KeyboardEvent) => {
-    if (test === undefined || confirming || leftToFocus(event)) {
+    if (test === undefined || confirming || gridOpen || leftToFocus(event)) {
       return;
     }
     const option = test.items[test.current]?.order[Number(event.key) - 1];

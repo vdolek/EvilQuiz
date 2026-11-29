@@ -91,6 +91,15 @@ describe('PracticeTestPage', () => {
     expect(main().getByRole('heading', { level: 1, name: first.text })).toBeInTheDocument();
   });
 
+  it('ignores answer keys while the question grid is open', async () => {
+    await startTest();
+
+    fireEvent.click(screen.getByRole('button', { name: /Všechny/ }));
+    fireEvent.keyDown(window, { key: '1' });
+
+    expect(main().getByText('0 z 60')).toBeInTheDocument();
+  });
+
   it('submits without asking when every question is answered', async () => {
     await startTest();
     for (let index = 0; index < 60; index++) {
