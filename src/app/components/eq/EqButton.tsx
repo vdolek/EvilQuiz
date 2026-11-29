@@ -3,8 +3,11 @@ import styles from './EqButton.module.css';
 
 export type EqButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'dangerSecondary';
 
-/** `compact` and `tall` are smaller and taller on mobile, `md` on desktop. */
-export type EqButtonSize = 'md' | 'sm' | 'lg' | 'compact' | 'tall';
+/**
+ * `compact` and `tall` are smaller and taller on mobile, `md` on desktop. `xl` is the start link of
+ * the overview, its text and icon at the two ends.
+ */
+export type EqButtonSize = 'md' | 'sm' | 'lg' | 'xl' | 'compact' | 'tall';
 
 export function EqButton({
   variant = 'primary',

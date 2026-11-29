@@ -8,10 +8,10 @@ function renderAt(path: string) {
 }
 
 describe('routes', () => {
-  it('renders the home page at the root', async () => {
+  it('renders the overview at the root', async () => {
     renderAt('/');
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Ahoj světe!' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Přehled' })).toBeInTheDocument();
   });
 
   it('renders the not found page for an unknown path', async () => {
