@@ -18,10 +18,13 @@ Project map and conventions: [CLAUDE.md](CLAUDE.md) and `.claude/rules/`.
 
 ## Local development
 
-Prerequisites: Node.js per `.node-version` (at least 22.18) and pnpm per `packageManager` in
-`package.json` (`npm install --global pnpm`; pnpm then switches itself to the pinned version).
+Prerequisites: Node.js per `src/.node-version` (at least 22.18) and pnpm per `packageManager` in
+`src/package.json` (`npm install --global pnpm`; pnpm then switches itself to the pinned version).
+
+The application project is `src/`; run every command from there.
 
 ```
+cd src
 pnpm install
 pnpm exec playwright install chromium-headless-shell   # once, for pnpm e2e
 pnpm dev                                               # http://localhost:5173
@@ -39,6 +42,6 @@ publishes `:X.Y.Z`, `:X.Y` and `:X`. The image is nginx serving the static build
 `localhost`.
 
 ```
-docker build -t evilquiz .
+docker build -t evilquiz .   # from the repository root
 docker run --rm -p 8080:8080 evilquiz
 ```

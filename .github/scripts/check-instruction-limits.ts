@@ -1,6 +1,9 @@
 // Enforces .claude/instruction-limits.json: fails naming every file over the per-file limit and the
-// sum over the total limit. Run from the repository root.
+// sum over the total limit.
 import { globSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+process.chdir(join(import.meta.dirname, '../..'));
 
 interface Limits {
   maxLinesPerFile: number;

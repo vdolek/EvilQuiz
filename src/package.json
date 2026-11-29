@@ -18,7 +18,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
-    "ai-check": "node scripts/check-instruction-limits.ts",
+    "ai-check": "node ../.github/scripts/check-instruction-limits.ts",
     "verify": "pnpm ai-check && pnpm format:check && pnpm lint && pnpm build && pnpm test && pnpm e2e"
   },
   "dependencies": {
