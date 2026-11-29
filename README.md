@@ -37,9 +37,9 @@ The service worker exists only in the production build: `pnpm build && pnpm prev
 ## Docker
 
 `master` publishes `ghcr.io/vdolek/evilquiz:edge` and `:master-<sha>`; a GitHub Release `vX.Y.Z`
-publishes `:X.Y.Z`, `:X.Y` and `:X`. The image is nginx serving the static build on port 8080, with
-`/healthz` for health checks. TLS is terminated in front of it; a service worker needs HTTPS outside
-`localhost`.
+publishes `:X.Y.Z`, `:X.Y`, `:X` and `:latest`. The image is nginx serving the static build on port
+8080, with `/healthz` for health checks. TLS is terminated in front of it; a service worker needs
+HTTPS outside `localhost`.
 
 ```
 docker build -t evilquiz .   # from the repository root
