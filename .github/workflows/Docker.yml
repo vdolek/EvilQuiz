@@ -12,10 +12,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
-  # Required by actions/attest-build-provenance
-  attestations: write
-  id-token: write
 
 concurrency:
   group: docker-${{ github.ref }}
@@ -34,11 +30,19 @@ jobs:
     name: Build and Push Image
     needs: ci
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      # Required by actions/attest-build-provenance
+      attestations: write
+      id-token: write
     timeout-minutes: 15
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       # Buildx is needed for the GitHub Actions build cache
       - name: Set up Docker Buildx
