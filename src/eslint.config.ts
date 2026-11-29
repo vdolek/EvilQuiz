@@ -9,6 +9,9 @@ import tseslint from 'typescript-eslint';
 export default defineConfig(
   globalIgnores(['dist', 'dev-dist', 'coverage', 'playwright-report', 'test-results']),
   {
+    linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: 'error' },
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
@@ -22,12 +25,41 @@ export default defineConfig(
         tsconfigRootDir: import.meta.dirname,
       },
     },
+    rules: {
+      '@typescript-eslint/ban-ts-comment': [
+        'error',
+        { 'ts-expect-error': true, 'ts-ignore': true, 'ts-nocheck': true },
+      ],
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            { name: 'react', importNames: ['useMemo', 'useCallback', 'memo'], message: 'React Compiler memoizes.' },
+          ],
+          patterns: [{ group: ['../*'], message: 'Import across folders through the @/ alias.' }],
+        },
+      ],
+    },
   },
   {
     files: ['app/**/*.{ts,tsx}'],
     extends: [reactRefresh.configs.vite],
     languageOptions: {
       globals: globals.browser,
+    },
+    rules: {
+      'no-restricted-exports': [
+        'error',
+        {
+          restrictDefaultExports: {
+            direct: true,
+            named: true,
+            defaultFrom: true,
+            namedFrom: true,
+            namespaceFrom: true,
+          },
+        },
+      ],
     },
   },
   prettier,
