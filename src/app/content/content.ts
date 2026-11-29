@@ -1,3 +1,4 @@
+import commentsJson from '@/content/comments.json';
 import questionsJson from '@/content/questions.json';
 import testsJson from '@/content/tests.json';
 
@@ -40,5 +41,19 @@ export interface Question {
   occurrences: Occurrence[];
 }
 
+export interface Source {
+  label: string;
+  url: string;
+}
+
+/** The study comment of a question, Markdown; `warning` says where the official answer is outdated or disputable. */
+export interface QuestionComment {
+  id: string;
+  comment: string;
+  warning?: string;
+  sources: Source[];
+}
+
 export const tests: Test[] = testsJson;
 export const questions = questionsJson as Question[];
+export const comments: QuestionComment[] = commentsJson;
