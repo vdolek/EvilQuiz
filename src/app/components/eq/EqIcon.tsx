@@ -4,6 +4,13 @@ import styles from './EqIcon.module.css';
 const shapes = {
   home: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />,
   list: <path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" />,
+  zap: <path d="M13 2 4 14h7l-1 8 9-12h-7z" />,
+  clock: (
+    <>
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 9v4l2.5 2M9 2h6" />
+    </>
+  ),
   search: (
     <>
       <circle cx="11" cy="11" r="7" />
@@ -15,6 +22,7 @@ const shapes = {
   check: <path d="M20 6 9 17l-5-5" />,
   chevronLeft: <path d="m15 6-6 6 6 6" />,
   chevronRight: <path d="m9 6 6 6-6 6" />,
+  arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
   warning: (
     <>
       <path d="M12 3 2 20h20z" />
@@ -32,8 +40,11 @@ const shapes = {
 
 export type EqIconName = keyof typeof shapes;
 
-/** `tab` is the navigation size: large in the mobile tab bar, smaller in the desktop header. */
-export type EqIconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'tab';
+/**
+ * `tab` is the navigation size: large in the mobile tab bar, smaller in the desktop header.
+ * `verdict` grows on desktop.
+ */
+export type EqIconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'tab' | 'verdict';
 
 export function EqIcon({ name, size, bold = false }: { name: EqIconName; size: EqIconSize; bold?: boolean }) {
   return (

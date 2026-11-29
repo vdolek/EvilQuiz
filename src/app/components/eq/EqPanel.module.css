@@ -1,0 +1,20 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eq-space-4-5);
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .panel {
+    gap: var(--eq-space-6);
+    padding: var(--eq-space-8);
+    border: 1px solid var(--eq-border);
+    border-radius: var(--eq-radius-xl);
+    background: var(--eq-surface);
+  }
+
+  .form {
+    padding: var(--eq-space-7);
+  }
+}

@@ -1,0 +1,14 @@
+.score {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--eq-space-1);
+}
+
+.score > svg {
+  color: var(--eq-right);
+}
+
+.md {
+  gap: var(--eq-space-2);
+  font-weight: var(--eq-font-weight-bold);
+}

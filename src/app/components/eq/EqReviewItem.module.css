@@ -1,0 +1,119 @@
+.item {
+  border-top: 1px solid var(--eq-divider);
+}
+
+.summary {
+  display: grid;
+  grid-template-areas:
+    'number meta chevron'
+    'content content content';
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--eq-space-1-5) var(--eq-space-2);
+  align-items: center;
+  padding: var(--eq-space-3-5) 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.number {
+  grid-area: number;
+  font-weight: var(--eq-font-weight-bold);
+}
+
+.content {
+  display: contents;
+}
+
+.meta {
+  display: flex;
+  grid-area: meta;
+  gap: var(--eq-space-2);
+}
+
+.question,
+.answer {
+  grid-column: 1 / -1;
+}
+
+.question {
+  font-size: var(--eq-font-size-base);
+  font-weight: var(--eq-font-weight-medium);
+}
+
+.answer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--eq-space-1-5);
+  font-size: var(--eq-font-size-sm);
+}
+
+.answer > svg {
+  margin-top: var(--eq-space-0-5);
+}
+
+.wrong {
+  color: var(--eq-wrong);
+}
+
+.right {
+  color: var(--eq-right);
+}
+
+.chevron {
+  grid-area: chevron;
+  color: var(--eq-text-faint);
+}
+
+.details[open] .chevron {
+  rotate: 90deg;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eq-space-3);
+  padding-bottom: var(--eq-space-4);
+  font-size: var(--eq-font-size-base);
+  line-height: var(--eq-line-height-prose);
+}
+
+@media (min-width: 48rem) {
+  .summary {
+    grid-template-areas: none;
+    grid-template-columns: var(--eq-review-number-width) minmax(0, 1fr) auto;
+    gap: var(--eq-space-4);
+    align-items: start;
+    padding: var(--eq-space-4) 0;
+  }
+
+  .number {
+    grid-area: auto;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--eq-space-1-5);
+  }
+
+  .meta {
+    grid-area: auto;
+  }
+
+  .question {
+    font-size: var(--eq-font-size-md);
+  }
+
+  .chevron {
+    grid-area: auto;
+  }
+
+  .body {
+    padding-left: calc(var(--eq-review-number-width) + var(--eq-space-4));
+    font-size: var(--eq-font-size-md);
+  }
+}

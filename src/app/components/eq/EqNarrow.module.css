@@ -1,0 +1,18 @@
+.narrow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eq-space-4-5);
+  width: 100%;
+  max-width: var(--eq-narrow-width);
+  margin: 0 auto;
+}
+
+@media (min-width: 48rem) {
+  .narrow {
+    gap: var(--eq-space-6);
+  }
+
+  .session {
+    gap: var(--eq-space-5);
+  }
+}

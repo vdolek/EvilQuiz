@@ -1,0 +1,46 @@
+.card {
+  padding: var(--eq-space-4) var(--eq-space-5) var(--eq-space-1-5);
+  border: 1px solid var(--eq-border);
+  border-radius: var(--eq-radius-xl);
+  background: var(--eq-surface);
+}
+
+.title {
+  margin-bottom: var(--eq-space-1-5);
+  color: var(--eq-text-muted);
+  font-size: var(--eq-font-size-xs);
+  font-weight: var(--eq-font-weight-bold);
+  letter-spacing: var(--eq-letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  padding: var(--eq-space-2) 0;
+  border-top: 1px solid var(--eq-divider);
+}
+
+.more:empty {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .card {
+    padding: var(--eq-space-6) var(--eq-space-7) var(--eq-space-2);
+  }
+
+  .title {
+    margin-bottom: var(--eq-space-2);
+  }
+
+  .more {
+    padding: var(--eq-space-3) 0;
+  }
+}

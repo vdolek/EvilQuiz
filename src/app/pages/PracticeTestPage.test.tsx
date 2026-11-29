@@ -1,0 +1,79 @@
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { createMemoryRouter, RouterProvider } from 'react-router';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { db } from '@/data/db';
+import { drawTest, type TestItem } from '@/practice/practice';
+import { routes } from '@/shell/routes';
+
+function renderAt(path: string) {
+  render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />);
+}
+
+const main = () => within(screen.getByRole('main'));
+// The test page draws with Math.random fixed at 0.
+const [one, two] = drawTest(() => 0) as [TestItem, TestItem];
+const first = one.question;
+const second = two.question;
+const key = (item: TestItem, option: number) => String(item.order.indexOf(option) + 1);
+
+describe('PracticeTestPage', () => {
+  beforeEach(() => {
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it('starts a test of 60 questions with an hour', async () => {
+    renderAt('/cvicny-test');
+
+    expect(await main().findByRole('heading', { level: 1, name: first.text })).toBeInTheDocument();
+    expect(main().getAllByText('Otázka 1 z 60').length).toBeGreaterThan(0);
+    expect(main().getByRole('timer')).toHaveTextContent('60:00');
+  });
+
+  it('moves between questions, keeps changed answers and scores them on submit', async () => {
+    renderAt('/cvicny-test');
+    await main().findByRole('heading', { level: 1, name: first.text });
+
+    fireEvent.keyDown(window, { key: key(one, (first.correct + 1) % 4) });
+    fireEvent.keyDown(window, { key: key(one, first.correct) });
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(main().getByRole('heading', { level: 1, name: second.text })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: key(two, (second.correct + 1) % 4) });
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    expect(main().getByRole('heading', { level: 1, name: first.text })).toBeInTheDocument();
+    expect(main().getByText('2 z 60')).toBeInTheDocument();
+    expect(main().queryByRole('status')).not.toBeInTheDocument();
+
+    fireEvent.click(main().getByRole('button', { name: 'Odevzdat test' }));
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Výsledek cvičného testu' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Výsledek' })).toHaveTextContent('Pod hranicí 80 %');
+    expect(screen.getByRole('region', { name: 'Chybné odpovědi (59)' })).toHaveTextContent(
+      `Tvoje: ${second.options[(second.correct + 1) % 4] ?? ''}`,
+    );
+    expect(within(screen.getByRole('region', { name: 'Podle kategorií' })).getAllByText('1 / 20')).toHaveLength(1);
+    await waitFor(async () => {
+      expect(await db.answers.toArray()).toMatchObject([
+        { questionId: first.id, correct: true, mode: 'test' },
+        { questionId: second.id, correct: false, mode: 'test' },
+      ]);
+    });
+  });
+
+  it('submits when the hour runs out', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] });
+    renderAt('/cvicny-test');
+    await main().findByRole('heading', { level: 1, name: first.text });
+
+    act(() => {
+      vi.advanceTimersByTime(60 * 60 * 1000);
+    });
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Výsledek cvičného testu' })).toBeInTheDocument();
+    expect(screen.getByText(/čas 60:00/)).toBeInTheDocument();
+  });
+});

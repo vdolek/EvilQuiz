@@ -1,0 +1,32 @@
+.hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--eq-space-1-5);
+  color: var(--eq-text-muted);
+  font-size: var(--eq-font-size-sm);
+}
+
+.centered {
+  justify-content: center;
+}
+
+.small {
+  display: block;
+  font-size: var(--eq-font-size-xs);
+  line-height: var(--eq-line-height-prose);
+}
+
+.desktop {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .desktop {
+    display: flex;
+  }
+
+  .mobile {
+    display: none;
+  }
+}
