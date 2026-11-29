@@ -323,7 +323,9 @@ export function QuizPage() {
           <EqChip short={categoryById[question.category].short}>{categoryById[question.category].name}</EqChip>
           <EqChip>padla {question.occurrences.length}×</EqChip>
         </EqChipRow>
-        <EqQuestionText size="quiz">{question.text}</EqQuestionText>
+        <EqQuestionText size="quiz" focused>
+          {question.text}
+        </EqQuestionText>
         <EqChoiceList revealed={chosen !== undefined}>
           {order.map((original, index) => (
             <EqChoice
@@ -371,6 +373,9 @@ export function QuizPage() {
         <EqActionBar variant="next">
           <EqButton
             size="lg"
+            ref={(button) => {
+              button?.focus({ preventScroll: true });
+            }}
             onClick={() => {
               advance(session);
             }}

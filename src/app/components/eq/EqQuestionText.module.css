@@ -22,3 +22,7 @@
     font-size: var(--eq-font-size-quiz-desktop);
   }
 }
+
+.text:focus {
+  outline: none;
+}

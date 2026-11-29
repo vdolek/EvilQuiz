@@ -52,7 +52,7 @@ describe('PracticeTestPage', () => {
     fireEvent.keyDown(window, { key: key(one, (first.correct + 1) % 4) });
     fireEvent.keyDown(window, { key: key(one, first.correct) });
     fireEvent.keyDown(window, { key: 'Enter' });
-    expect(main().getByRole('heading', { level: 1, name: second.text })).toBeInTheDocument();
+    expect(main().getByRole('heading', { level: 1, name: second.text })).toHaveFocus();
     fireEvent.keyDown(window, { key: key(two, (second.correct + 1) % 4) });
     fireEvent.keyDown(window, { key: 'ArrowLeft' });
     expect(main().getByRole('heading', { level: 1, name: first.text })).toBeInTheDocument();
