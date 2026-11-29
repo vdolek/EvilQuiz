@@ -25,7 +25,7 @@ describe('QuestionPage', () => {
     );
     const tests = within(screen.getByRole('region', { name: 'Padla v testech' }));
     expect(tests.getAllByRole('listitem').map((row) => row.textContent)).toEqual([
-      '5. 9. 2023ot. 19',
+      '5. 9. 2023 · KSZ Plzeňot. 19',
       '6. 2. 2020ot. 19',
     ]);
   });
@@ -33,7 +33,7 @@ describe('QuestionPage', () => {
   it('shows a test known only by its month as the month', async () => {
     renderAt('/otazky/e65019e3');
 
-    expect(await screen.findByText('březen 2026')).toBeInTheDocument();
+    expect(await screen.findByText('březen 2026 · MSZ Praha')).toBeInTheDocument();
   });
 
   it('shows the not found page for an unknown question', async () => {
