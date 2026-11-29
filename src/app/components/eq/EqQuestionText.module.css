@@ -4,13 +4,13 @@
   line-height: var(--eq-line-height-question);
 }
 
-.quiz {
-  font-size: var(--eq-font-size-quiz);
+.test {
+  font-size: var(--eq-font-size-test);
 }
 
-.answered {
-  font-size: var(--eq-font-size-answered);
-  line-height: var(--eq-line-height-answered);
+.quiz {
+  font-size: var(--eq-font-size-quiz);
+  line-height: var(--eq-line-height-quiz);
 }
 
 @media (min-width: 48rem) {
@@ -18,7 +18,7 @@
     font-size: var(--eq-font-size-question-desktop);
   }
 
-  .answered {
-    font-size: var(--eq-font-size-answered-desktop);
+  .quiz {
+    font-size: var(--eq-font-size-quiz-desktop);
   }
 }
