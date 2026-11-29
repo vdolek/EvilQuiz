@@ -8,10 +8,14 @@ export const routes: RouteObject[] = [
   {
     path: '/',
     Component: AppLayout,
-    ErrorBoundary: RouteErrorPage,
     children: [
-      { index: true, Component: HomePage },
-      { path: '*', Component: NotFoundPage },
+      {
+        ErrorBoundary: RouteErrorPage,
+        children: [
+          { index: true, Component: HomePage },
+          { path: '*', Component: NotFoundPage },
+        ],
+      },
     ],
   },
 ];
