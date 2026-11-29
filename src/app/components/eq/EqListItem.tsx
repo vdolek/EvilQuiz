@@ -6,18 +6,20 @@ import styles from './EqListItem.module.css';
 /** A link row of `EqList`: `meta` above the text clamped to two lines, `detail` below it. */
 export function EqListItem({
   to,
+  state,
   meta,
   children,
   detail,
 }: {
   to: string;
+  state?: object;
   meta: ReactNode;
   children: ReactNode;
   detail?: ReactNode;
 }) {
   return (
     <li>
-      <Link to={to} className={styles.item}>
+      <Link to={to} state={state} className={styles.item}>
         <span className={styles.content}>
           {meta}
           <span className={styles.text}>{children}</span>

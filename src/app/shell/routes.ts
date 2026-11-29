@@ -3,7 +3,13 @@ import { AppLayout } from '@/shell/AppLayout';
 import { RouteErrorPage } from '@/shell/RouteErrorPage';
 import { HomePage } from '@/pages/HomePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { QuestionPage } from '@/pages/QuestionPage';
 import { QuestionsPage } from '@/pages/QuestionsPage';
+
+/** `back` puts a link to the page's parent into the layout: in the mobile header beside `title`, above the page on desktop. */
+export interface RouteHandle {
+  back?: { to: string; label: string; title: string };
+}
 
 export const routes: RouteObject[] = [
   {
@@ -15,6 +21,11 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, Component: HomePage },
           { path: 'otazky', Component: QuestionsPage },
+          {
+            path: 'otazky/:id',
+            Component: QuestionPage,
+            handle: { back: { to: '/otazky', label: 'Zpět na otázky', title: 'Otázka' } } satisfies RouteHandle,
+          },
           { path: '*', Component: NotFoundPage },
         ],
       },

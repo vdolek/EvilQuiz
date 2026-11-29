@@ -1,0 +1,11 @@
+.text {
+  font-size: var(--eq-font-size-question);
+  font-weight: var(--eq-font-weight-bold);
+  line-height: var(--eq-line-height-question);
+}
+
+@media (min-width: 48rem) {
+  .text {
+    font-size: var(--eq-font-size-question-desktop);
+  }
+}

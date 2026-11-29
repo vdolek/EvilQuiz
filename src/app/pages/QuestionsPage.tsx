@@ -258,6 +258,7 @@ export function QuestionsPage() {
                 <EqListItem
                   key={question.id}
                   to={`/otazky/${question.id}`}
+                  state={{ back: true }}
                   meta={
                     <EqChipRow>
                       <EqChip short={category.short}>{category.name}</EqChip>
