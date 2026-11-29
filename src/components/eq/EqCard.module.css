@@ -1,0 +1,15 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eq-space-3);
+  padding: var(--eq-space-4);
+  border: 1px solid var(--eq-border);
+  border-radius: var(--eq-radius-lg);
+  background: var(--eq-surface);
+}
+
+@media (min-width: 48rem) {
+  .card {
+    padding: var(--eq-space-6);
+  }
+}

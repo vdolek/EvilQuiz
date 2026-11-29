@@ -1,5 +1,4 @@
 import babel from '@rolldown/plugin-babel';
-import tailwindcss from '@tailwindcss/vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
@@ -8,7 +7,6 @@ export default defineConfig({
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
-    tailwindcss(),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
@@ -21,7 +19,7 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        theme_color: '#18181b',
+        theme_color: '#ffffff',
         background_color: '#ffffff',
       },
       pwaAssets: { config: true, injectThemeColor: false },

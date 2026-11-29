@@ -10,8 +10,9 @@ Czech and built for desktop and mobile alike.
 
 ## Stack
 
-Vite, React with React Compiler, TypeScript, Tailwind CSS with shadcn/ui, React Router, Dexie over
-IndexedDB, vite-plugin-pwa (Workbox). Vitest with Testing Library, Playwright. ESLint and Prettier.
+Vite, React with React Compiler, TypeScript, CSS Modules over design tokens with our own components,
+React Router, Dexie over IndexedDB, vite-plugin-pwa (Workbox). Vitest with Testing Library,
+Playwright. ESLint and Prettier.
 
 Project map and conventions: [CLAUDE.md](CLAUDE.md) and `.claude/rules/`.
 

@@ -29,10 +29,6 @@ updates:
           - 'jsdom'
           - '@testing-library/*'
           - '@playwright/test'
-      tailwind:
-        patterns:
-          - 'tailwindcss'
-          - '@tailwindcss/*'
 
   # Base images in the Dockerfile
   - package-ecosystem: 'docker'

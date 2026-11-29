@@ -1,0 +1,41 @@
+/* The design tokens: the one source of colours, fonts and sizes. Values are placeholders until the design exists. */
+:root {
+  /* Colours */
+  --eq-bg: #f5f6f8;
+  --eq-surface: #ffffff;
+  --eq-text: #16181d;
+  --eq-text-muted: #5b6270;
+  --eq-border: #e1e4ea;
+  --eq-accent: #18181b;
+  --eq-accent-hover: #34363d;
+  --eq-on-accent: #ffffff;
+  --eq-focus: #3b63e0;
+  --eq-shadow: 0 8px 24px rgb(22 24 29 / 12%);
+
+  /* Font */
+  --eq-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --eq-font-size-sm: 0.875rem;
+  --eq-font-size-md: 1rem;
+  --eq-font-size-lg: 1.125rem;
+  --eq-font-size-xl: 1.5rem;
+  --eq-font-size-2xl: 1.875rem;
+  --eq-font-weight-medium: 500;
+  --eq-font-weight-bold: 600;
+  --eq-line-height: 1.5;
+
+  /* Spacing */
+  --eq-space-1: 4px;
+  --eq-space-2: 8px;
+  --eq-space-3: 12px;
+  --eq-space-4: 16px;
+  --eq-space-6: 24px;
+  --eq-space-8: 32px;
+  --eq-space-10: 40px;
+
+  /* Shapes and sizes */
+  --eq-radius-md: 10px;
+  --eq-radius-lg: 16px;
+  --eq-touch-target: 44px;
+  --eq-header-height: 56px;
+  --eq-content-width: 64rem;
+}
