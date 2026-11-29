@@ -1,6 +1,6 @@
 import { defineConfig, minimal2023Preset } from '@vite-pwa/assets-generator/config';
 
-const background = '#18181b';
+const background = '#2b4fb8';
 
 export default defineConfig({
   headLinkOptions: { preset: '2023' },

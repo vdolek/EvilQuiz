@@ -1,41 +1,75 @@
-/* The design tokens: the one source of colours, fonts and sizes. Values are placeholders until the design exists. */
+/* The design tokens: the one source of colours, fonts and sizes, taken from docs/design/. */
 :root {
-  /* Colours */
-  --eq-bg: #f5f6f8;
+  /* Surfaces and text */
+  --eq-bg: #f3f5f7;
   --eq-surface: #ffffff;
-  --eq-text: #16181d;
-  --eq-text-muted: #5b6270;
-  --eq-border: #e1e4ea;
-  --eq-accent: #18181b;
-  --eq-accent-hover: #34363d;
+  --eq-surface-muted: #eef1f4;
+  --eq-text: #15202b;
+  --eq-text-secondary: #3a4550;
+  --eq-text-muted: #55606c;
+  --eq-border: #dde2e8;
+  --eq-border-strong: #ced5dd;
+  --eq-divider: #eef1f4;
+  --eq-track: #e6eaee;
+  --eq-shadow: 0 8px 24px rgb(21 32 43 / 12%);
+
+  /* Accent */
+  --eq-accent: #2b4fb8;
+  --eq-accent-hover: #213f96;
+  --eq-accent-soft: #eaf0fd;
+  --eq-accent-tint: #f5f8ff;
   --eq-on-accent: #ffffff;
-  --eq-focus: #3b63e0;
-  --eq-shadow: 0 8px 24px rgb(22 24 29 / 12%);
+  --eq-focus: #2b4fb8;
+
+  /* States: right, wrong, warning */
+  --eq-right: #1d6b4a;
+  --eq-right-soft: #e6f3ec;
+  --eq-right-border: #8cc5a6;
+  --eq-wrong: #a83a1f;
+  --eq-wrong-soft: #fbeae5;
+  --eq-wrong-border: #e3a796;
+  --eq-warning-text: #4a3000;
+  --eq-warning: #7a4e00;
+  --eq-warning-icon: #9a6400;
+  --eq-warning-soft: #fff3d6;
+  --eq-warning-border: #ebcb85;
 
   /* Font */
   --eq-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --eq-font-size-xs: 0.8125rem;
   --eq-font-size-sm: 0.875rem;
+  --eq-font-size-base: 0.9375rem;
   --eq-font-size-md: 1rem;
   --eq-font-size-lg: 1.125rem;
-  --eq-font-size-xl: 1.5rem;
+  --eq-font-size-xl: 1.625rem;
   --eq-font-size-2xl: 1.875rem;
   --eq-font-weight-medium: 500;
   --eq-font-weight-bold: 600;
+  --eq-font-weight-heavy: 700;
   --eq-line-height: 1.5;
 
   /* Spacing */
   --eq-space-1: 4px;
   --eq-space-2: 8px;
+  --eq-space-2-5: 10px;
   --eq-space-3: 12px;
   --eq-space-4: 16px;
+  --eq-space-5: 20px;
   --eq-space-6: 24px;
+  --eq-space-7: 28px;
   --eq-space-8: 32px;
   --eq-space-10: 40px;
 
   /* Shapes and sizes */
+  --eq-radius-sm: 8px;
   --eq-radius-md: 10px;
-  --eq-radius-lg: 16px;
+  --eq-radius-lg: 12px;
+  --eq-radius-xl: 16px;
+  --eq-radius-pill: 999px;
   --eq-touch-target: 44px;
   --eq-header-height: 56px;
-  --eq-content-width: 64rem;
+  --eq-header-height-desktop: 64px;
+  --eq-logo-size: 30px;
+  --eq-content-width: 70rem;
+  --eq-narrow-width: 47.5rem;
 }

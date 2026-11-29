@@ -7,7 +7,7 @@ export function AppLayout() {
       <header className={styles.header}>
         <div className={styles.headerContent}>
           <Link to="/" className={styles.brand}>
-            <img src="/favicon.svg" alt="" width={28} height={28} />
+            <img src="/favicon.svg" alt="" width={30} height={30} />
             EvilQuiz
           </Link>
         </div>

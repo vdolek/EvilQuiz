@@ -31,10 +31,10 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: var(--eq-space-2);
+  gap: var(--eq-space-2-5);
   min-height: var(--eq-touch-target);
   font-size: var(--eq-font-size-lg);
-  font-weight: var(--eq-font-weight-bold);
+  font-weight: var(--eq-font-weight-heavy);
   text-decoration: none;
 }
 
@@ -48,6 +48,10 @@
 }
 
 @media (min-width: 48rem) {
+  .headerContent {
+    height: var(--eq-header-height-desktop);
+  }
+
   .headerContent,
   .main {
     padding-right: max(var(--eq-space-6), env(safe-area-inset-right));
