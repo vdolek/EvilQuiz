@@ -9,8 +9,12 @@ import { QuestionPage } from '@/pages/QuestionPage';
 import { QuestionsPage } from '@/pages/QuestionsPage';
 import { QuizPage } from '@/pages/QuizPage';
 
-/** `back` puts a link to the page's parent into the layout: in the mobile header beside `title`, above the page on desktop. */
+/**
+ * `title` names the page in the document title. `back` puts a link to the page's parent into the
+ * layout: in the mobile header beside its `title`, above the page on desktop.
+ */
 export interface RouteHandle {
+  title?: string;
   back?: { to: string; label: string; title: string };
 }
 
@@ -23,16 +27,19 @@ export const routes: RouteObject[] = [
         ErrorBoundary: RouteErrorPage,
         children: [
           { index: true, Component: HomePage },
-          { path: 'otazky', Component: QuestionsPage },
+          { path: 'otazky', Component: QuestionsPage, handle: { title: 'Otázky' } satisfies RouteHandle },
           {
             path: 'otazky/:id',
             Component: QuestionPage,
-            handle: { back: { to: '/otazky', label: 'Zpět na otázky', title: 'Otázka' } } satisfies RouteHandle,
+            handle: {
+              title: 'Otázka',
+              back: { to: '/otazky', label: 'Zpět na otázky', title: 'Otázka' },
+            } satisfies RouteHandle,
           },
-          { path: 'kviz', Component: QuizPage },
-          { path: 'cvicny-test', Component: PracticeTestPage },
-          { path: 'historie', Component: HistoryPage },
-          { path: '*', Component: NotFoundPage },
+          { path: 'kviz', Component: QuizPage, handle: { title: 'Kvíz' } satisfies RouteHandle },
+          { path: 'cvicny-test', Component: PracticeTestPage, handle: { title: 'Cvičný test' } satisfies RouteHandle },
+          { path: 'historie', Component: HistoryPage, handle: { title: 'Historie' } satisfies RouteHandle },
+          { path: '*', Component: NotFoundPage, handle: { title: 'Stránka nenalezena' } satisfies RouteHandle },
         ],
       },
     ],
