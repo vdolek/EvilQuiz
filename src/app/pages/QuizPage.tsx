@@ -323,7 +323,7 @@ export function QuizPage() {
           <EqChip short={categoryById[question.category].short}>{categoryById[question.category].name}</EqChip>
           <EqChip>padla {question.occurrences.length}×</EqChip>
         </EqChipRow>
-        <EqQuestionText size={chosen === undefined ? 'quiz' : 'answered'}>{question.text}</EqQuestionText>
+        <EqQuestionText size="quiz">{question.text}</EqQuestionText>
         <EqChoiceList revealed={chosen !== undefined}>
           {order.map((original, index) => (
             <EqChoice
