@@ -7,5 +7,5 @@ export function EqLinkButton({
   variant = 'primary',
   ...props
 }: { variant?: EqButtonVariant } & Omit<ComponentProps<typeof Link>, 'className'>) {
-  return <Link className={`${styles.button ?? ''} ${styles[variant] ?? ''}`} {...props} />;
+  return <Link className={[styles.button, styles[variant]].join(' ')} {...props} />;
 }
