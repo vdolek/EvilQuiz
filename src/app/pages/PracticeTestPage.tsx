@@ -33,7 +33,7 @@ import { EqVisible } from '@/components/eq/EqVisible';
 import { categories, categoryById } from '@/content/content';
 import type { TestResult } from '@/data/db';
 import { useExcluded } from '@/data/exclusions';
-import { saveRunningTest, useRunningTest } from '@/data/runningTest';
+import { saveRunningTest, startRunningTest, useRunningTest } from '@/data/runningTest';
 import { finishTest, useTestResults } from '@/data/testResults';
 import { leftToFocus } from '@/practice/keys';
 import {
@@ -90,11 +90,13 @@ export function PracticeTestPage() {
 
   // A test left running before a reload or a visit to another page goes on with its clock.
   const storedItems = stored ? restoreItems(stored.items) : undefined;
+  // The local copy is ahead of the stored one until another tab ends or replaces the test.
   const test =
-    local ??
-    (stored && storedItems
-      ? { items: storedItems, answers: stored.answers, current: stored.current, startedAt: stored.startedAt }
-      : undefined);
+    local !== undefined && (local.submittedAt !== undefined || local.startedAt === stored?.startedAt)
+      ? local
+      : stored && storedItems
+        ? { items: storedItems, answers: stored.answers, current: stored.current, startedAt: stored.startedAt }
+        : undefined;
   const running = test !== undefined && test.submittedAt === undefined;
 
   function update(next: Test) {
@@ -262,7 +264,12 @@ export function PracticeTestPage() {
               disabled={excluded === undefined}
               onClick={() => {
                 const next = start(excluded ?? new Set());
-                update(next);
+                void startRunningTest({
+                  items: next.items.map((item) => ({ questionId: item.question.id, order: item.order })),
+                  answers: next.answers,
+                  current: next.current,
+                  startedAt: next.startedAt,
+                });
                 setNow(next.startedAt);
               }}
             >

@@ -11,7 +11,7 @@ import { QuizPage } from '@/pages/QuizPage';
 import { TestResultPage } from '@/pages/TestResultPage';
 
 /**
- * `title` names the page in the document title. `back` puts a link to the page's parent into the
+ * `title` names the page in the document title; a page that may turn out not found renders its own. `back` puts a link to the page's parent into the
  * layout: in the mobile header beside its `title`, above the page on desktop.
  */
 export interface RouteHandle {
@@ -32,10 +32,7 @@ export const routes: RouteObject[] = [
           {
             path: 'otazky/:id',
             Component: QuestionPage,
-            handle: {
-              title: 'Otázka',
-              back: { to: '/otazky', label: 'Zpět na otázky', title: 'Otázka' },
-            } satisfies RouteHandle,
+            handle: { back: { to: '/otazky', label: 'Zpět na otázky', title: 'Otázka' } } satisfies RouteHandle,
           },
           { path: 'kviz', Component: QuizPage, handle: { title: 'Kvíz' } satisfies RouteHandle },
           { path: 'cvicny-test', Component: PracticeTestPage, handle: { title: 'Cvičný test' } satisfies RouteHandle },
@@ -43,12 +40,11 @@ export const routes: RouteObject[] = [
             path: 'cvicny-test/:id',
             Component: TestResultPage,
             handle: {
-              title: 'Výsledek testu',
               back: { to: '/cvicny-test', label: 'Zpět na cvičný test', title: 'Výsledek testu' },
             } satisfies RouteHandle,
           },
           { path: 'historie', Component: HistoryPage, handle: { title: 'Historie' } satisfies RouteHandle },
-          { path: '*', Component: NotFoundPage, handle: { title: 'Stránka nenalezena' } satisfies RouteHandle },
+          { path: '*', Component: NotFoundPage },
         ],
       },
     ],

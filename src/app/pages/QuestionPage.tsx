@@ -105,6 +105,7 @@ export function QuestionPage() {
         </>
       }
     >
+      <title>Otázka · EvilQuiz</title>
       <EqCard variant="question">
         <EqChipRow>
           <EqChip>{categoryById[question.category].name}</EqChip>

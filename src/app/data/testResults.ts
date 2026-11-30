@@ -19,7 +19,7 @@ export function useTestResults() {
   return useLiveQuery(() => db.testResults.orderBy('submittedAt').reverse().toArray());
 }
 
-/** One practice test result, null where there is none; undefined while loading. */
-export function useTestResult(id: number) {
-  return useLiveQuery(async () => (await db.testResults.get(id)) ?? null, [id]);
+/** One practice test result by the id in its URL, null where there is none; undefined while loading. */
+export function useTestResult(id: string) {
+  return useLiveQuery(async () => (/^\d+$/.test(id) ? ((await db.testResults.get(Number(id))) ?? null) : null), [id]);
 }

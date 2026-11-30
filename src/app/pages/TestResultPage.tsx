@@ -25,7 +25,7 @@ const plural = new Intl.PluralRules('cs');
 
 export function TestResultPage() {
   const { id = '' } = useParams();
-  const stored = useTestResult(Number(id));
+  const stored = useTestResult(id);
   const [reviewShown, setReviewShown] = useState(reviewPage);
   if (stored === undefined) {
     return null;
@@ -43,15 +43,18 @@ export function TestResultPage() {
   return (
     <EqResultLayout
       header={
-        <EqPageHeader
-          title="Výsledek cvičného testu"
-          description={
-            <>
-              <EqDateTime at={test.submittedAt} /> · čas {clock(test.submittedAt - test.startedAt)}
-              <EqVisible on="desktop"> z {clock(testDuration)}</EqVisible>
-            </>
-          }
-        />
+        <>
+          <title>Výsledek testu · EvilQuiz</title>
+          <EqPageHeader
+            title="Výsledek cvičného testu"
+            description={
+              <>
+                <EqDateTime at={test.submittedAt} /> · čas {clock(test.submittedAt - test.startedAt)}
+                <EqVisible on="desktop"> z {clock(testDuration)}</EqVisible>
+              </>
+            }
+          />
+        </>
       }
       actions={
         <>
