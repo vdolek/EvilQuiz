@@ -24,9 +24,10 @@ describe('TestResultPage', () => {
     expect(screen.getByText(/čas 30:00/)).toBeInTheDocument();
   });
 
-  it('answers an unknown result as not found', async () => {
-    renderAt('/cvicny-test/999');
+  it.each(['999', 'abc'])('answers an unknown result %s as not found', async (id) => {
+    renderAt(`/cvicny-test/${id}`);
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Stránka nenalezena' })).toBeInTheDocument();
+    expect(document.title).toBe('Stránka nenalezena · EvilQuiz');
   });
 });

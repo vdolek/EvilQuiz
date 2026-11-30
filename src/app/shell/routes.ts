@@ -40,7 +40,6 @@ export const routes: RouteObject[] = [
             path: 'cvicny-test/:id',
             Component: TestResultPage,
             handle: {
-              title: 'Výsledek testu',
               back: { to: '/cvicny-test', label: 'Zpět na cvičný test', title: 'Výsledek testu' },
             } satisfies RouteHandle,
           },
