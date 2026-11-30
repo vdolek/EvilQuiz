@@ -14,6 +14,8 @@ async function startTest() {
   renderAt('/cvicny-test');
   fireEvent.click(await main().findByRole('button', { name: 'Začít test' }));
   await main().findByRole('heading', { level: 1, name: first.text });
+  // The stored test renders outside act; this runs the effects that start its clock and keys.
+  await act(() => Promise.resolve());
 }
 
 const main = () => within(screen.getByRole('main'));
