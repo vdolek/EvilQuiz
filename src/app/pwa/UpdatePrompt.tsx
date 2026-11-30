@@ -6,7 +6,23 @@ export function UpdatePrompt() {
   const {
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,
-  } = useRegisterSW();
+  } = useRegisterSW({
+    // An open app looks for a new release hourly and whenever it comes back to the foreground.
+    onRegisteredSW(_url, registration) {
+      if (registration === undefined) {
+        return;
+      }
+      const check = () => {
+        registration.update().catch(() => undefined);
+      };
+      window.setInterval(check, 60 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          check();
+        }
+      });
+    },
+  });
 
   if (!needRefresh) {
     return null;
