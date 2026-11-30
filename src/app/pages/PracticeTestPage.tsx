@@ -433,7 +433,9 @@ export function PracticeTestPage() {
         <EqQuestionMeta label={position}>
           <EqChip>{categoryById[item.question.category].name}</EqChip>
         </EqQuestionMeta>
-        <EqQuestionText size="test">{item.question.text}</EqQuestionText>
+        <EqQuestionText size="test" focused>
+          {item.question.text}
+        </EqQuestionText>
         <EqChoiceList>
           {item.order.map((original, index) => (
             <EqChoice

@@ -58,6 +58,7 @@ describe('QuizPage', () => {
 
     expect(main().getByRole('heading', { name: 'Komentář' })).toBeInTheDocument();
     expect(main().getByText('1 z 1 správně')).toBeInTheDocument();
+    expect(main().getByRole('button', { name: /Další otázka/ })).toHaveFocus();
     await waitFor(async () => {
       expect(await db.answers.toArray()).toMatchObject([
         { questionId: question.id, chosen: question.correct, correct: true, mode: 'quiz' },
@@ -69,6 +70,7 @@ describe('QuizPage', () => {
     expect(main().queryByRole('heading', { name: 'Komentář' })).not.toBeInTheDocument();
     expect(main().queryByRole('heading', { level: 1, name: question.text })).not.toBeInTheDocument();
     expect(main().getByText('2. otázka')).toBeInTheDocument();
+    expect(main().getByRole('heading', { level: 1 })).toHaveFocus();
   });
 
   it('asks only the mistakes until they are answered right', async () => {
