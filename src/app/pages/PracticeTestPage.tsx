@@ -36,8 +36,9 @@ import { EqStatRow } from '@/components/eq/EqStatRow';
 import { EqTestLayout } from '@/components/eq/EqTestLayout';
 import { EqTimerPill } from '@/components/eq/EqTimerPill';
 import { EqVisible } from '@/components/eq/EqVisible';
-import { categories, categoryById, comments } from '@/content/content';
+import { categories, categoryById, comments, questions } from '@/content/content';
 import { addAnswers } from '@/data/answers';
+import { deleteRunningTest, saveRunningTest, startRunningTest, useRunningTest } from '@/data/runningTest';
 import { leftToFocus } from '@/practice/keys';
 import { drawTest, passShare, scoreTest, type TestItem } from '@/practice/practice';
 
@@ -47,6 +48,7 @@ const questionCount = categories.reduce((sum, category) => sum + category.count,
 const threshold = Math.ceil(questionCount * passShare);
 const reviewPage = 10;
 const commentById = new Map(comments.map((comment) => [comment.id, comment]));
+const questionById = new Map(questions.map((question) => [question.id, question]));
 const plural = new Intl.PluralRules('cs');
 const ranges = categories
   .map((category, index) => {
@@ -55,7 +57,6 @@ const ranges = categories
   })
   .join(' · ');
 
-// An in-progress test is not kept across a reload.
 interface Test {
   items: TestItem[];
   /** The chosen original option index of each item. */
@@ -75,12 +76,38 @@ function clock(ms: number) {
 }
 
 export function PracticeTestPage() {
-  const [test, setTest] = useState<Test>();
-  const [now, setNow] = useState(0);
+  const [local, setLocal] = useState<Test>();
+  // The start of the last submitted test, whose stored copy may outlive the submit for a moment.
+  const [finished, setFinished] = useState<number>();
+  const [now, setNow] = useState(() => Date.now());
   const [gridOpen, setGridOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [reviewShown, setReviewShown] = useState(reviewPage);
+  const stored = useRunningTest();
+
+  // A test left running before a reload or a visit to another page goes on with its clock.
+  const storedItems = stored?.items.flatMap(({ questionId, order }) => {
+    const question = questionById.get(questionId);
+    return question === undefined ? [] : [{ question, order }];
+  });
+  // The local copy is ahead of the stored one until another tab ends or replaces the test.
+  const test =
+    local !== undefined && (local.submittedAt !== undefined || local.startedAt === stored?.startedAt)
+      ? local
+      : stored && storedItems?.length === stored.items.length && stored.startedAt !== finished
+        ? { items: storedItems, answers: stored.answers, current: stored.current, startedAt: stored.startedAt }
+        : undefined;
   const running = test !== undefined && test.submittedAt === undefined;
+
+  function update(next: Test) {
+    setLocal(next);
+    void saveRunningTest({
+      items: next.items.map((item) => ({ questionId: item.question.id, order: item.order })),
+      answers: next.answers,
+      current: next.current,
+      startedAt: next.startedAt,
+    });
+  }
 
   function submit(test: Test) {
     const submittedAt = Math.min(Date.now(), test.startedAt + duration);
@@ -99,7 +126,9 @@ export function PracticeTestPage() {
             ];
       }),
     );
-    setTest({ ...test, submittedAt });
+    void deleteRunningTest();
+    setLocal({ ...test, submittedAt });
+    setFinished(test.startedAt);
     setGridOpen(false);
     setConfirming(false);
   }
@@ -116,12 +145,12 @@ export function PracticeTestPage() {
   function choose(test: Test, original: number) {
     const answers = [...test.answers];
     answers[test.current] = original;
-    setTest({ ...test, answers });
+    update({ ...test, answers });
   }
 
   function go(test: Test, index: number) {
     if (index >= 0 && index < test.items.length) {
-      setTest({ ...test, current: index });
+      update({ ...test, current: index });
     }
   }
 
@@ -164,6 +193,9 @@ export function PracticeTestPage() {
   }, [running]);
 
   if (test === undefined) {
+    if (stored === undefined) {
+      return null;
+    }
     return (
       <EqNarrow>
         <EqPageHeader
@@ -218,7 +250,12 @@ export function PracticeTestPage() {
               size="lg"
               onClick={() => {
                 const next = start();
-                setTest(next);
+                void startRunningTest({
+                  items: next.items.map((item) => ({ questionId: item.question.id, order: item.order })),
+                  answers: next.answers,
+                  current: next.current,
+                  startedAt: next.startedAt,
+                });
                 setNow(next.startedAt);
               }}
             >
@@ -258,7 +295,7 @@ export function PracticeTestPage() {
             </EqLinkButton>
             <EqButton
               onClick={() => {
-                setTest(undefined);
+                setLocal(undefined);
                 setReviewShown(reviewPage);
               }}
             >

@@ -10,14 +10,26 @@ export interface Answer {
   answeredAt: number;
 }
 
+/** The practice test in progress, the only row: its questions with their option order and the answers so far. */
+export interface RunningTest {
+  id: 'running';
+  items: { questionId: string; order: number[] }[];
+  /** The chosen original option index of each item. */
+  answers: (number | undefined)[];
+  current: number;
+  startedAt: number;
+}
+
 // Each schema change is a new version() call; a released version is never edited.
 export class EvilQuizDb extends Dexie {
   answers!: EntityTable<Answer, 'id'>;
+  runningTests!: EntityTable<RunningTest, 'id'>;
 
   constructor() {
     super('evilquiz');
     this.version(1).stores({});
     this.version(2).stores({ answers: '++id, questionId, answeredAt' });
+    this.version(3).stores({ runningTests: 'id' });
     this.on('ready', () => {
       if ('storage' in navigator) {
         void navigator.storage.persist();
