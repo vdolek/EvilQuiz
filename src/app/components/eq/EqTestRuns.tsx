@@ -22,8 +22,10 @@ export function EqTestRuns({
         </h2>
         <span className={styles.summary}>{summary}</span>
       </div>
-      <ul className={styles.rows}>{children}</ul>
-      {more !== false && <div className={styles.more}>{more}</div>}
+      <div className={styles.list}>
+        <ul className={styles.rows}>{children}</ul>
+        {more !== false && <div className={styles.more}>{more}</div>}
+      </div>
     </section>
   );
 }

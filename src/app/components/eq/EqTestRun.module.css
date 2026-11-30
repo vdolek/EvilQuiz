@@ -1,4 +1,4 @@
-.item {
+.item + .item {
   border-top: 1px solid var(--eq-divider);
 }
 
@@ -10,7 +10,7 @@
   grid-template-columns: minmax(0, 1fr) auto var(--eq-icon-lg);
   gap: var(--eq-space-1-5) var(--eq-space-3);
   align-items: center;
-  padding: var(--eq-space-3) 0;
+  padding: var(--eq-space-3-5) var(--eq-space-4);
   color: var(--eq-text);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
@@ -97,7 +97,7 @@
     grid-template-columns: var(--eq-test-run-columns);
     gap: var(--eq-space-5);
     min-height: var(--eq-tile-height-lg);
-    padding: var(--eq-space-2) 0;
+    padding: var(--eq-space-2) var(--eq-space-7);
   }
 
   .date {
