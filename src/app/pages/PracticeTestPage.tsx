@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { EqActionBar } from '@/components/eq/EqActionBar';
-import { EqBreakdown } from '@/components/eq/EqBreakdown';
 import { EqButton } from '@/components/eq/EqButton';
 import { EqCheckList } from '@/components/eq/EqCheckList';
 import { EqChip } from '@/components/eq/EqChip';
@@ -14,41 +14,41 @@ import { EqHalves } from '@/components/eq/EqHalves';
 import { EqHint } from '@/components/eq/EqHint';
 import { EqIcon } from '@/components/eq/EqIcon';
 import { EqKbd } from '@/components/eq/EqKbd';
-import { EqLinkButton } from '@/components/eq/EqLinkButton';
-import { EqMarkdown } from '@/components/eq/EqMarkdown';
 import { EqMobileHeader } from '@/components/eq/EqMobileHeader';
 import { EqNarrow } from '@/components/eq/EqNarrow';
-import { EqNote } from '@/components/eq/EqNote';
 import { EqPageHeader } from '@/components/eq/EqPageHeader';
 import { EqPanel } from '@/components/eq/EqPanel';
 import { EqProgress } from '@/components/eq/EqProgress';
 import { EqQuestionGrid } from '@/components/eq/EqQuestionGrid';
 import { EqQuestionMeta } from '@/components/eq/EqQuestionMeta';
 import { EqQuestionText } from '@/components/eq/EqQuestionText';
-import { EqResultLayout } from '@/components/eq/EqResultLayout';
-import { EqReviewItem } from '@/components/eq/EqReviewItem';
-import { EqReviewList } from '@/components/eq/EqReviewList';
-import { EqScoreCard } from '@/components/eq/EqScoreCard';
 import { EqSessionBar } from '@/components/eq/EqSessionBar';
-import { EqSourceList } from '@/components/eq/EqSourceList';
 import { EqStat } from '@/components/eq/EqStat';
 import { EqStatRow } from '@/components/eq/EqStatRow';
 import { EqTestLayout } from '@/components/eq/EqTestLayout';
+import { EqTestRun } from '@/components/eq/EqTestRun';
+import { EqTestRuns } from '@/components/eq/EqTestRuns';
 import { EqTimerPill } from '@/components/eq/EqTimerPill';
 import { EqVisible } from '@/components/eq/EqVisible';
-import { categories, categoryById, comments, questions } from '@/content/content';
-import { addAnswers } from '@/data/answers';
-import { deleteRunningTest, saveRunningTest, useRunningTest } from '@/data/runningTest';
+import { categories, categoryById } from '@/content/content';
+import type { TestResult } from '@/data/db';
+import { saveRunningTest, useRunningTest } from '@/data/runningTest';
+import { finishTest, useTestResults } from '@/data/testResults';
 import { leftToFocus } from '@/practice/keys';
-import { drawTest, passShare, scoreTest, type TestItem } from '@/practice/practice';
+import {
+  clock,
+  drawTest,
+  passShare,
+  restoreItems,
+  scoreTest,
+  testDuration,
+  testMinutes,
+  testQuestionCount,
+  testThreshold,
+  type TestItem,
+} from '@/practice/practice';
 
-const minutes = 60;
-const duration = minutes * 60 * 1000;
-const questionCount = categories.reduce((sum, category) => sum + category.count, 0);
-const threshold = Math.ceil(questionCount * passShare);
-const reviewPage = 10;
-const commentById = new Map(comments.map((comment) => [comment.id, comment]));
-const questionById = new Map(questions.map((question) => [question.id, question]));
+const resultPage = 10;
 const plural = new Intl.PluralRules('cs');
 const ranges = categories
   .map((category, index) => {
@@ -66,33 +66,31 @@ interface Test {
   submittedAt?: number;
 }
 
+/** The score of a stored test, nothing where a question is no longer in the content. */
+function scoreOf(result: TestResult) {
+  const items = restoreItems(result.items);
+  return items === undefined ? undefined : scoreTest(items, result.answers);
+}
+
 function start(): Test {
   return { items: drawTest(Math.random), answers: [], current: 0, startedAt: Date.now() };
 }
 
-function clock(ms: number) {
-  const seconds = Math.max(0, Math.ceil(ms / 1000));
-  return `${String(Math.floor(seconds / 60))}:${String(seconds % 60).padStart(2, '0')}`;
-}
-
 export function PracticeTestPage() {
+  const navigate = useNavigate();
   const [local, setLocal] = useState<Test>();
-  // The start of the last submitted test, whose stored copy may outlive the submit for a moment.
-  const [finished, setFinished] = useState<number>();
   const [now, setNow] = useState(() => Date.now());
   const [gridOpen, setGridOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
-  const [reviewShown, setReviewShown] = useState(reviewPage);
+  const [resultsShown, setResultsShown] = useState(resultPage);
   const stored = useRunningTest();
+  const results = useTestResults();
 
   // A test left running before a reload or a visit to another page goes on with its clock.
-  const storedItems = stored?.items.flatMap(({ questionId, order }) => {
-    const question = questionById.get(questionId);
-    return question === undefined ? [] : [{ question, order }];
-  });
+  const storedItems = stored ? restoreItems(stored.items) : undefined;
   const test =
     local ??
-    (stored && storedItems?.length === stored.items.length && stored.startedAt !== finished
+    (stored && storedItems
       ? { items: storedItems, answers: stored.answers, current: stored.current, startedAt: stored.startedAt }
       : undefined);
   const running = test !== undefined && test.submittedAt === undefined;
@@ -108,8 +106,17 @@ export function PracticeTestPage() {
   }
 
   function submit(test: Test) {
-    const submittedAt = Math.min(Date.now(), test.startedAt + duration);
-    void addAnswers(
+    const submittedAt = Math.min(Date.now(), test.startedAt + testDuration);
+    setLocal({ ...test, submittedAt });
+    setGridOpen(false);
+    setConfirming(false);
+    void finishTest(
+      {
+        items: test.items.map((item) => ({ questionId: item.question.id, order: item.order })),
+        answers: test.answers,
+        startedAt: test.startedAt,
+        submittedAt,
+      },
       test.items.flatMap((item, index) => {
         const chosen = test.answers[index];
         return chosen === undefined
@@ -123,12 +130,7 @@ export function PracticeTestPage() {
               },
             ];
       }),
-    );
-    void deleteRunningTest();
-    setLocal({ ...test, submittedAt });
-    setFinished(test.startedAt);
-    setGridOpen(false);
-    setConfirming(false);
+    ).then((id) => navigate(`/cvicny-test/${String(id)}`));
   }
 
   // Asks first while some question is unanswered.
@@ -158,7 +160,7 @@ export function PracticeTestPage() {
       return;
     }
     const time = Date.now();
-    if (time >= test.startedAt + duration) {
+    if (time >= test.startedAt + testDuration) {
       submit(test);
     } else {
       setNow(time);
@@ -192,9 +194,17 @@ export function PracticeTestPage() {
   }, [running]);
 
   if (test === undefined) {
-    if (stored === undefined) {
+    if (stored === undefined || results === undefined) {
       return null;
     }
+    const scored = results.flatMap((result) => {
+      const score = scoreOf(result);
+      return score === undefined ? [] : [{ result, ...score }];
+    });
+    const passedCount = scored.filter((entry) => entry.passed).length;
+    const best = Math.max(0, ...scored.map((entry) => entry.score));
+    const bestForm = plural.select(best);
+    const moreResults = Math.min(resultPage, scored.length - resultsShown);
     return (
       <EqNarrow>
         <EqPageHeader
@@ -211,10 +221,10 @@ export function PracticeTestPage() {
         <EqPanel form>
           <EqFacts
             facts={[
-              { value: String(questionCount), label: 'otázek' },
-              { value: `${String(minutes)} min`, label: 'časový limit' },
+              { value: String(testQuestionCount), label: 'otázek' },
+              { value: `${String(testMinutes)} min`, label: 'časový limit' },
               {
-                value: `${String(threshold)} bodů`,
+                value: `${String(testThreshold)} bodů`,
                 label: (
                   <>
                     k úspěchu<EqVisible on="desktop"> ({String(passShare * 100)} %)</EqVisible>
@@ -233,7 +243,7 @@ export function PracticeTestPage() {
               items={[
                 'Odpovědi a komentáře uvidíš až po odevzdání.',
                 'Mezi otázkami se můžeš volně vracet a odpověď změnit nebo zrušit.',
-                `Po uplynutí ${String(minutes)} minut se test odevzdá sám.`,
+                `Po uplynutí ${String(testMinutes)} minut se test odevzdá sám.`,
                 'Nezodpovězená otázka je za 0 bodů.',
               ]}
             />
@@ -258,136 +268,51 @@ export function PracticeTestPage() {
             </EqButton>
           </EqFormFooter>
         </EqPanel>
+        {scored.length > 0 && (
+          <EqTestRuns
+            title="Poslední testy"
+            summary={`Nad hranicí ${String(passedCount)} z ${String(scored.length)} · nejlepší ${String(best)} ${bestForm === 'one' ? 'bod' : bestForm === 'few' ? 'body' : 'bodů'}`}
+            more={
+              moreResults > 0 && (
+                <EqButton
+                  variant="ghost"
+                  onClick={() => {
+                    setResultsShown(resultsShown + resultPage);
+                  }}
+                >
+                  {plural.select(moreResults) === 'other'
+                    ? `Zobrazit dalších ${String(moreResults)}`
+                    : `Zobrazit další ${String(moreResults)}`}
+                </EqButton>
+              )
+            }
+          >
+            {scored.slice(0, resultsShown).map(({ result, score, passed }) => (
+              <EqTestRun
+                key={result.id}
+                to={`/cvicny-test/${String(result.id)}`}
+                at={result.submittedAt}
+                time={clock(result.submittedAt - result.startedAt)}
+                score={score}
+                max={result.items.length}
+                passed={passed}
+              />
+            ))}
+          </EqTestRuns>
+        )}
       </EqNarrow>
     );
   }
 
   if (test.submittedAt !== undefined) {
-    const result = scoreTest(test.items, test.answers);
-    const total = test.items.length;
-    const percent = `${String(Math.round((result.score / total) * 100))} %`;
-    const date = new Date(test.submittedAt);
-    const when = `${String(date.getDate())}. ${String(date.getMonth() + 1)}. ${String(date.getFullYear())}, ${String(date.getHours())}:${String(date.getMinutes()).padStart(2, '0')}`;
-    const more = Math.min(reviewPage, result.wrong.length - reviewShown);
-    return (
-      <EqResultLayout
-        header={
-          <EqPageHeader
-            title="Výsledek cvičného testu"
-            description={
-              <>
-                {when} · čas {clock(test.submittedAt - test.startedAt)}
-                <EqVisible on="desktop"> z {clock(duration)}</EqVisible>
-              </>
-            }
-          />
-        }
-        actions={
-          <>
-            <EqLinkButton variant="secondary" to="/kviz?rezim=chyby">
-              Procvičit chyby v kvízu
-            </EqLinkButton>
-            <EqButton
-              onClick={() => {
-                setLocal(undefined);
-                setReviewShown(reviewPage);
-              }}
-            >
-              Nový cvičný test
-            </EqButton>
-          </>
-        }
-        score={
-          <EqScoreCard
-            passed={result.passed}
-            badge={`${result.passed ? 'Nad hranicí' : 'Pod hranicí'} ${String(passShare * 100)} %`}
-            value={result.score}
-            max={total}
-            of={
-              <>
-                z {total}
-                <EqVisible on="desktop"> bodů</EqVisible> · {percent}
-              </>
-            }
-            markLabel={`hranice ${String(threshold)} bodů`}
-          >
-            <EqVisible on="desktop">
-              Podle metodiky postupuje dál jen ten, kdo má aspoň {passShare * 100} % ({threshold} bodů). Nezodpovězená
-              otázka je za 0 bodů.
-            </EqVisible>
-            <EqVisible on="mobile">
-              Hranice úspěchu je {passShare * 100} %, tedy {threshold} bodů.
-            </EqVisible>
-          </EqScoreCard>
-        }
-        breakdown={
-          <EqBreakdown
-            title="Podle kategorií"
-            rows={result.byCategory.map((entry) => ({
-              label: entry.category.name,
-              value: entry.right,
-              max: entry.total,
-            }))}
-          />
-        }
-        review={
-          result.wrong.length > 0 && (
-            <EqReviewList
-              title={`Chybné odpovědi (${String(result.wrong.length)})`}
-              more={
-                more > 0 && (
-                  <EqButton
-                    variant="ghost"
-                    onClick={() => {
-                      setReviewShown(reviewShown + reviewPage);
-                    }}
-                  >
-                    {plural.select(more) === 'other'
-                      ? `Zobrazit dalších ${String(more)}`
-                      : `Zobrazit další ${String(more)}`}
-                  </EqButton>
-                )
-              }
-            >
-              {result.wrong.slice(0, reviewShown).map((index) => {
-                const question = test.items[index]?.question;
-                if (question === undefined) {
-                  return null;
-                }
-                const chosen = test.answers[index];
-                const comment = commentById.get(question.id);
-                const category = categoryById[question.category];
-                return (
-                  <EqReviewItem
-                    key={question.id}
-                    number={index + 1}
-                    meta={<EqChip short={category.short}>{category.name}</EqChip>}
-                    question={question.text}
-                    yours={chosen === undefined ? 'Bez odpovědi' : `Tvoje: ${question.options[chosen] ?? ''}`}
-                    correct={`Správně: ${question.options[question.correct] ?? ''}`}
-                  >
-                    {comment?.warning !== undefined && (
-                      <EqNote title="Pozor">
-                        <EqMarkdown>{comment.warning}</EqMarkdown>
-                      </EqNote>
-                    )}
-                    {comment !== undefined && <EqMarkdown>{comment.comment}</EqMarkdown>}
-                    {comment !== undefined && comment.sources.length > 0 && <EqSourceList sources={comment.sources} />}
-                  </EqReviewItem>
-                );
-              })}
-            </EqReviewList>
-          )
-        }
-      />
-    );
+    return null;
   }
 
   const total = test.items.length;
   const item = test.items[test.current];
   const answeredCount = test.answers.filter((answer) => answer !== undefined).length;
   const answered = test.items.map((_, index) => test.answers[index] !== undefined);
-  const remaining = clock(test.startedAt + duration - now);
+  const remaining = clock(test.startedAt + testDuration - now);
   const position = `Otázka ${String(test.current + 1)} z ${String(total)}`;
   if (item === undefined) {
     return null;

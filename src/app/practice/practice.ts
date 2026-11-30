@@ -89,6 +89,31 @@ export function drawTest(random: Random): TestItem[] {
 /** The share of points a practice test passes with. */
 export const passShare = 0.8;
 
+/** The time limit of a practice test. */
+export const testMinutes = 60;
+export const testDuration = testMinutes * 60 * 1000;
+
+/** The questions of a practice test and the points it passes with. */
+export const testQuestionCount = categories.reduce((sum, category) => sum + category.count, 0);
+export const testThreshold = Math.ceil(testQuestionCount * passShare);
+
+/** A duration as minutes and seconds, `47:05`. */
+export function clock(ms: number) {
+  const seconds = Math.max(0, Math.ceil(ms / 1000));
+  return `${String(Math.floor(seconds / 60))}:${String(seconds % 60).padStart(2, '0')}`;
+}
+
+const questionById = new Map(questions.map((question) => [question.id, question]));
+
+/** The items of a stored test, undefined where a question is no longer in the content. */
+export function restoreItems(items: { questionId: string; order: number[] }[]): TestItem[] | undefined {
+  const restored = items.flatMap(({ questionId, order }) => {
+    const question = questionById.get(questionId);
+    return question === undefined ? [] : [{ question, order }];
+  });
+  return restored.length === items.length ? restored : undefined;
+}
+
 /** The score of a practice test; `answers` holds the chosen original option index of each item. */
 export function scoreTest(items: TestItem[], answers: (number | undefined)[]) {
   const right = items.map((item, index) => answers[index] === item.question.correct);

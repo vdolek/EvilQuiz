@@ -1,6 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { addAnswers, useLastAnswers, useStats } from '@/data/answers';
+import { addAnswers, deleteAnswers, useLastAnswers, useStats } from '@/data/answers';
+import { db } from '@/data/db';
 
 describe('answers', () => {
   it('keeps the last answer of each question', async () => {
@@ -81,5 +82,15 @@ describe('answers', () => {
       expect(result.current?.answers).toBe(0);
     });
     expect(result.current?.weakest).toBeUndefined();
+  });
+
+  it('deletes the practice test results with the answers', async () => {
+    await addAnswers([{ questionId: 'a', chosen: 1, correct: false, mode: 'test' }]);
+    await db.testResults.add({ items: [], answers: [], startedAt: 0, submittedAt: 1 });
+
+    await deleteAnswers();
+
+    expect(await db.answers.count()).toBe(0);
+    expect(await db.testResults.count()).toBe(0);
   });
 });

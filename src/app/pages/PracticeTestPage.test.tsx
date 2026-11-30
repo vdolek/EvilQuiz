@@ -65,7 +65,7 @@ describe('PracticeTestPage', () => {
       within(screen.getByRole('dialog', { name: 'Odevzdat test?' })).getByRole('button', { name: 'Odevzdat' }),
     );
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Výsledek cvičného testu' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Výsledek cvičného testu' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Výsledek' })).toHaveTextContent('Pod hranicí 80 %');
     expect(screen.getByRole('region', { name: 'Chybné odpovědi (59)' })).toHaveTextContent(
       `Tvoje: ${second.options[(second.correct + 1) % 4] ?? ''}`,
@@ -121,7 +121,7 @@ describe('PracticeTestPage', () => {
 
     fireEvent.click(main().getByRole('button', { name: 'Odevzdat test' }));
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Výsledek cvičného testu' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Výsledek cvičného testu' })).toBeInTheDocument();
   });
 
   it('submits when the hour runs out', async () => {
@@ -132,7 +132,7 @@ describe('PracticeTestPage', () => {
       vi.advanceTimersByTime(60 * 60 * 1000);
     });
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Výsledek cvičného testu' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Výsledek cvičného testu' })).toBeInTheDocument();
     expect(screen.getByText(/čas 60:00/)).toBeInTheDocument();
   });
 
@@ -169,15 +169,22 @@ describe('PracticeTestPage', () => {
     });
   });
 
-  it('returns to the start screen for a new test', async () => {
+  it('lists a submitted test on the start screen and opens its result again', async () => {
     await startTest();
+    fireEvent.keyDown(window, { key: key(one, first.correct) });
     fireEvent.click(main().getByRole('button', { name: 'Odevzdat test' }));
     fireEvent.click(
       within(screen.getByRole('dialog', { name: 'Odevzdat test?' })).getByRole('button', { name: 'Odevzdat' }),
     );
+    expect(await screen.findByRole('heading', { level: 1, name: 'Výsledek cvičného testu' })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Nový cvičný test' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Nový cvičný test' }));
 
+    const runs = await screen.findByRole('region', { name: 'Poslední testy' });
+    expect(runs).toHaveTextContent('Nad hranicí 0 z 1 · nejlepší 1 bod');
     expect(main().getByRole('button', { name: 'Začít test' })).toBeInTheDocument();
+    fireEvent.click(within(runs).getByRole('link', { name: /1 \/ 60/ }));
+
+    expect(await screen.findByRole('region', { name: 'Výsledek' })).toHaveTextContent('Pod hranicí 80 %');
   });
 });
