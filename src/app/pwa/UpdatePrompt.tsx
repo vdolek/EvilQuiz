@@ -5,7 +5,6 @@ import styles from './UpdatePrompt.module.css';
 export function UpdatePrompt() {
   const {
     needRefresh: [needRefresh, setNeedRefresh],
-    updateServiceWorker,
   } = useRegisterSW({
     // An open app looks for a new release hourly and whenever it comes back to the foreground.
     onRegisteredSW(_url, registration) {
@@ -35,7 +34,21 @@ export function UpdatePrompt() {
         <div className={styles.actions}>
           <EqButton
             onClick={() => {
-              void updateServiceWorker();
+              // Reloads once the waiting release is active, also on a page no service worker controls.
+              void (async () => {
+                const registration = await navigator.serviceWorker.getRegistration();
+                const waiting = registration?.waiting;
+                if (!waiting) {
+                  window.location.reload();
+                  return;
+                }
+                waiting.addEventListener('statechange', () => {
+                  if (waiting.state === 'activated') {
+                    window.location.reload();
+                  }
+                });
+                waiting.postMessage({ type: 'SKIP_WAITING' });
+              })();
             }}
           >
             Aktualizovat
