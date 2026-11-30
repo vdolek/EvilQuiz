@@ -8,6 +8,7 @@ import { PracticeTestPage } from '@/pages/PracticeTestPage';
 import { QuestionPage } from '@/pages/QuestionPage';
 import { QuestionsPage } from '@/pages/QuestionsPage';
 import { QuizPage } from '@/pages/QuizPage';
+import { TestResultPage } from '@/pages/TestResultPage';
 
 /**
  * `title` names the page in the document title; a page that may turn out not found renders its own. `back` puts a link to the page's parent into the
@@ -35,6 +36,13 @@ export const routes: RouteObject[] = [
           },
           { path: 'kviz', Component: QuizPage, handle: { title: 'Kvíz' } satisfies RouteHandle },
           { path: 'cvicny-test', Component: PracticeTestPage, handle: { title: 'Cvičný test' } satisfies RouteHandle },
+          {
+            path: 'cvicny-test/:id',
+            Component: TestResultPage,
+            handle: {
+              back: { to: '/cvicny-test', label: 'Zpět na cvičný test', title: 'Výsledek testu' },
+            } satisfies RouteHandle,
+          },
           { path: 'historie', Component: HistoryPage, handle: { title: 'Historie' } satisfies RouteHandle },
           { path: '*', Component: NotFoundPage },
         ],

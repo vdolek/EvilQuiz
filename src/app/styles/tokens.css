@@ -159,6 +159,7 @@
   --eq-aside-width: 21.25rem;
   --eq-aside-width-wide: 23.25rem;
   --eq-breakdown-value-width: 4.375rem;
+  --eq-test-run-columns: minmax(0, 1fr) 12.5rem 6rem 8.125rem var(--eq-icon-lg);
   --eq-review-number-width: 1.75rem;
   --eq-result-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   --eq-overview-columns: minmax(0, 1.5fr) minmax(0, 1fr);

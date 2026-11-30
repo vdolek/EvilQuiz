@@ -8,9 +8,12 @@ export async function addAnswers(answers: Omit<Answer, 'id' | 'answeredAt'>[]) {
   await db.answers.bulkAdd(answers.map((answer) => ({ ...answer, answeredAt })));
 }
 
-/** Deletes every stored answer. */
+/** Deletes every stored answer and practice test result. */
 export async function deleteAnswers() {
-  await db.answers.clear();
+  await db.transaction('rw', db.answers, db.testResults, async () => {
+    await db.answers.clear();
+    await db.testResults.clear();
+  });
 }
 
 /** Every answer, newest first; undefined while loading. */

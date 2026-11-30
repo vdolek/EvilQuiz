@@ -20,16 +20,28 @@ export interface RunningTest {
   startedAt: number;
 }
 
+/** A submitted practice test, kept to show its result again. */
+export interface TestResult {
+  id: number;
+  items: { questionId: string; order: number[] }[];
+  /** The chosen original option index of each item. */
+  answers: (number | undefined)[];
+  startedAt: number;
+  submittedAt: number;
+}
+
 // Each schema change is a new version() call; a released version is never edited.
 export class EvilQuizDb extends Dexie {
   answers!: EntityTable<Answer, 'id'>;
   runningTests!: EntityTable<RunningTest, 'id'>;
+  testResults!: EntityTable<TestResult, 'id'>;
 
   constructor() {
     super('evilquiz');
     this.version(1).stores({});
     this.version(2).stores({ answers: '++id, questionId, answeredAt' });
     this.version(3).stores({ runningTests: 'id' });
+    this.version(4).stores({ testResults: '++id, submittedAt' });
     this.on('ready', () => {
       if ('storage' in navigator) {
         void navigator.storage.persist();
