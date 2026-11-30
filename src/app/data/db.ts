@@ -30,11 +30,18 @@ export interface TestResult {
   submittedAt: number;
 }
 
+/** A question left out of the quiz, the practice test and the statistics. */
+export interface Exclusion {
+  questionId: string;
+  excludedAt: number;
+}
+
 // Each schema change is a new version() call; a released version is never edited.
 export class EvilQuizDb extends Dexie {
   answers!: EntityTable<Answer, 'id'>;
   runningTests!: EntityTable<RunningTest, 'id'>;
   testResults!: EntityTable<TestResult, 'id'>;
+  exclusions!: EntityTable<Exclusion, 'questionId'>;
 
   constructor() {
     super('evilquiz');
@@ -42,6 +49,7 @@ export class EvilQuizDb extends Dexie {
     this.version(2).stores({ answers: '++id, questionId, answeredAt' });
     this.version(3).stores({ runningTests: 'id' });
     this.version(4).stores({ testResults: '++id, submittedAt' });
+    this.version(5).stores({ exclusions: 'questionId' });
     this.on('ready', () => {
       if ('storage' in navigator) {
         void navigator.storage.persist();

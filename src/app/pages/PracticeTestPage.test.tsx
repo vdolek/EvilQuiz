@@ -1,7 +1,9 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { questions } from '@/content/content';
 import { db } from '@/data/db';
+import { excludeQuestion } from '@/data/exclusions';
 import { startRunningTest } from '@/data/runningTest';
 import { drawTest, type TestItem } from '@/practice/practice';
 import { routes } from '@/shell/routes';
@@ -20,7 +22,7 @@ async function startTest() {
 
 const main = () => within(screen.getByRole('main'));
 // The test page draws with Math.random fixed at 0.
-const [one, two] = drawTest(() => 0) as [TestItem, TestItem];
+const [one, two] = drawTest(() => 0, new Set()) as [TestItem, TestItem];
 const first = one.question;
 const second = two.question;
 const key = (item: TestItem, option: number) => String(item.order.indexOf(option) + 1);
@@ -93,6 +95,20 @@ describe('PracticeTestPage', () => {
     expect(main().queryAllByRole('button', { pressed: true })).toHaveLength(0);
   });
 
+  it('shortens the test to the questions left in testing', async () => {
+    const [, , ...rest] = questions.filter((question) => question.category === 'LOG');
+    await Promise.all(rest.map((question) => excludeQuestion(question.id)));
+    renderAt('/cvicny-test');
+
+    expect(await main().findByText('46 bodů')).toBeInTheDocument();
+    expect(main().getByText('57').closest('li')).toHaveTextContent('57otázek');
+
+    fireEvent.click(main().getByRole('button', { name: 'Začít test' }));
+
+    expect(await screen.findByText('0 z 57')).toBeInTheDocument();
+    expect(screen.getByText(/56–57 Logické myšlení$/)).toBeInTheDocument();
+  });
+
   it('asks before submitting with unanswered questions', async () => {
     await startTest();
     fireEvent.keyDown(window, { key: '1' });
@@ -140,7 +156,7 @@ describe('PracticeTestPage', () => {
   });
 
   it('goes on with a test left running, its clock included', async () => {
-    const items = drawTest(() => 0);
+    const items = drawTest(() => 0, new Set());
     await startRunningTest({
       items: items.map((item) => ({ questionId: item.question.id, order: item.order })),
       answers: [one.order[0]],

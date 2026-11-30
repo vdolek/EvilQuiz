@@ -74,11 +74,14 @@ export interface TestItem {
   order: number[];
 }
 
-/** A practice test: the methodology's count of random questions per category, in category order. */
-export function drawTest(random: Random): TestItem[] {
+/**
+ * A practice test: the methodology's count of random questions per category, in category order,
+ * none of them `excluded`.
+ */
+export function drawTest(random: Random, excluded: ReadonlySet<string>): TestItem[] {
   return categories.flatMap((category) =>
     shuffle(
-      questions.filter((question) => question.category === category.id),
+      questions.filter((question) => question.category === category.id && !excluded.has(question.id)),
       random,
     )
       .slice(0, category.count)
@@ -93,9 +96,29 @@ export const passShare = 0.8;
 export const testMinutes = 60;
 export const testDuration = testMinutes * 60 * 1000;
 
-/** The questions of a practice test and the points it passes with. */
-export const testQuestionCount = categories.reduce((sum, category) => sum + category.count, 0);
-export const testThreshold = Math.ceil(testQuestionCount * passShare);
+/** The question count of each category in a practice test: the methodology's, cut to the questions not `excluded`. */
+export function testCounts(excluded: ReadonlySet<string>) {
+  return categories.map((category) => ({
+    category,
+    count: Math.min(
+      category.count,
+      questions.filter((question) => question.category === category.id && !excluded.has(question.id)).length,
+    ),
+  }));
+}
+
+/** The points a practice test of `total` questions passes with. */
+export function passMark(total: number) {
+  return Math.ceil(total * passShare);
+}
+
+const plural = new Intl.PluralRules('cs');
+
+/** A count of points with its Czech noun, `48 bodů`. */
+export function points(count: number) {
+  const form = plural.select(count);
+  return `${String(count)} ${form === 'one' ? 'bod' : form === 'few' ? 'body' : 'bodů'}`;
+}
 
 /** A duration as minutes and seconds, `47:05`. */
 export function clock(ms: number) {
@@ -127,7 +150,7 @@ export function scoreTest(items: TestItem[], answers: (number | undefined)[]) {
   const score = right.filter(Boolean).length;
   return {
     score,
-    passed: score >= Math.ceil(items.length * passShare),
+    passed: score >= passMark(items.length),
     byCategory: categories.map((category) => ({
       category,
       ...(byCategory.get(category.id) ?? { right: 0, total: 0 }),

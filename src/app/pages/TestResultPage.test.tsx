@@ -11,7 +11,7 @@ function renderAt(path: string) {
 
 describe('TestResultPage', () => {
   it('shows a stored result', async () => {
-    const items = drawTest(() => 0);
+    const items = drawTest(() => 0, new Set());
     const id = await db.testResults.add({
       items: items.map((item) => ({ questionId: item.question.id, order: item.order })),
       answers: items.map((item) => item.question.correct),

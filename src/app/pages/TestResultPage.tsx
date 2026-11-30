@@ -17,7 +17,7 @@ import { EqVisible } from '@/components/eq/EqVisible';
 import { categoryById, comments } from '@/content/content';
 import { useTestResult } from '@/data/testResults';
 import { NotFoundPage } from '@/pages/NotFoundPage';
-import { clock, passShare, restoreItems, scoreTest, testDuration, testThreshold } from '@/practice/practice';
+import { clock, passMark, passShare, points, restoreItems, scoreTest, testDuration } from '@/practice/practice';
 
 const reviewPage = 10;
 const commentById = new Map(comments.map((comment) => [comment.id, comment]));
@@ -76,14 +76,14 @@ export function TestResultPage() {
               <EqVisible on="desktop"> bodů</EqVisible> · {percent}
             </>
           }
-          markLabel={`hranice ${String(testThreshold)} bodů`}
+          markLabel={`hranice ${points(passMark(total))}`}
         >
           <EqVisible on="desktop">
-            Podle metodiky postupuje dál jen ten, kdo má aspoň {passShare * 100} % ({testThreshold} bodů). Nezodpovězená
-            otázka je za 0 bodů.
+            Podle metodiky postupuje dál jen ten, kdo má aspoň {passShare * 100} % ({points(passMark(total))}).
+            Nezodpovězená otázka je za 0 bodů.
           </EqVisible>
           <EqVisible on="mobile">
-            Hranice úspěchu je {passShare * 100} %, tedy {testThreshold} bodů.
+            Hranice úspěchu je {passShare * 100} %, tedy {points(passMark(total))}.
           </EqVisible>
         </EqScoreCard>
       }

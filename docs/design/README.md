@@ -13,6 +13,8 @@ Open a file directly in a browser. Links and forms do nothing.
 | [`prehled.html`](prehled.html), [`prehled-mobil.html`](prehled-mobil.html) | Overview with per-category statistics | `/` |
 | [`otazky.html`](otazky.html), [`otazky-mobil.html`](otazky-mobil.html) | Question list with search and filters | `/otazky` |
 | [`detail.html`](detail.html), [`detail-mobil.html`](detail-mobil.html) | Question detail with comment and own answers | `/otazky/:id` |
+| [`detail-vyrazena.html`](detail-vyrazena.html), [`detail-vyrazena-mobil.html`](detail-vyrazena-mobil.html) | Question detail of a question excluded from testing | `/otazky/:id` |
+| [`vyradit.html`](vyradit.html), [`vyradit-mobil.html`](vyradit-mobil.html) | Exclude from testing confirmation | detail, quiz |
 | [`upozorneni.html`](upozorneni.html) | The "Pozor" note on an outdated or disputed answer | detail, quiz |
 | [`kviz-nastaveni.html`](kviz-nastaveni.html), [`kviz-nastaveni-mobil.html`](kviz-nastaveni-mobil.html) | Quiz setup | `/kviz` |
 | [`kviz-otazka.html`](kviz-otazka.html), [`kviz-otazka-mobil.html`](kviz-otazka-mobil.html) | Quiz question before answering | `/kviz` |

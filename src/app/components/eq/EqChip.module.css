@@ -20,6 +20,12 @@
   color: var(--eq-warning);
 }
 
+.excluded {
+  background: var(--eq-excluded-soft);
+  color: var(--eq-excluded);
+  font-weight: var(--eq-font-weight-bold);
+}
+
 .warning > svg {
   color: var(--eq-warning-icon);
 }

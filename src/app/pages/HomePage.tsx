@@ -6,15 +6,16 @@ import { EqOverviewLayout } from '@/components/eq/EqOverviewLayout';
 import { EqPageHeader } from '@/components/eq/EqPageHeader';
 import { EqProgressSummary } from '@/components/eq/EqProgressSummary';
 import { EqVisible } from '@/components/eq/EqVisible';
-import { categories, questions, tests } from '@/content/content';
+import { questions, tests } from '@/content/content';
 import { useStats } from '@/data/answers';
+import { useExcluded } from '@/data/exclusions';
+import { testCounts } from '@/practice/practice';
 
 const plural = new Intl.PluralRules('cs');
 const numberFormat = new Intl.NumberFormat('cs');
 const percentFormat = new Intl.NumberFormat('cs', { style: 'percent' });
 const years = tests.map((test) => test.id.slice(0, 4)).sort();
 const span = `${years[0] ?? ''}–${years.at(-1) ?? ''}`;
-const testQuestions = categories.reduce((sum, category) => sum + category.count, 0);
 
 function rate(right: number, answered: number) {
   return answered === 0 ? '–' : percentFormat.format(right / answered);
@@ -27,6 +28,8 @@ function forms(count: number, one: string, few: string, other: string) {
 
 export function HomePage() {
   const stats = useStats();
+  const excluded = useExcluded();
+  const testQuestions = testCounts(excluded ?? new Set()).reduce((sum, entry) => sum + entry.count, 0);
   if (stats === undefined) {
     return null;
   }

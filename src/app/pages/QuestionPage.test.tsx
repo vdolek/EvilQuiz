@@ -79,4 +79,21 @@ describe('QuestionPage', () => {
       '19. 11. 2026, 21:40ŠpatněKvíz · „trest odnětí svobody nepodmíněně“',
     ]);
   });
+
+  it('excludes the question after confirming and returns it to testing', async () => {
+    renderAt('/otazky/079a98b8');
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Vyřadit z testování' }));
+    fireEvent.click(
+      within(screen.getByRole('dialog', { name: 'Vyřadit otázku z testování?' })).getByRole('button', {
+        name: 'Vyřadit',
+      }),
+    );
+
+    expect(await screen.findByText('Vyřazená')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Vrátit do testování' }));
+
+    expect(await screen.findByRole('button', { name: 'Vyřadit z testování' })).toBeInTheDocument();
+    expect(screen.queryByText('Vyřazená')).not.toBeInTheDocument();
+  });
 });

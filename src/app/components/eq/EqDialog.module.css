@@ -69,6 +69,11 @@
   color: var(--eq-wrong);
 }
 
+.exclude {
+  background: var(--eq-accent-soft);
+  color: var(--eq-accent);
+}
+
 .confirmTitle {
   font-size: var(--eq-font-size-dialog);
   font-weight: var(--eq-font-weight-heavy);

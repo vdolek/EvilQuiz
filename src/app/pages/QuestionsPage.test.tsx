@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { addAnswers } from '@/data/answers';
+import { excludeQuestion } from '@/data/exclusions';
 import { routes } from '@/shell/routes';
 
 function renderAt(path: string) {
@@ -73,5 +74,17 @@ describe('QuestionsPage', () => {
 
     fireEvent.click(screen.getByRole('radio', { name: 'Nezodpovězené' }));
     expect(screen.getByRole('status')).toHaveTextContent('Nalezeno 768 otázek');
+  });
+
+  it('filters by exclusion from testing', async () => {
+    await excludeQuestion('079a98b8');
+    renderAt('/otazky?testovani=vyrazene');
+
+    expect(await screen.findByRole('status')).toHaveTextContent('Nalezena 1 otázka');
+    expect(screen.getByRole('link', { name: /Samosoudce okresního soudu/ })).toHaveTextContent('Vyřazená');
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Jen v testování' }));
+
+    expect(screen.getByRole('status')).toHaveTextContent('Nalezeno 769 otázek');
   });
 });

@@ -2,6 +2,8 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { addAnswers } from '@/data/answers';
+import { db } from '@/data/db';
+import { excludeQuestion } from '@/data/exclusions';
 import { routes } from '@/shell/routes';
 
 function renderAt(path: string) {
@@ -91,5 +93,21 @@ describe('HistoryPage', () => {
 
     expect(await screen.findByText('Zatím tu nejsou žádné odpovědi.')).toBeInTheDocument();
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
+  });
+
+  it('returns the excluded questions to testing with the history on request', async () => {
+    await excludeQuestion('80b61a61');
+    renderAt('/historie');
+    await rows();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Smazat historii' }));
+    const dialog = within(screen.getByRole('dialog', { name: 'Smazat celou historii?' }));
+    const restore = dialog.getByRole('switch', { name: /Vrátit do testování i vyřazené otázky/ });
+    expect(restore).not.toBeChecked();
+    fireEvent.click(restore);
+    fireEvent.click(dialog.getByRole('button', { name: 'Smazat historii' }));
+
+    expect(await screen.findByText('Zatím tu nejsou žádné odpovědi.')).toBeInTheDocument();
+    expect(await db.exclusions.count()).toBe(0);
   });
 });

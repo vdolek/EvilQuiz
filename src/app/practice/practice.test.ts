@@ -79,7 +79,7 @@ describe('pickNext', () => {
 
 describe('drawTest', () => {
   it('draws the count of each category, in category order, without repeats', () => {
-    const items = drawTest(seeded(6));
+    const items = drawTest(seeded(6), new Set());
 
     expect(items).toHaveLength(60);
     expect(new Set(items.map((item) => item.question.id)).size).toBe(60);
@@ -87,11 +87,22 @@ describe('drawTest', () => {
       categories.flatMap((category) => Array<string>(category.count).fill(category.id)),
     );
   });
+
+  it('draws no excluded question', () => {
+    const [kept, ...rest] = questions.filter((question) => question.category === 'LOG');
+    const excluded = new Set(rest.map((question) => question.id));
+
+    const items = drawTest(seeded(8), excluded);
+
+    expect(items.filter((item) => item.question.category === 'LOG').map((item) => item.question.id)).toEqual([
+      kept?.id,
+    ]);
+  });
 });
 
 describe('scoreTest', () => {
   it('counts right answers per category, an unanswered one as wrong, and passes at 80 %', () => {
-    const items = drawTest(seeded(7));
+    const items = drawTest(seeded(7), new Set());
     const answers = items.map((item, index) =>
       index < 12 ? (item.question.correct + 1) % 4 : index < 14 ? undefined : item.question.correct,
     );

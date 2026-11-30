@@ -1,10 +1,15 @@
 /* The slot keeps the room of the fixed bar at the end of the page. */
 .slot {
-  min-height: calc(2 * var(--eq-space-3) + var(--eq-control-height-lg) + var(--eq-space-px));
+  padding-bottom: calc(2 * var(--eq-space-3) + var(--eq-control-height-lg) + var(--eq-space-px));
 }
 
 .pager {
-  min-height: calc(2 * var(--eq-space-3) + var(--eq-touch-target) + var(--eq-space-px));
+  padding-bottom: calc(2 * var(--eq-space-3) + var(--eq-touch-target) + var(--eq-space-px));
+}
+
+.start {
+  display: flex;
+  justify-content: center;
 }
 
 .bar {
@@ -30,13 +35,17 @@
 @media (min-width: 48rem) {
   .slot,
   .pager {
-    min-height: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--eq-space-3);
+    padding-bottom: 0;
   }
 
   .bar,
   .pager .bar {
     position: static;
     display: flex;
+    flex: 1;
     justify-content: flex-end;
     padding: 0;
     border: 0;

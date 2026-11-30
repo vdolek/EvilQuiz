@@ -29,6 +29,7 @@ a{color:#2B4FB8}a:hover{color:#213F96}
 .chk{display:flex;align-items:center;gap:10px;min-height:36px;font-size:15px}
 .chk input{width:18px;height:18px;accent-color:#2B4FB8;margin:0}
 .chk .n{margin-left:auto;color:#55606C;font-size:14px}
+.chip.chip-ex{background:#E4DAFA;color:#4F2BA8;font-weight:600}
 .chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:500;background:#EEF1F4;color:#3A4550;white-space:nowrap}
 .st{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
 .st-ok{background:#E6F3EC;color:#1D6B4A}
@@ -41,7 +42,7 @@ mark{background:#FFF0B3;color:inherit;border-radius:3px;padding:0 1px}
 </style>
 </head>
 <body>
-<div class="r" style="width:1440px;height:1150px;display:flex;flex-direction:column">
+<div class="r" style="width:1440px;height:1280px;display:flex;flex-direction:column">
   <header class="hdr">
     <div class="hdr-in">
       <a class="brand" href="#"><svg class="logo" width="30" height="30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="eqlogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C66DA"/><stop offset="1" stop-color="#1F3C93"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#eqlogo)"/><path d="M166 186Q130 128 138 70Q172 116 214 132Z" fill="#fff"/><path d="M346 186Q382 128 374 70Q340 116 298 132Z" fill="#fff"/><path d="M180 226a76 76 0 1 1 112 67c-24 13-36 30-36 54v8" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="420" r="32" fill="#4CC98E"/></svg>EvilQuiz</a>
@@ -85,6 +86,12 @@ mark{background:#FFF0B3;color:inherit;border-radius:3px;padding:0 1px}
           <label class="chk"><input type="radio" name="st">Naposledy správně</label>
           <label class="chk"><input type="radio" name="st">Naposledy špatně</label>
         </fieldset>
+        <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:2px">
+          <legend class="lbl" style="padding:0;margin-bottom:8px">Testování</legend>
+          <label class="chk"><input type="radio" name="vyr" checked>Všechny</label>
+          <label class="chk"><input type="radio" name="vyr">Jen v testování</label>
+          <label class="chk"><input type="radio" name="vyr">Jen vyřazené<span class="n">12</span></label>
+        </fieldset>
         <label class="chk" style="border-top:1px solid #EEF1F4;padding-top:14px"><input type="checkbox">Jen s upozorněním Pozor</label>
         <button class="btn btn-s" type="button">Zrušit filtry</button>
       </aside>
@@ -114,7 +121,7 @@ mark{background:#FFF0B3;color:inherit;border-radius:3px;padding:0 1px}
           </a>
           <a class="item" href="#">
             <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">Státní zastupitelství a justice</span><span class="chip">padla 6×</span></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">Státní zastupitelství a justice</span><span class="chip">padla 6×</span><span class="chip chip-ex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg>Vyřazená</span></div>
               <span class="clamp">Kárným soudem ve věcech státních zástupců je:</span><span class="muted" style="font-size:14px">Odpověď: „kárný senát při Nejvyšším státním <mark>zastupitelství</mark>“</span>
             </div>
             <span class="st st-none">Nezodpovězeno</span>
