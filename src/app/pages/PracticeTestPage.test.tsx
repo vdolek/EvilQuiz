@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '@/data/db';
-import { saveRunningTest } from '@/data/runningTest';
+import { startRunningTest } from '@/data/runningTest';
 import { drawTest, type TestItem } from '@/practice/practice';
 import { routes } from '@/shell/routes';
 
@@ -13,6 +13,7 @@ function renderAt(path: string) {
 async function startTest() {
   renderAt('/cvicny-test');
   fireEvent.click(await main().findByRole('button', { name: 'Začít test' }));
+  await main().findByRole('heading', { level: 1, name: first.text });
 }
 
 const main = () => within(screen.getByRole('main'));
@@ -127,7 +128,7 @@ describe('PracticeTestPage', () => {
 
   it('goes on with a test left running, its clock included', async () => {
     const items = drawTest(() => 0);
-    await saveRunningTest({
+    await startRunningTest({
       items: items.map((item) => ({ questionId: item.question.id, order: item.order })),
       answers: [one.order[0]],
       current: 1,
@@ -156,6 +157,20 @@ describe('PracticeTestPage', () => {
     await waitFor(async () => {
       expect(await db.runningTests.count()).toBe(0);
     });
+  });
+
+  it('leaves a test ended in another tab ended', async () => {
+    await startTest();
+    fireEvent.keyDown(window, { key: '1' });
+    await waitFor(async () => {
+      expect(await db.runningTests.get('running')).toMatchObject({ answers: [one.order[0]] });
+    });
+
+    await db.runningTests.delete('running');
+
+    expect(await main().findByRole('button', { name: 'Začít test' })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: '2' });
+    expect(await db.runningTests.count()).toBe(0);
   });
 
   it('returns to the start screen for a new test', async () => {
