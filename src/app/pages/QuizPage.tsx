@@ -340,7 +340,7 @@ export function QuizPage() {
         <EqQuestionText size="quiz" focused>
           {question.text}
         </EqQuestionText>
-        <EqChoiceList revealed={chosen !== undefined}>
+        <EqChoiceList>
           {order.map((original, index) => (
             <EqChoice
               key={original}

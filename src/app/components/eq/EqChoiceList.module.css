@@ -6,7 +6,3 @@
   padding: 0;
   list-style: none;
 }
-
-.revealed {
-  gap: var(--eq-space-2);
-}
