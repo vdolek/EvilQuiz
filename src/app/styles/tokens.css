@@ -166,6 +166,11 @@
   --eq-aside-width: 21.25rem;
   --eq-aside-width-wide: 23.25rem;
   --eq-breakdown-value-width: 4.375rem;
+  --eq-history-col-when: 11.25rem;
+  --eq-history-col-category: 10rem;
+  --eq-history-col-answer: 20%;
+  --eq-history-col-result: 7.75rem;
+  --eq-history-col-mode: 6rem;
   --eq-test-run-columns: minmax(0, 1fr) 12.5rem 6rem 8.125rem var(--eq-icon-lg);
   --eq-review-number-width: 1.75rem;
   --eq-result-columns: minmax(0, 1fr) minmax(0, 1.3fr);

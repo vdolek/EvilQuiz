@@ -45,6 +45,26 @@
     white-space: nowrap;
   }
 
+  .head th:nth-child(1) {
+    width: var(--eq-history-col-when);
+  }
+
+  .head th:nth-child(3) {
+    width: var(--eq-history-col-category);
+  }
+
+  .head th:nth-child(4) {
+    width: var(--eq-history-col-answer);
+  }
+
+  .head th:nth-child(5) {
+    width: var(--eq-history-col-result);
+  }
+
+  .head th:nth-child(6) {
+    width: var(--eq-history-col-mode);
+  }
+
   .more {
     display: flex;
     justify-content: center;
