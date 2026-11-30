@@ -41,6 +41,7 @@ describe('QuestionPage', () => {
     renderAt('/otazky/neexistuje');
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Stránka nenalezena' })).toBeInTheDocument();
+    expect(document.title).toBe('Stránka nenalezena · EvilQuiz');
   });
 
   it('returns to the list with its search', async () => {

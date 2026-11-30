@@ -30,8 +30,8 @@ export default defineConfig({
         // The content, the libraries and the app code change apart, so a release keeps the unchanged parts cached.
         codeSplitting: {
           groups: [
-            { name: 'content', test: /app\/content\/.*\.json$/ },
-            { name: 'vendor', test: /node_modules/ },
+            { name: 'content', test: /app[\\/]content[\\/].*\.json$/ },
+            { name: 'vendor', test: /node_modules[\\/]/ },
           ],
         },
       },
