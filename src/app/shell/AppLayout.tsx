@@ -31,6 +31,7 @@ export function AppLayout() {
 
   return (
     <div className={styles.shell}>
+      {handle?.title !== undefined && <title>{`${handle.title} · EvilQuiz`}</title>}
       <header className={styles.header}>
         <div className={[styles.headerContent, back && styles.withBack].filter(Boolean).join(' ')}>
           <div ref={setHeaderSlot} className={styles.slot} />
