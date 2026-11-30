@@ -38,7 +38,7 @@ import { EqTimerPill } from '@/components/eq/EqTimerPill';
 import { EqVisible } from '@/components/eq/EqVisible';
 import { categories, categoryById, comments, questions } from '@/content/content';
 import { addAnswers } from '@/data/answers';
-import { deleteRunningTest, saveRunningTest, useRunningTest } from '@/data/runningTest';
+import { deleteRunningTest, saveRunningTest, startRunningTest, useRunningTest } from '@/data/runningTest';
 import { leftToFocus } from '@/practice/keys';
 import { drawTest, passShare, scoreTest, type TestItem } from '@/practice/practice';
 
@@ -90,11 +90,13 @@ export function PracticeTestPage() {
     const question = questionById.get(questionId);
     return question === undefined ? [] : [{ question, order }];
   });
+  // The local copy is ahead of the stored one until another tab ends or replaces the test.
   const test =
-    local ??
-    (stored && storedItems?.length === stored.items.length && stored.startedAt !== finished
-      ? { items: storedItems, answers: stored.answers, current: stored.current, startedAt: stored.startedAt }
-      : undefined);
+    local !== undefined && (local.submittedAt !== undefined || local.startedAt === stored?.startedAt)
+      ? local
+      : stored && storedItems?.length === stored.items.length && stored.startedAt !== finished
+        ? { items: storedItems, answers: stored.answers, current: stored.current, startedAt: stored.startedAt }
+        : undefined;
   const running = test !== undefined && test.submittedAt === undefined;
 
   function update(next: Test) {
@@ -249,7 +251,12 @@ export function PracticeTestPage() {
               size="lg"
               onClick={() => {
                 const next = start();
-                update(next);
+                void startRunningTest({
+                  items: next.items.map((item) => ({ questionId: item.question.id, order: item.order })),
+                  answers: next.answers,
+                  current: next.current,
+                  startedAt: next.startedAt,
+                });
                 setNow(next.startedAt);
               }}
             >
