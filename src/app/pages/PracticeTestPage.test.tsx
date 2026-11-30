@@ -82,6 +82,17 @@ describe('PracticeTestPage', () => {
     });
   });
 
+  it('clears an answer chosen again', async () => {
+    await startTest();
+
+    fireEvent.keyDown(window, { key: '2' });
+    expect(main().getByText('1 z 60')).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: '2' });
+
+    expect(main().getByText('0 z 60')).toBeInTheDocument();
+    expect(main().queryAllByRole('button', { pressed: true })).toHaveLength(0);
+  });
+
   it('asks before submitting with unanswered questions', async () => {
     await startTest();
     fireEvent.keyDown(window, { key: '1' });

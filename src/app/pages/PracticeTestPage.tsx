@@ -142,9 +142,10 @@ export function PracticeTestPage() {
     }
   }
 
+  // Choosing the chosen option again clears the answer.
   function choose(test: Test, original: number) {
     const answers = [...test.answers];
-    answers[test.current] = original;
+    answers[test.current] = answers[test.current] === original ? undefined : original;
     update({ ...test, answers });
   }
 
@@ -233,7 +234,7 @@ export function PracticeTestPage() {
               title="Pravidla"
               items={[
                 'Odpovědi a komentáře uvidíš až po odevzdání.',
-                'Mezi otázkami se můžeš volně vracet a odpověď změnit.',
+                'Mezi otázkami se můžeš volně vracet a odpověď změnit nebo zrušit.',
                 `Po uplynutí ${String(minutes)} minut se test odevzdá sám.`,
                 'Nezodpovězená otázka je za 0 bodů.',
               ]}
