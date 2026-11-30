@@ -44,19 +44,14 @@ import {
   scoreTest,
   testDuration,
   testMinutes,
-  testQuestionCount,
-  testThreshold,
+  passMark,
+  points,
+  testCounts,
   type TestItem,
 } from '@/practice/practice';
 
 const resultPage = 10;
 const plural = new Intl.PluralRules('cs');
-const ranges = categories
-  .map((category, index) => {
-    const first = categories.slice(0, index).reduce((sum, previous) => sum + previous.count, 1);
-    return `${String(first)}–${String(first + category.count - 1)} ${category.name}`;
-  })
-  .join(' · ');
 
 interface Test {
   items: TestItem[];
@@ -207,7 +202,9 @@ export function PracticeTestPage() {
     });
     const passedCount = scored.filter((entry) => entry.passed).length;
     const best = Math.max(0, ...scored.map((entry) => entry.score));
-    const bestForm = plural.select(best);
+    const counts = testCounts(excluded ?? new Set());
+    const questionCount = counts.reduce((sum, entry) => sum + entry.count, 0);
+    const questionForm = plural.select(questionCount);
     const moreResults = Math.min(resultPage, scored.length - resultsShown);
     return (
       <EqNarrow>
@@ -225,10 +222,13 @@ export function PracticeTestPage() {
         <EqPanel form>
           <EqFacts
             facts={[
-              { value: String(testQuestionCount), label: 'otázek' },
+              {
+                value: String(questionCount),
+                label: questionForm === 'one' ? 'otázka' : questionForm === 'few' ? 'otázky' : 'otázek',
+              },
               { value: `${String(testMinutes)} min`, label: 'časový limit' },
               {
-                value: `${String(testThreshold)} bodů`,
+                value: points(passMark(questionCount)),
                 label: (
                   <>
                     k úspěchu<EqVisible on="desktop"> ({String(passShare * 100)} %)</EqVisible>
@@ -240,7 +240,7 @@ export function PracticeTestPage() {
           <EqHalves>
             <EqCountList
               title="Otázky podle kategorií"
-              rows={categories.map((category) => ({ label: category.name, count: category.count }))}
+              rows={counts.map(({ category, count }) => ({ label: category.name, count }))}
             />
             <EqCheckList
               title="Pravidla"
@@ -281,7 +281,7 @@ export function PracticeTestPage() {
         {scored.length > 0 && (
           <EqTestRuns
             title="Poslední testy"
-            summary={`Nad hranicí ${String(passedCount)} z ${String(scored.length)} · nejlepší ${String(best)} ${bestForm === 'one' ? 'bod' : bestForm === 'few' ? 'body' : 'bodů'}`}
+            summary={`Nad hranicí ${String(passedCount)} z ${String(scored.length)} · nejlepší ${points(best)}`}
             more={
               moreResults > 0 && (
                 <EqButton
@@ -324,6 +324,13 @@ export function PracticeTestPage() {
   const answered = test.items.map((_, index) => test.answers[index] !== undefined);
   const remaining = clock(test.startedAt + testDuration - now);
   const position = `Otázka ${String(test.current + 1)} z ${String(total)}`;
+  const ranges = categories
+    .flatMap((category) => {
+      const first = test.items.findIndex((entry) => entry.question.category === category.id);
+      const count = test.items.filter((entry) => entry.question.category === category.id).length;
+      return count === 0 ? [] : [`${String(first + 1)}–${String(first + count)} ${category.name}`];
+    })
+    .join(' · ');
   if (item === undefined) {
     return null;
   }
