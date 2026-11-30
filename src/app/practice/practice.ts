@@ -74,11 +74,14 @@ export interface TestItem {
   order: number[];
 }
 
-/** A practice test: the methodology's count of random questions per category, in category order. */
-export function drawTest(random: Random): TestItem[] {
+/**
+ * A practice test: the methodology's count of random questions per category, in category order,
+ * none of them `excluded`.
+ */
+export function drawTest(random: Random, excluded: ReadonlySet<string>): TestItem[] {
   return categories.flatMap((category) =>
     shuffle(
-      questions.filter((question) => question.category === category.id),
+      questions.filter((question) => question.category === category.id && !excluded.has(question.id)),
       random,
     )
       .slice(0, category.count)

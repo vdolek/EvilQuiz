@@ -13,6 +13,10 @@ a{color:#2B4FB8}a:hover{color:#213F96}
 .btn{background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px/1.2 Inter,sans-serif;border:1px solid transparent;cursor:pointer;box-sizing:border-box}
 .btn-s{background:#fff;color:#15202B;border-color:#CED5DD}
 .btn-d{background:#A83A1F;color:#fff}
+.sw{appearance:none;-webkit-appearance:none;width:44px;height:26px;border-radius:999px;background:#A9B3BE;position:relative;margin:0;flex:none;cursor:pointer}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(21,32,43,.3)}
+.sw:checked{background:#2B4FB8}.sw:checked::after{left:21px}
+.swrow{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid #DDE2E8;border-radius:12px;cursor:pointer}
 .muted{color:#55606C}
 </style>
 </head>
@@ -27,7 +31,8 @@ a{color:#2B4FB8}a:hover{color:#213F96}
     <div role="dialog" aria-modal="true" aria-labelledby="dlg-t" style="width:480px;background:#fff;border-radius:16px;padding:28px;box-shadow:0 16px 48px rgba(21,32,43,.24);display:flex;flex-direction:column;gap:16px">
       <div style="width:44px;height:44px;border-radius:12px;background:#FBEAE5;color:#A83A1F;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></div>
       <h2 id="dlg-t" style="margin:0;font-size:22px;font-weight:700">Smazat celou historii?</h2>
-      <p style="margin:0;line-height:1.6" class="muted">Smaže se všech 1 046 odpovědí i statistiky a začneš znovu od nuly. Otázky a komentáře zůstanou. Tuto akci nelze vrátit.</p>
+      <p style="margin:0;line-height:1.6" class="muted">Smaže se všech 1 046 odpovědí, výsledky cvičných testů i statistiky a začneš znovu od nuly. Otázky a komentáře zůstanou. Tuto akci nelze vrátit.</p>
+      <label class="swrow"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:15px">Vrátit do testování i vyřazené otázky</span><span class="muted" style="font-size:14px">Vyřazeno je 12 otázek.</span></span><input class="sw" type="checkbox" role="switch"></label>
       <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px">
         <button class="btn btn-s" type="button">Zrušit</button>
         <button class="btn btn-d" type="button">Smazat historii</button>

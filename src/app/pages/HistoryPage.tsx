@@ -11,10 +11,12 @@ import { EqIcon } from '@/components/eq/EqIcon';
 import { EqLinkButton } from '@/components/eq/EqLinkButton';
 import { EqPageHeader } from '@/components/eq/EqPageHeader';
 import { EqSelect } from '@/components/eq/EqSelect';
+import { EqSwitch } from '@/components/eq/EqSwitch';
 import { EqVisible } from '@/components/eq/EqVisible';
 import { categories, categoryById, questions, type Question } from '@/content/content';
 import type { Answer } from '@/data/db';
 import { deleteAnswers, useAnswers } from '@/data/answers';
+import { useExcluded } from '@/data/exclusions';
 
 const pageSize = 50;
 const plural = new Intl.PluralRules('cs');
@@ -43,6 +45,8 @@ export function HistoryPage() {
   const [params, setParams] = useSearchParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const [restoreExcluded, setRestoreExcluded] = useState(false);
+  const excluded = useExcluded();
   const answers = useAnswers();
   if (answers === undefined) {
     return null;
@@ -132,6 +136,14 @@ export function HistoryPage() {
       : form === 'few'
         ? `Smažou se všechny ${counted}`
         : `Smaže se všech ${counted}`;
+  const excludedCount = excluded?.size ?? 0;
+  const excludedForm = plural.select(excludedCount);
+  const excludedText =
+    excludedForm === 'one'
+      ? `Vyřazena je ${String(excludedCount)} otázka.`
+      : excludedForm === 'few'
+        ? `Vyřazeny jsou ${String(excludedCount)} otázky.`
+        : `Vyřazeno je ${String(excludedCount)} otázek.`;
 
   return (
     <>
@@ -153,6 +165,7 @@ export function HistoryPage() {
             size="compact"
             aria-label="Smazat historii"
             onClick={() => {
+              setRestoreExcluded(false);
               setConfirming(true);
             }}
           >
@@ -257,10 +270,20 @@ export function HistoryPage() {
       <EqDialog
         title="Smazat celou historii?"
         open={confirming}
-        danger
+        tone="danger"
         onClose={() => {
           setConfirming(false);
         }}
+        control={
+          excludedCount > 0 && (
+            <EqSwitch
+              label="Vrátit do testování i vyřazené otázky"
+              detail={excludedText}
+              checked={restoreExcluded}
+              onChange={setRestoreExcluded}
+            />
+          )
+        }
         actions={
           <>
             <EqButton
@@ -277,7 +300,7 @@ export function HistoryPage() {
               size="tall"
               onClick={() => {
                 setConfirming(false);
-                void deleteAnswers();
+                void deleteAnswers({ restoreExcluded });
               }}
             >
               Smazat historii
@@ -285,7 +308,8 @@ export function HistoryPage() {
           </>
         }
       >
-        {removed} i statistiky a začneš znovu od nuly. Otázky a komentáře zůstanou. Tuto akci nelze vrátit.
+        {removed}, výsledky cvičných testů i statistiky a začneš znovu od nuly. Otázky a komentáře zůstanou. Tuto akci
+        nelze vrátit.
       </EqDialog>
     </>
   );

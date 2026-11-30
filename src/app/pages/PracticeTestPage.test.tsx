@@ -17,7 +17,7 @@ async function startTest() {
 
 const main = () => within(screen.getByRole('main'));
 // The test page draws with Math.random fixed at 0.
-const [one, two] = drawTest(() => 0) as [TestItem, TestItem];
+const [one, two] = drawTest(() => 0, new Set()) as [TestItem, TestItem];
 const first = one.question;
 const second = two.question;
 const key = (item: TestItem, option: number) => String(item.order.indexOf(option) + 1);
@@ -137,7 +137,7 @@ describe('PracticeTestPage', () => {
   });
 
   it('goes on with a test left running, its clock included', async () => {
-    const items = drawTest(() => 0);
+    const items = drawTest(() => 0, new Set());
     await saveRunningTest({
       items: items.map((item) => ({ questionId: item.question.id, order: item.order })),
       answers: [one.order[0]],

@@ -13,7 +13,7 @@ export function EqCheckbox({
   type?: 'checkbox' | 'radio';
   name?: string;
   label: string;
-  count?: number;
+  count?: number | undefined;
   checked: boolean;
   onChange: (checked: boolean) => void;
   separated?: boolean;

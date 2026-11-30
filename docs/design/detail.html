@@ -31,11 +31,15 @@ a{color:#2B4FB8}a:hover{color:#213F96}
 .tag-ok{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:#1D6B4A;margin-top:2px}
 .md p{margin:0 0 10px}.md ul{margin:0;padding-left:20px}.md li{margin:4px 0}
 .src{display:flex;align-items:center;gap:8px;font-size:15px;min-height:32px}
+.btn{background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px/1.2 Inter,sans-serif;border:1px solid transparent;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn-p{background:#2B4FB8;color:#fff}
+.btn-s{background:#fff;color:#15202B;border-color:#CED5DD}
+.chip.chip-ex{background:#E4DAFA;color:#4F2BA8;font-weight:600}
 .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #EEF1F4;font-size:15px}
 </style>
 </head>
 <body>
-<div class="r" style="width:1440px;height:1170px;display:flex;flex-direction:column">
+<div class="r" style="width:1440px;height:1240px;display:flex;flex-direction:column">
   <header class="hdr">
     <div class="hdr-in">
       <a class="brand" href="#"><svg class="logo" width="30" height="30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="eqlogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C66DA"/><stop offset="1" stop-color="#1F3C93"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#eqlogo)"/><path d="M166 186Q130 128 138 70Q172 116 214 132Z" fill="#fff"/><path d="M346 186Q382 128 374 70Q340 116 298 132Z" fill="#fff"/><path d="M180 226a76 76 0 1 1 112 67c-24 13-36 30-36 54v8" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="420" r="32" fill="#4CC98E"/></svg>EvilQuiz</a>
@@ -83,6 +87,12 @@ a{color:#2B4FB8}a:hover{color:#213F96}
       </div>
 
       <div style="display:flex;flex-direction:column;gap:20px">
+        <section class="card" style="padding:20px 24px;display:flex;flex-direction:column;gap:12px">
+          <h2 class="lbl" style="margin:0">Testování</h2>
+          <p class="muted" style="margin:0;font-size:15px">Otázka se objevuje v kvízu i v cvičném testu.</p>
+          <button class="btn btn-s" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg>Vyřadit z testování</button>
+        </section>
+
         <section class="card" style="padding:20px 24px 8px">
           <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><h2 class="lbl" style="margin:0">Moje odpovědi</h2><span class="muted" style="font-size:14px">1 ze 3 správně</span></div>
           <div class="row" style="flex-direction:column;gap:4px">

@@ -2,6 +2,7 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { addAnswers, deleteAnswers, useLastAnswers, useStats } from '@/data/answers';
 import { db } from '@/data/db';
+import { excludeQuestion } from '@/data/exclusions';
 
 describe('answers', () => {
   it('keeps the last answer of each question', async () => {
@@ -84,13 +85,43 @@ describe('answers', () => {
     expect(result.current?.weakest).toBeUndefined();
   });
 
-  it('deletes the practice test results with the answers', async () => {
+  it('leaves the excluded questions and their answers out of the statistics', async () => {
+    await addAnswers([
+      { questionId: '80b61a61', chosen: 0, correct: false, mode: 'quiz' },
+      { questionId: '5aea454e', chosen: 0, correct: true, mode: 'quiz' },
+    ]);
+    await excludeQuestion('80b61a61');
+
+    const { result } = renderHook(() => useStats());
+
+    await waitFor(() => {
+      expect(result.current?.answers).toBe(1);
+    });
+    expect(result.current).toMatchObject({ answered: 1, right: 1 });
+    expect(result.current?.byCategory.find(({ category }) => category.id === 'TP')).toMatchObject({
+      questions: 241,
+      answered: 1,
+      right: 1,
+    });
+  });
+
+  it('deletes the practice test results with the answers and keeps the exclusions', async () => {
     await addAnswers([{ questionId: 'a', chosen: 1, correct: false, mode: 'test' }]);
     await db.testResults.add({ items: [], answers: [], startedAt: 0, submittedAt: 1 });
+    await excludeQuestion('a');
 
-    await deleteAnswers();
+    await deleteAnswers({ restoreExcluded: false });
 
     expect(await db.answers.count()).toBe(0);
     expect(await db.testResults.count()).toBe(0);
+    expect(await db.exclusions.count()).toBe(1);
+  });
+
+  it('deletes the exclusions with the answers on request', async () => {
+    await excludeQuestion('a');
+
+    await deleteAnswers({ restoreExcluded: true });
+
+    expect(await db.exclusions.count()).toBe(0);
   });
 });

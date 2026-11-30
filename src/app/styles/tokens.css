@@ -14,6 +14,7 @@
   --eq-track: #e6eaee;
   --eq-shadow: 0 8px 24px rgb(21 32 43 / 12%);
   --eq-shadow-dialog: 0 16px 48px rgb(21 32 43 / 24%);
+  --eq-shadow-knob: 0 1px 2px rgb(21 32 43 / 30%);
   --eq-backdrop: rgb(21 32 43 / 45%);
   --eq-highlight: #fff0b3;
   --eq-key-bg: #f7f8fa;
@@ -40,6 +41,9 @@
   --eq-warning-icon: #9a6400;
   --eq-warning-soft: #fff3d6;
   --eq-warning-border: #ebcb85;
+  --eq-excluded: #4f2ba8;
+  --eq-excluded-soft: #e4dafa;
+  --eq-switch-off: #a9b3be;
 
   /* Font */
   --eq-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -124,6 +128,10 @@
   --eq-field-height: 48px;
   --eq-chip-height: 26px;
   --eq-checkbox-size: 18px;
+  --eq-switch-width: 44px;
+  --eq-switch-height: 26px;
+  --eq-switch-knob: 20px;
+  --eq-switch-inset: 3px;
   --eq-option-number-size: 28px;
   --eq-action-icon-size: 40px;
   --eq-choice-number-size: 30px;

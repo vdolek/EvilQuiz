@@ -18,6 +18,7 @@ import { EqStatus } from '@/components/eq/EqStatus';
 import { categories, categoryById, comments, questions, testName, tests } from '@/content/content';
 import { fold } from '@/content/search';
 import { useLastAnswers } from '@/data/answers';
+import { useExcluded } from '@/data/exclusions';
 
 const pageSize = 50;
 const plural = new Intl.PluralRules('cs');
@@ -39,6 +40,10 @@ const states = [
   { value: 'spravne', label: 'Naposledy správně', result: 'right' },
   { value: 'spatne', label: 'Naposledy špatně', result: 'wrong' },
 ] as const;
+const testings = [
+  { value: 'v-testovani', label: 'Jen v testování', excluded: false },
+  { value: 'vyrazene', label: 'Jen vyřazené', excluded: true },
+] as const;
 const testOptions = [
   { value: '', label: 'Všechny testy' },
   ...tests.toSorted((a, b) => b.id.localeCompare(a.id)).map((test) => ({ value: test.id, label: testName(test.id) })),
@@ -48,6 +53,7 @@ export function QuestionsPage() {
   const [params, setParams] = useSearchParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const last = useLastAnswers();
+  const excluded = useExcluded();
 
   const query = params.get('q') ?? '';
   const words = fold(query)
@@ -56,6 +62,7 @@ export function QuestionsPage() {
   const selected = categories.filter((category) => params.getAll('kategorie').includes(category.id));
   const test = tests.find((candidate) => candidate.id === params.get('test'));
   const state = states.find((candidate) => candidate.value === params.get('stav'));
+  const testing = testings.find((candidate) => candidate.value === params.get('testovani'));
   const warnedOnly = params.has('pozor');
   const shown = Math.max(pageSize, Number(params.get('pocet')) || 0);
 
@@ -66,6 +73,7 @@ export function QuestionsPage() {
   const found = entries.filter(
     (entry) =>
       (state === undefined || resultOf(entry.question.id) === state.result) &&
+      (testing === undefined || (excluded?.has(entry.question.id) === true) === testing.excluded) &&
       (selected.length === 0 || selected.some((category) => category.id === entry.question.category)) &&
       (test === undefined || entry.question.occurrences.some((occurrence) => occurrence.test === test.id)) &&
       (!warnedOnly || entry.warned) &&
@@ -109,6 +117,16 @@ export function QuestionsPage() {
             label: state.label,
             remove: (next: URLSearchParams) => {
               next.delete('stav');
+            },
+          },
+        ]),
+    ...(testing === undefined
+      ? []
+      : [
+          {
+            label: testing.label,
+            remove: (next: URLSearchParams) => {
+              next.delete('testovani');
             },
           },
         ]),
@@ -238,6 +256,27 @@ export function QuestionsPage() {
                 />
               ))}
             </EqFieldset>
+            <EqFieldset legend="Testování">
+              {[{ value: '', label: 'Všechny' }, ...testings].map((option) => (
+                <EqCheckbox
+                  key={option.value}
+                  type="radio"
+                  name="testovani"
+                  label={option.label}
+                  count={option.value === 'vyrazene' ? (excluded?.size ?? 0) : undefined}
+                  checked={(testing?.value ?? '') === option.value}
+                  onChange={() => {
+                    change((next) => {
+                      if (option.value === '') {
+                        next.delete('testovani');
+                      } else {
+                        next.set('testovani', option.value);
+                      }
+                    });
+                  }}
+                />
+              ))}
+            </EqFieldset>
             <EqCheckbox
               label="Jen s upozorněním Pozor"
               checked={warnedOnly}
@@ -308,6 +347,7 @@ export function QuestionsPage() {
                       <EqChip short={category.short}>{category.name}</EqChip>
                       <EqChip>padla {question.occurrences.length}×</EqChip>
                       {warned && <EqChip tone="warning">Pozor</EqChip>}
+                      {excluded?.has(question.id) === true && <EqChip tone="excluded">Vyřazená</EqChip>}
                     </EqChipRow>
                   }
                   detail={

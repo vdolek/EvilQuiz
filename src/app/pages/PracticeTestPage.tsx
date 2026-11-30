@@ -32,6 +32,7 @@ import { EqTimerPill } from '@/components/eq/EqTimerPill';
 import { EqVisible } from '@/components/eq/EqVisible';
 import { categories, categoryById } from '@/content/content';
 import type { TestResult } from '@/data/db';
+import { useExcluded } from '@/data/exclusions';
 import { saveRunningTest, useRunningTest } from '@/data/runningTest';
 import { finishTest, useTestResults } from '@/data/testResults';
 import { leftToFocus } from '@/practice/keys';
@@ -72,8 +73,8 @@ function scoreOf(result: TestResult) {
   return items === undefined ? undefined : scoreTest(items, result.answers);
 }
 
-function start(): Test {
-  return { items: drawTest(Math.random), answers: [], current: 0, startedAt: Date.now() };
+function start(excluded: ReadonlySet<string>): Test {
+  return { items: drawTest(Math.random, excluded), answers: [], current: 0, startedAt: Date.now() };
 }
 
 export function PracticeTestPage() {
@@ -85,6 +86,7 @@ export function PracticeTestPage() {
   const [resultsShown, setResultsShown] = useState(resultPage);
   const stored = useRunningTest();
   const results = useTestResults();
+  const excluded = useExcluded();
 
   // A test left running before a reload or a visit to another page goes on with its clock.
   const storedItems = stored ? restoreItems(stored.items) : undefined;
@@ -257,8 +259,9 @@ export function PracticeTestPage() {
           >
             <EqButton
               size="lg"
+              disabled={excluded === undefined}
               onClick={() => {
-                const next = start();
+                const next = start(excluded ?? new Set());
                 update(next);
                 setNow(next.startedAt);
               }}

@@ -8,6 +8,7 @@ import { EqChipRow } from '@/components/eq/EqChipRow';
 import { EqChoice } from '@/components/eq/EqChoice';
 import { EqChoiceList } from '@/components/eq/EqChoiceList';
 import { EqCommentSection } from '@/components/eq/EqCommentSection';
+import { EqDialog } from '@/components/eq/EqDialog';
 import { EqFormFooter } from '@/components/eq/EqFormFooter';
 import { EqHint } from '@/components/eq/EqHint';
 import { EqIcon } from '@/components/eq/EqIcon';
@@ -27,14 +28,12 @@ import { EqTileGroup } from '@/components/eq/EqTileGroup';
 import { EqVisible } from '@/components/eq/EqVisible';
 import { categories, categoryById, comments, questions, type CategoryId, type Question } from '@/content/content';
 import { addAnswers, useLastAnswers } from '@/data/answers';
+import { excludeQuestion, useExcluded } from '@/data/exclusions';
 import { optionOrder, pickNext, returnAfter } from '@/practice/practice';
 import { leftToFocus } from '@/practice/keys';
 
 const questionById = new Map(questions.map((question) => [question.id, question]));
 const commentById = new Map(comments.map((comment) => [comment.id, comment]));
-const categoryCounts = new Map(
-  categories.map((category) => [category.id, questions.filter((question) => question.category === category.id).length]),
-);
 const plural = new Intl.PluralRules('cs');
 
 type Mode = 'all' | 'mistakes';
@@ -48,6 +47,8 @@ interface Session {
   due: Map<string, number>;
   /** Answers of this session, ahead of the stored ones that may still be loading. */
   results: Map<string, boolean>;
+  /** Questions excluded in this session, ahead of the stored exclusions that may still be loading. */
+  excluded: Set<string>;
   right: number;
   current: { question: Question; order: number[]; chosen?: number } | undefined;
 }
@@ -57,20 +58,30 @@ export function QuizPage() {
   const [selected, setSelected] = useState<CategoryId[]>(() => categories.map((category) => category.id));
   const [mode, setMode] = useState<Mode>(() => (params.get('rezim') === 'chyby' ? 'mistakes' : 'all'));
   const [session, setSession] = useState<Session>();
+  const [confirming, setConfirming] = useState(false);
   const last = useLastAnswers();
+  const excluded = useExcluded();
 
   const lastRight = (id: string, results?: Map<string, boolean>) => results?.get(id) ?? last?.get(id)?.correct;
-  const poolOf = (chosen: CategoryId[], chosenMode: Mode, results?: Map<string, boolean>) =>
+  const included = (id: string, sessionExcluded?: Set<string>) => !excluded?.has(id) && !sessionExcluded?.has(id);
+  const poolOf = (
+    chosen: CategoryId[],
+    chosenMode: Mode,
+    results?: Map<string, boolean>,
+    sessionExcluded?: Set<string>,
+  ) =>
     questions
       .filter(
         (question) =>
-          chosen.includes(question.category) && (chosenMode === 'all' || lastRight(question.id, results) === false),
+          chosen.includes(question.category) &&
+          included(question.id, sessionExcluded) &&
+          (chosenMode === 'all' || lastRight(question.id, results) === false),
       )
       .map((question) => question.id);
 
   // Shows the next question of `next`, or none where its pool is empty.
   function advance(next: Session) {
-    const pool = poolOf(next.categories, next.mode, next.results);
+    const pool = poolOf(next.categories, next.mode, next.results, next.excluded);
     const id = pickNext({
       pool,
       last: (candidate) => lastRight(candidate, next.results),
@@ -101,7 +112,7 @@ export function QuizPage() {
     const correct = original === current.question.correct;
     void addAnswers([{ questionId: current.question.id, chosen: original, correct, mode: 'quiz' }]);
     const due = new Map(session.due);
-    if (!correct && poolOf(session.categories, session.mode, session.results).length > returnAfter) {
+    if (!correct && poolOf(session.categories, session.mode, session.results, session.excluded).length > returnAfter) {
       due.set(current.question.id, session.shown.length + returnAfter - 1);
     }
     setSession({
@@ -115,7 +126,7 @@ export function QuizPage() {
 
   const onKey = useEffectEvent((event: KeyboardEvent) => {
     const current = session?.current;
-    if (session === undefined || current === undefined || leftToFocus(event)) {
+    if (session === undefined || current === undefined || confirming || leftToFocus(event)) {
       return;
     }
     const option = current.order[Number(event.key) - 1];
@@ -140,7 +151,7 @@ export function QuizPage() {
   if (session === undefined) {
     const allSelected = selected.length === categories.length;
     const mistakes = last === undefined ? 0 : poolOf(selected, 'mistakes').length;
-    const all = questions.filter((question) => selected.includes(question.category)).length;
+    const all = questions.filter((question) => selected.includes(question.category) && included(question.id)).length;
     const pool = mode === 'all' ? all : mistakes;
     return (
       <EqNarrow>
@@ -189,7 +200,9 @@ export function QuizPage() {
                 key={category.id}
                 type="checkbox"
                 label={category.name}
-                count={categoryCounts.get(category.id) ?? 0}
+                count={
+                  questions.filter((question) => question.category === category.id && included(question.id)).length
+                }
                 checked={selected.includes(category.id)}
                 onChange={(checked) => {
                   setSelected(
@@ -232,7 +245,7 @@ export function QuizPage() {
           >
             <EqButton
               size="lg"
-              disabled={last === undefined || pool === 0}
+              disabled={last === undefined || excluded === undefined || pool === 0}
               onClick={() => {
                 advance({
                   categories: selected,
@@ -240,6 +253,7 @@ export function QuizPage() {
                   shown: [],
                   due: new Map(),
                   results: new Map(),
+                  excluded: new Set(),
                   right: 0,
                   current: undefined,
                 });
@@ -370,7 +384,21 @@ export function QuizPage() {
           Odpověz klávesou <EqKbd>1</EqKbd>–<EqKbd>4</EqKbd> nebo kliknutím.
         </EqHint>
       ) : (
-        <EqActionBar variant="next">
+        <EqActionBar
+          variant="next"
+          start={
+            <EqButton
+              variant="secondary"
+              size="tall"
+              onClick={() => {
+                setConfirming(true);
+              }}
+            >
+              <EqIcon name="ban" size="md" />
+              Vyřadit z testování
+            </EqButton>
+          }
+        >
           <EqButton
             size="lg"
             ref={(button) => {
@@ -390,6 +418,42 @@ export function QuizPage() {
           </EqButton>
         </EqActionBar>
       )}
+      <EqDialog
+        title="Vyřadit otázku z testování?"
+        open={confirming}
+        tone="exclude"
+        onClose={() => {
+          setConfirming(false);
+        }}
+        actions={
+          <>
+            <EqButton
+              variant="secondary"
+              size="tall"
+              onClick={() => {
+                setConfirming(false);
+              }}
+            >
+              Zrušit
+            </EqButton>
+            <EqButton
+              size="tall"
+              onClick={() => {
+                setConfirming(false);
+                void excludeQuestion(question.id);
+                const due = new Map(session.due);
+                due.delete(question.id);
+                advance({ ...session, due, excluded: new Set(session.excluded).add(question.id) });
+              }}
+            >
+              Vyřadit
+            </EqButton>
+          </>
+        }
+      >
+        Otázka se už neobjeví v kvízu ani v cvičném testu a nezapočítá se do statistik. Tvoje odpovědi na ni zůstanou v
+        historii. Vrátit ji můžeš v detailu otázky.
+      </EqDialog>
     </EqNarrow>
   );
 }

@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { questions, type Question } from '@/content/content';
 import { addAnswers } from '@/data/answers';
 import { db } from '@/data/db';
+import { excludeQuestion } from '@/data/exclusions';
 import { optionOrder } from '@/practice/practice';
 import { routes } from '@/shell/routes';
 
@@ -90,5 +91,26 @@ describe('QuizPage', () => {
     fireEvent.click(main().getByRole('button', { name: /Další otázka/ }));
 
     expect(main().getByText('Ve vybraných kategoriích už nezbývá žádná chyba.')).toBeInTheDocument();
+  });
+
+  it('leaves the excluded questions out and excludes the answered one after confirming', async () => {
+    const [first, second, third] = questions as [Question, Question, Question];
+    await excludeQuestion(first.id);
+    renderAt('/kviz');
+
+    expect(await screen.findByText('769 ve vybraných kategoriích')).toBeInTheDocument();
+    await start();
+    expect(main().getByRole('heading', { level: 1, name: second.text })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: key(second, second.correct) });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Vyřadit z testování' }));
+    const dialog = screen.getByRole('dialog', { name: 'Vyřadit otázku z testování?' });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Vyřadit' }));
+
+    expect(main().getByRole('heading', { level: 1, name: third.text })).toBeInTheDocument();
+    await waitFor(async () => {
+      expect(await db.exclusions.count()).toBe(2);
+    });
+    expect(await db.answers.where('questionId').equals(second.id).count()).toBe(1);
   });
 });

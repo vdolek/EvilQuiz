@@ -8,11 +8,14 @@ export async function addAnswers(answers: Omit<Answer, 'id' | 'answeredAt'>[]) {
   await db.answers.bulkAdd(answers.map((answer) => ({ ...answer, answeredAt })));
 }
 
-/** Deletes every stored answer and practice test result. */
-export async function deleteAnswers() {
-  await db.transaction('rw', db.answers, db.testResults, async () => {
+/** Deletes every stored answer and practice test result, with `restoreExcluded` also every exclusion. */
+export async function deleteAnswers({ restoreExcluded }: { restoreExcluded: boolean }) {
+  await db.transaction('rw', db.answers, db.testResults, db.exclusions, async () => {
     await db.answers.clear();
     await db.testResults.clear();
+    if (restoreExcluded) {
+      await db.exclusions.clear();
+    }
   });
 }
 
@@ -47,20 +50,25 @@ export interface Tally {
 }
 
 /**
- * The progress over all answers: the count of answers, the tally of last answers overall and per
- * category with its question count, and the category with the lowest share of right last answers.
- * Undefined while loading.
+ * The progress over the answers to questions not excluded: the count of answers, the tally of last
+ * answers overall and per category with its question count, and the category with the lowest share
+ * of right last answers. Undefined while loading.
  */
 export function useStats() {
   return useLiveQuery(async () => {
-    const answers = await db.answers.orderBy('answeredAt').toArray();
+    const excluded = new Set(await db.exclusions.toCollection().primaryKeys());
+    const answers = (await db.answers.orderBy('answeredAt').toArray()).filter(
+      (answer) => !excluded.has(answer.questionId),
+    );
     const last = new Map<string, boolean>();
     for (const answer of answers) {
       last.set(answer.questionId, answer.correct);
     }
     const byCategory = categories.map((category) => {
       const tally = { category, questions: 0, answered: 0, right: 0 };
-      for (const question of questions.filter((candidate) => candidate.category === category.id)) {
+      for (const question of questions.filter(
+        (candidate) => candidate.category === category.id && !excluded.has(candidate.id),
+      )) {
         const right = last.get(question.id);
         tally.questions += 1;
         tally.answered += right === undefined ? 0 : 1;
