@@ -3,7 +3,8 @@ import styles from './EqChoice.module.css';
 
 /**
  * An option of a question under its key `number`. With `onSelect` it is a button, `selected` when
- * chosen. With `result` it shows the revealed answer: `chosen` marks the user's own.
+ * chosen. With `result` it shows the revealed answer in the same box, a check or a cross in place
+ * of the number; `chosen` marks the user's own.
  */
 export function EqChoice({
   number,
@@ -36,19 +37,18 @@ export function EqChoice({
     );
   }
 
-  const tag = chosen ? 'Tvoje odpověď' : result === 'right' ? 'Správná odpověď' : undefined;
+  const label = chosen ? 'Tvoje odpověď' : result === 'right' ? 'Správná odpověď' : undefined;
   return (
     <li className={[styles.revealed, result !== undefined && styles[result]].filter(Boolean).join(' ')}>
-      <span className={styles.number}>{number}</span>
-      <span className={styles.body}>
-        <span className={styles.text}>{children}</span>
-        {tag !== undefined && (
-          <span className={styles.tag}>
-            <EqIcon name={result === 'right' ? 'check' : 'close'} size="xs" bold />
-            {tag}
-          </span>
+      <span className={styles.number}>
+        {result === 'right' || result === 'wrong' ? (
+          <EqIcon name={result === 'right' ? 'check' : 'close'} size="sm" bold />
+        ) : (
+          number
         )}
       </span>
+      {children}
+      {label !== undefined && <span className={styles.label}>{label}</span>}
     </li>
   );
 }

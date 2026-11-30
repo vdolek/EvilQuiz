@@ -19,6 +19,7 @@ body {
   font-family: var(--eq-font);
   font-size: var(--eq-font-size-md);
   line-height: var(--eq-line-height);
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 
