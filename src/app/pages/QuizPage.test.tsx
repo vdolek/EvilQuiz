@@ -113,4 +113,44 @@ describe('QuizPage', () => {
     });
     expect(await db.answers.where('questionId').equals(second.id).count()).toBe(1);
   });
+
+  it('browses back through the answered questions without changing them', async () => {
+    const [first, second] = questions as [Question, Question];
+    renderAt('/kviz');
+    await start();
+    fireEvent.keyDown(window, { key: key(first, first.correct) });
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(main().getByRole('heading', { level: 1, name: second.text })).toBeInTheDocument();
+
+    fireEvent.click(main().getByRole('button', { name: 'Předchozí' }));
+
+    expect(main().getByRole('heading', { level: 1, name: first.text })).toBeInTheDocument();
+    expect(main().getByText('1. otázka · prohlížíš historii')).toBeInTheDocument();
+    expect(main().getByRole('heading', { name: 'Komentář' })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: key(first, (first.correct + 1) % 4) });
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+
+    expect(main().getByRole('heading', { level: 1, name: second.text })).toBeInTheDocument();
+    expect(main().queryByRole('heading', { name: 'Komentář' })).not.toBeInTheDocument();
+    expect(main().getByText('1 z 1 správně')).toBeInTheDocument();
+    expect(await db.answers.count()).toBe(1);
+  });
+
+  it('excludes a question of the history and stays on it', async () => {
+    const [first] = questions as [Question];
+    renderAt('/kviz');
+    await start();
+    fireEvent.keyDown(window, { key: key(first, first.correct) });
+    fireEvent.keyDown(window, { key: 'Enter' });
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Vyřadit z testování' }));
+    const dialog = screen.getByRole('dialog', { name: 'Vyřadit otázku z testování?' });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Vyřadit' }));
+
+    expect(main().getByRole('heading', { level: 1, name: first.text })).toBeInTheDocument();
+    await waitFor(async () => {
+      expect(await db.exclusions.get(first.id)).toBeDefined();
+    });
+  });
 });

@@ -5,9 +5,9 @@ export type EqButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'da
 
 /**
  * `compact` and `tall` are smaller and taller on mobile, `md` on desktop. `xl` is the start link of
- * the overview, its text and icon at the two ends.
+ * the overview, its text and icon at the two ends. `icon` is a square holding only an icon.
  */
-export type EqButtonSize = 'md' | 'sm' | 'lg' | 'xl' | 'compact' | 'tall';
+export type EqButtonSize = 'md' | 'sm' | 'lg' | 'xl' | 'compact' | 'tall' | 'icon';
 
 export function EqButton({
   variant = 'primary',

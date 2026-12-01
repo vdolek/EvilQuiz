@@ -2,11 +2,11 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { EqIcon } from './EqIcon';
 import styles from './EqDialog.module.css';
 
-const icons = { warning: 'alert', danger: 'trash', exclude: 'ban' } as const;
+const icons = { warning: 'alert', danger: 'trash', exclude: 'ban', settings: 'sliders' } as const;
 
 /**
  * A native modal dialog shown while `open`; Escape calls `onClose`. With `actions` it is a
- * confirmation under the icon of its `tone`, its `children` the text and `control` a field below it;
+ * confirmation under the icon of its `tone`, its `children` the text and `control` the content below it;
  * otherwise a sheet with a close button.
  */
 export function EqDialog({
@@ -22,9 +22,9 @@ export function EqDialog({
   open: boolean;
   onClose: () => void;
   actions?: ReactNode;
-  tone?: 'warning' | 'danger' | 'exclude';
+  tone?: 'warning' | 'danger' | 'exclude' | 'settings';
   control?: ReactNode;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -60,7 +60,7 @@ export function EqDialog({
             <EqIcon name={icons[tone]} size="xl" />
           </span>
           <h2 className={styles.confirmTitle}>{title}</h2>
-          <p className={styles.text}>{children}</p>
+          {children !== undefined && <p className={styles.text}>{children}</p>}
           {control}
           <div className={styles.actions}>{actions}</div>
         </>
