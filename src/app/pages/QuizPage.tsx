@@ -21,6 +21,7 @@ import { EqNarrow } from '@/components/eq/EqNarrow';
 import { EqNote } from '@/components/eq/EqNote';
 import { EqPageHeader } from '@/components/eq/EqPageHeader';
 import { EqPanel } from '@/components/eq/EqPanel';
+import { EqPanelActions } from '@/components/eq/EqPanelActions';
 import { EqQuestionText } from '@/components/eq/EqQuestionText';
 import { EqScore } from '@/components/eq/EqScore';
 import { EqSessionBar } from '@/components/eq/EqSessionBar';
@@ -564,6 +565,21 @@ export function QuizPage() {
             {comment.sources.length > 0 && <EqSourceList sources={comment.sources} />}
           </EqCommentSection>
         )}
+        {chosen !== undefined && (
+          <EqPanelActions>
+            <EqButton
+              variant="secondary"
+              size="tall"
+              disabled={excluded?.has(question.id) === true || quiz.excluded.has(question.id)}
+              onClick={() => {
+                setConfirming(true);
+              }}
+            >
+              <EqIcon name="ban" size="md" />
+              Vyřadit z testování
+            </EqButton>
+          </EqPanelActions>
+        )}
       </EqPanel>
       {chosen === undefined ? (
         previous === undefined ? (
@@ -582,23 +598,7 @@ export function QuizPage() {
           />
         )
       ) : (
-        <EqActionBar
-          variant="next"
-          start={
-            <EqButton
-              variant="secondary"
-              size="tall"
-              disabled={excluded?.has(question.id) === true || quiz.excluded.has(question.id)}
-              onClick={() => {
-                setConfirming(true);
-              }}
-            >
-              <EqIcon name="ban" size="md" />
-              Vyřadit z testování
-            </EqButton>
-          }
-          back={previous}
-        >
+        <EqActionBar variant="next" back={previous}>
           {isLast ? (
             <EqButton
               size="lg"
