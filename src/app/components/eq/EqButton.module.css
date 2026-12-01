@@ -94,6 +94,11 @@
   padding: 0 var(--eq-space-4-5);
 }
 
+.icon {
+  width: var(--eq-touch-target);
+  padding: 0;
+}
+
 @media (min-width: 48rem) {
   .md:not(.ghost),
   .compact,

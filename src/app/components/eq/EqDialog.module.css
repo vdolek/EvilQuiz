@@ -69,7 +69,8 @@
   color: var(--eq-wrong);
 }
 
-.exclude {
+.exclude,
+.settings {
   background: var(--eq-accent-soft);
   color: var(--eq-accent);
 }

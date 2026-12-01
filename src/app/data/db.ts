@@ -1,4 +1,5 @@
 import { Dexie, type EntityTable } from 'dexie';
+import type { CategoryId } from '@/content/content';
 
 /** One answer to a question; `chosen` indexes the options in their original order. */
 export interface Answer {
@@ -17,6 +18,24 @@ export interface RunningTest {
   /** The chosen original option index of each item. */
   answers: (number | undefined)[];
   current: number;
+  startedAt: number;
+}
+
+/** The quiz in progress, the only row: its settings and every question shown so far, oldest first. */
+export interface RunningQuiz {
+  id: 'running';
+  categories: CategoryId[];
+  mode: 'all' | 'mistakes';
+  /** The chosen original option index of a step, none before the answer. */
+  steps: { questionId: string; order: number[]; chosen?: number | undefined }[];
+  /** The index of the step on screen. */
+  position: number;
+  /** Pairs of a question answered wrong and the step count at which it comes back. */
+  due: [string, number][];
+  /** Questions excluded in this quiz, ahead of the stored exclusions that may still be loading. */
+  excluded: string[];
+  /** Whether the pool ran out after the last step. */
+  exhausted: boolean;
   startedAt: number;
 }
 
@@ -42,6 +61,7 @@ export class EvilQuizDb extends Dexie {
   runningTests!: EntityTable<RunningTest, 'id'>;
   testResults!: EntityTable<TestResult, 'id'>;
   exclusions!: EntityTable<Exclusion, 'questionId'>;
+  runningQuizzes!: EntityTable<RunningQuiz, 'id'>;
 
   constructor() {
     super('evilquiz');
@@ -50,6 +70,7 @@ export class EvilQuizDb extends Dexie {
     this.version(3).stores({ runningTests: 'id' });
     this.version(4).stores({ testResults: '++id, submittedAt' });
     this.version(5).stores({ exclusions: 'questionId' });
+    this.version(6).stores({ runningQuizzes: 'id' });
     this.on('ready', () => {
       if ('storage' in navigator) {
         void navigator.storage.persist();

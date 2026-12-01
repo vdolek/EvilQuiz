@@ -25,6 +25,19 @@
   background: var(--eq-surface);
 }
 
+.split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--eq-space-2-5);
+}
+
+.split > button {
+  padding: 0 var(--eq-space-3);
+}
+
+.hint {
+  display: none;
+}
+
 .pager .bar {
   bottom: 0;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -50,6 +63,33 @@
     padding: 0;
     border: 0;
     background: none;
+  }
+
+  .split {
+    gap: var(--eq-space-3);
+  }
+
+  .split > button {
+    padding: 0 var(--eq-space-6);
+  }
+
+  .hinted .bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  .hinted .bar > button {
+    justify-self: start;
+  }
+
+  .hint {
+    display: flex;
+    grid-column: 2;
+    align-items: center;
+    gap: var(--eq-space-1-5);
+    color: var(--eq-text-muted);
+    font-size: var(--eq-font-size-sm);
   }
 
   .pager .bar {
