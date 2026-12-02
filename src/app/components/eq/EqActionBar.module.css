@@ -7,11 +7,6 @@
   padding-bottom: calc(2 * var(--eq-space-3) + var(--eq-touch-target) + var(--eq-space-px));
 }
 
-.start {
-  display: flex;
-  justify-content: center;
-}
-
 .bar {
   position: fixed;
   right: 0;
@@ -66,7 +61,7 @@
   }
 
   .split {
-    gap: var(--eq-space-3);
+    justify-content: space-between;
   }
 
   .split > button {
