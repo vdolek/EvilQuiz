@@ -9,6 +9,7 @@ import { EqChip } from '@/components/eq/EqChip';
 import { EqChipRow } from '@/components/eq/EqChipRow';
 import { EqColumns } from '@/components/eq/EqColumns';
 import { EqDialog } from '@/components/eq/EqDialog';
+import { EqHardToggle } from '@/components/eq/EqHardToggle';
 import { EqIcon } from '@/components/eq/EqIcon';
 import { EqMarkdown } from '@/components/eq/EqMarkdown';
 import { EqNote } from '@/components/eq/EqNote';
@@ -21,6 +22,7 @@ import { EqSourceList } from '@/components/eq/EqSourceList';
 import { categoryById, comments, questions, testName } from '@/content/content';
 import { useQuestionAnswers } from '@/data/answers';
 import { excludeQuestion, restoreQuestion, useExcluded } from '@/data/exclusions';
+import { markHard, useHard } from '@/data/hardQuestions';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 const modeNames = { quiz: 'Kvíz', test: 'Cvičný test' };
@@ -29,6 +31,7 @@ export function QuestionPage() {
   const { id = '' } = useParams();
   const answers = useQuestionAnswers(id);
   const excluded = useExcluded();
+  const hard = useHard();
   const [confirming, setConfirming] = useState(false);
   const question = questions.find((candidate) => candidate.id === id);
   const comment = comments.find((candidate) => candidate.id === id);
@@ -41,10 +44,27 @@ export function QuestionPage() {
   const of = answers !== undefined && [2, 3, 4, 6, 7].includes(answers.length) ? 'ze' : 'z';
 
   const isExcluded = excluded?.has(id) === true;
+  const isHard = hard?.has(id) === true;
   return (
     <EqColumns
       aside={
         <>
+          {hard !== undefined && (
+            <EqActionCard
+              title="Obtížnost"
+              action={
+                <EqHardToggle
+                  variant="block"
+                  hard={isHard}
+                  onToggle={(marked) => {
+                    void markHard(id, marked);
+                  }}
+                />
+              }
+            >
+              Těžké otázky procvičíš v kvízu volbou Jen těžké.
+            </EqActionCard>
+          )}
           {excluded !== undefined &&
             (isExcluded ? (
               <EqActionCard
@@ -111,6 +131,7 @@ export function QuestionPage() {
           <EqChip>{categoryById[question.category].name}</EqChip>
           <EqChip>padla {question.occurrences.length}×</EqChip>
           {comment.warning !== undefined && <EqChip tone="warning">Pozor</EqChip>}
+          {isHard && <EqChip tone="hard">Těžká</EqChip>}
           {isExcluded && <EqChip tone="excluded">Vyřazená</EqChip>}
         </EqChipRow>
         <EqQuestionText>{question.text}</EqQuestionText>

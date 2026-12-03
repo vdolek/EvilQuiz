@@ -4,6 +4,7 @@ import { EqDialog } from '@/components/eq/EqDialog';
 import { EqButton } from '@/components/eq/EqButton';
 import { EqCard } from '@/components/eq/EqCard';
 import { EqFilterBar } from '@/components/eq/EqFilterBar';
+import { EqHardToggle } from '@/components/eq/EqHardToggle';
 import { EqHistoryDay } from '@/components/eq/EqHistoryDay';
 import { EqHistoryRow } from '@/components/eq/EqHistoryRow';
 import { EqHistoryTable } from '@/components/eq/EqHistoryTable';
@@ -17,6 +18,7 @@ import { categories, categoryById, questions, type Question } from '@/content/co
 import type { Answer } from '@/data/db';
 import { deleteAnswers, useAnswers } from '@/data/answers';
 import { useExcluded } from '@/data/exclusions';
+import { markHard, useHard } from '@/data/hardQuestions';
 
 const pageSize = 50;
 const plural = new Intl.PluralRules('cs');
@@ -46,7 +48,9 @@ export function HistoryPage() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [restoreExcluded, setRestoreExcluded] = useState(false);
+  const [clearHard, setClearHard] = useState(false);
   const excluded = useExcluded();
+  const hard = useHard();
   const answers = useAnswers();
   if (answers === undefined) {
     return null;
@@ -144,6 +148,14 @@ export function HistoryPage() {
       : excludedForm === 'few'
         ? `Vyřazeny jsou ${String(excludedCount)} otázky.`
         : `Vyřazeno je ${String(excludedCount)} otázek.`;
+  const hardCount = hard?.size ?? 0;
+  const hardForm = plural.select(hardCount);
+  const hardText =
+    hardForm === 'one'
+      ? `Jako těžká je označena ${String(hardCount)} otázka.`
+      : hardForm === 'few'
+        ? `Jako těžké jsou označeny ${String(hardCount)} otázky.`
+        : `Jako těžké je označeno ${String(hardCount)} otázek.`;
 
   return (
     <>
@@ -166,6 +178,7 @@ export function HistoryPage() {
             aria-label="Smazat historii"
             onClick={() => {
               setRestoreExcluded(false);
+              setClearHard(false);
               setConfirming(true);
             }}
           >
@@ -261,6 +274,17 @@ export function HistoryPage() {
                   correctAnswer={answer.correct ? undefined : question.options[question.correct]}
                   right={answer.correct}
                   mode={modeNames[answer.mode]}
+                  mark={
+                    hard !== undefined && (
+                      <EqHardToggle
+                        variant="icon"
+                        hard={hard.has(question.id)}
+                        onToggle={(marked) => {
+                          void markHard(question.id, marked);
+                        }}
+                      />
+                    )
+                  }
                 />
               ))}
             </EqHistoryDay>
@@ -275,13 +299,25 @@ export function HistoryPage() {
           setConfirming(false);
         }}
         control={
-          excludedCount > 0 && (
-            <EqSwitch
-              label="Vrátit do testování i vyřazené otázky"
-              detail={excludedText}
-              checked={restoreExcluded}
-              onChange={setRestoreExcluded}
-            />
+          (excludedCount > 0 || hardCount > 0) && (
+            <>
+              {excludedCount > 0 && (
+                <EqSwitch
+                  label="Vrátit do testování i vyřazené otázky"
+                  detail={excludedText}
+                  checked={restoreExcluded}
+                  onChange={setRestoreExcluded}
+                />
+              )}
+              {hardCount > 0 && (
+                <EqSwitch
+                  label="Zrušit i označení těžkých otázek"
+                  detail={hardText}
+                  checked={clearHard}
+                  onChange={setClearHard}
+                />
+              )}
+            </>
           )
         }
         actions={
@@ -300,7 +336,7 @@ export function HistoryPage() {
               size="tall"
               onClick={() => {
                 setConfirming(false);
-                void deleteAnswers({ restoreExcluded });
+                void deleteAnswers({ restoreExcluded, clearHard });
               }}
             >
               Smazat historii

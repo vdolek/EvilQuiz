@@ -3,6 +3,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { addAnswers } from '@/data/answers';
 import { excludeQuestion } from '@/data/exclusions';
+import { markHard } from '@/data/hardQuestions';
 import { routes } from '@/shell/routes';
 
 function renderAt(path: string) {
@@ -86,5 +87,15 @@ describe('QuestionsPage', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Jen v testování' }));
 
     expect(screen.getByRole('status')).toHaveTextContent('Nalezeno 769 otázek');
+  });
+
+  it('filters the hard questions', async () => {
+    await markHard('079a98b8', true);
+    renderAt('/otazky');
+
+    fireEvent.click(await screen.findByRole('radio', { name: /Jen těžké/ }));
+
+    expect(screen.getByRole('status')).toHaveTextContent('Nalezena 1 otázka');
+    expect(screen.getByRole('link', { name: /Samosoudce okresního soudu/ })).toHaveTextContent('Těžká');
   });
 });

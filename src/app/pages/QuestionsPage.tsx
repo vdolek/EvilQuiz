@@ -19,6 +19,7 @@ import { categories, categoryById, comments, questions, testName, tests } from '
 import { fold } from '@/content/search';
 import { useLastAnswers } from '@/data/answers';
 import { useExcluded } from '@/data/exclusions';
+import { useHard } from '@/data/hardQuestions';
 
 const pageSize = 50;
 const plural = new Intl.PluralRules('cs');
@@ -54,6 +55,7 @@ export function QuestionsPage() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const last = useLastAnswers();
   const excluded = useExcluded();
+  const hard = useHard();
 
   const query = params.get('q') ?? '';
   const words = fold(query)
@@ -63,6 +65,7 @@ export function QuestionsPage() {
   const test = tests.find((candidate) => candidate.id === params.get('test'));
   const state = states.find((candidate) => candidate.value === params.get('stav'));
   const testing = testings.find((candidate) => candidate.value === params.get('testovani'));
+  const hardOnly = params.has('tezke');
   const warnedOnly = params.has('pozor');
   const shown = Math.max(pageSize, Number(params.get('pocet')) || 0);
 
@@ -76,6 +79,7 @@ export function QuestionsPage() {
       (testing === undefined || (excluded?.has(entry.question.id) === true) === testing.excluded) &&
       (selected.length === 0 || selected.some((category) => category.id === entry.question.category)) &&
       (test === undefined || entry.question.occurrences.some((occurrence) => occurrence.test === test.id)) &&
+      (!hardOnly || hard?.has(entry.question.id) === true) &&
       (!warnedOnly || entry.warned) &&
       words.every((word) => entry.text.includes(word) || entry.options.some((option) => option.includes(word))),
   );
@@ -130,6 +134,16 @@ export function QuestionsPage() {
             },
           },
         ]),
+    ...(hardOnly
+      ? [
+          {
+            label: 'Jen těžké',
+            remove: (next: URLSearchParams) => {
+              next.delete('tezke');
+            },
+          },
+        ]
+      : []),
     ...(warnedOnly
       ? [
           {
@@ -277,6 +291,30 @@ export function QuestionsPage() {
                 />
               ))}
             </EqFieldset>
+            <EqFieldset legend="Obtížnost">
+              {[
+                { value: false, label: 'Všechny' },
+                { value: true, label: 'Jen těžké' },
+              ].map((option) => (
+                <EqCheckbox
+                  key={option.label}
+                  type="radio"
+                  name="tezke"
+                  label={option.label}
+                  count={option.value ? (hard?.size ?? 0) : undefined}
+                  checked={hardOnly === option.value}
+                  onChange={() => {
+                    change((next) => {
+                      if (option.value) {
+                        next.set('tezke', '1');
+                      } else {
+                        next.delete('tezke');
+                      }
+                    });
+                  }}
+                />
+              ))}
+            </EqFieldset>
             <EqCheckbox
               label="Jen s upozorněním Pozor"
               checked={warnedOnly}
@@ -347,6 +385,7 @@ export function QuestionsPage() {
                       <EqChip short={category.short}>{category.name}</EqChip>
                       <EqChip>padla {question.occurrences.length}×</EqChip>
                       {warned && <EqChip tone="warning">Pozor</EqChip>}
+                      {hard?.has(question.id) === true && <EqChip tone="hard">Těžká</EqChip>}
                       {excluded?.has(question.id) === true && <EqChip tone="excluded">Vyřazená</EqChip>}
                     </EqChipRow>
                   }

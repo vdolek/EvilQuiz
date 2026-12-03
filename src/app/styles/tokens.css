@@ -29,7 +29,7 @@
   --eq-on-accent-border: rgb(255 255 255 / 55%);
   --eq-focus: #2b4fb8;
 
-  /* States: right, wrong, warning */
+  /* States: right, wrong, warning, excluded, hard */
   --eq-right: #1d6b4a;
   --eq-right-soft: #e6f3ec;
   --eq-right-border: #8cc5a6;
@@ -43,6 +43,10 @@
   --eq-warning-border: #ebcb85;
   --eq-excluded: #4f2ba8;
   --eq-excluded-soft: #e4dafa;
+  --eq-hard: #8f1f4f;
+  --eq-hard-soft: #fbe1ec;
+  --eq-hard-border: #e7a3c0;
+  --eq-hard-icon: #b02a62;
   --eq-switch-off: #a9b3be;
 
   /* Font */
@@ -170,6 +174,7 @@
   --eq-history-col-category: 10rem;
   --eq-history-col-answer: 20%;
   --eq-history-col-result: 7.75rem;
+  --eq-history-col-hard: 60px;
   --eq-history-col-mode: 6rem;
   --eq-test-run-columns: minmax(0, 1fr) 12.5rem 6rem 8.125rem var(--eq-icon-lg);
   --eq-review-number-width: 1.75rem;

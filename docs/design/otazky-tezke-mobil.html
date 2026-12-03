@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Těžké – seznam otázek – mobil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2B4FB8}a:hover{color:#213F96}
+.r{font-family:Inter,system-ui,sans-serif;color:#15202B;background:#F3F5F7;font-size:16px;line-height:1.5;font-feature-settings:"tnum" 1}
+.mtop{height:56px;background:#fff;border-bottom:1px solid #DDE2E8;display:flex;align-items:center;gap:10px;padding:0 16px;flex:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#15202B;text-decoration:none}
+.logo{width:30px;height:30px;display:block;flex:none}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid #DDE2E8;padding-bottom:20px;flex:none}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;font-size:12px;font-weight:500;color:#55606C;text-decoration:none}
+.tabs a.on{color:#2B4FB8}
+.card{background:#fff;border:1px solid #DDE2E8;border-radius:16px}
+.btn{background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;font:600 15px/1.2 Inter,sans-serif;border:1px solid transparent;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn-s{background:#fff;color:#15202B;border-color:#CED5DD}
+.muted{color:#55606C}
+.field{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;background:#fff;border:1px solid #CED5DD;border-radius:12px}
+.field input{border:0;outline:0;font:inherit;flex:1;min-width:0;background:transparent;color:#15202B}
+.chip.chip-ex{background:#E4DAFA;color:#4F2BA8;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:500;background:#EEF1F4;color:#3A4550;white-space:nowrap}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 6px 0 12px;border-radius:999px;font-size:14px;font-weight:500;background:#EAF0FD;color:#2B4FB8;border:0;font-family:inherit}
+.st{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.st-ok{background:#E6F3EC;color:#1D6B4A}
+.st-bad{background:#FBEAE5;color:#A83A1F}
+.st-none{background:#EEF1F4;color:#55606C;font-weight:500}
+.warnchip{background:#FFF3D6;color:#7A4E00}
+.item{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-top:1px solid #EEF1F4;text-decoration:none;color:#15202B}
+mark{background:#FFF0B3;color:inherit;border-radius:3px;padding:0 1px}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hb{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #CED5DD;background:#fff;color:#15202B;font:600 14px/1.2 Inter,sans-serif;cursor:pointer;white-space:nowrap;box-sizing:border-box}.hb[aria-pressed="true"]{background:#FBE1EC;border-color:#E7A3C0;color:#8F1F4F}.kh{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border:1px solid #CED5DD;border-bottom-width:2px;border-radius:6px;font-size:12px;font-weight:600;background:#fff;color:#3A4550;box-sizing:border-box}.chip.chip-hard{background:#FBE1EC;color:#8F1F4F;font-weight:600}.hi{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:0;background:transparent;color:#55606C;cursor:pointer;padding:0;flex:none}.hi[aria-pressed="true"]{color:#B02A62}
+</style>
+</head>
+<body>
+<div class="r" style="width:390px;height:1120px;display:flex;flex-direction:column">
+  <header class="mtop"><a class="brand" href="#"><svg class="logo" width="30" height="30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="eqlogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C66DA"/><stop offset="1" stop-color="#1F3C93"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#eqlogo)"/><path d="M166 186Q130 128 138 70Q172 116 214 132Z" fill="#fff"/><path d="M346 186Q382 128 374 70Q340 116 298 132Z" fill="#fff"/><path d="M180 226a76 76 0 1 1 112 67c-24 13-36 30-36 54v8" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="420" r="32" fill="#4CC98E"/></svg>EvilQuiz</a></header>
+
+  <main style="flex:1;padding:20px 16px;display:flex;flex-direction:column;gap:14px">
+    <h1 style="margin:0;font-size:26px;line-height:1.2;font-weight:700">Otázky</h1>
+    <label class="field"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#55606C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="search" value="zastupitelstvi" aria-label="Hledat v otázkách a odpovědích"></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn btn-s" type="button" style="min-height:36px;padding:0 12px;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"></path></svg>Filtry (1)</button>
+      <button class="fchip" type="button">Státní zastupitelství a justice<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Odebrat filtr" role="img"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+    </div>
+    <span style="font-weight:600;font-size:15px">Nalezeno 53 otázek</span>
+
+    <div class="card" style="overflow:hidden">
+      <a class="item" href="#" style="border-top:0">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="chip">SZ a justice</span><span class="chip">padla 9×</span><span class="st st-ok" style="margin-left:auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Správně</span></div>
+        <span class="clamp" style="font-size:15px">Který právní předpis upravuje postavení, působnost, vnitřní vztahy, organizaci a správu státního <mark>zastupitelství</mark>; postavení státních zástupců jako osob, jejichž prostřednictvím státní <mark>zastupitelství</mark> vykonává svou činnost, postavení právních čekatelů a působnost Ministerstva spravedlnosti:</span>
+      </a>
+      <a class="item" href="#">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="chip">SZ a justice</span><span class="chip">padla 6×</span><span class="chip chip-hard"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>Těžká</span><span class="st st-bad" style="margin-left:auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Špatně</span></div>
+        <span class="clamp" style="font-size:15px">Role státního <mark>zastupitelství</mark> je v Ústavě ČR zakotvena takto</span>
+      </a>
+      <a class="item" href="#">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="chip">SZ a justice</span><span class="chip">padla 6×</span><span class="chip chip-ex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg>Vyřazená</span><span class="st st-none" style="margin-left:auto">Nezodpovězeno</span></div>
+        <span class="clamp" style="font-size:15px">Kárným soudem ve věcech státních zástupců je:</span><span class="muted" style="font-size:14px">Odpověď: „kárný senát při Nejvyšším státním <mark>zastupitelství</mark>“</span>
+      </a>
+      <a class="item" href="#">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="chip">SZ a justice</span><span class="chip">padla 5×</span><span class="chip chip-hard"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>Těžká</span><span class="st st-ok" style="margin-left:auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Správně</span></div>
+        <span class="clamp" style="font-size:15px">Která z uvedených činností nepatří do působnosti státního <mark>zastupitelství</mark>:</span>
+      </a>
+      <a class="item" href="#">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="chip">SZ a justice</span><span class="chip">padla 4×</span><span class="st st-none" style="margin-left:auto">Nezodpovězeno</span></div>
+        <span class="clamp" style="font-size:15px">Ke sjednocení a usměrnění postupu státních zástupců při výkonu působnosti státního <mark>zastupitelství</mark> nebo k zajištění jednotné vnitřní organizace státního <mark>zastupitelství</mark> a jednotného výkonu spisové služby může nejvyšší státní zástupce vydávat:</span>
+      </a>
+      <a class="item" href="#">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="chip">SZ a justice</span><span class="chip">padla 4×</span><span class="st st-ok" style="margin-left:auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Správně</span></div>
+        <span class="clamp" style="font-size:15px">Stížnost na průtahy při plnění úkolů státního <mark>zastupitelství</mark> nebo na nevhodné chování státního zástupce vyřizuje:</span>
+      </a>
+    </div>
+    <button class="btn btn-s" type="button">Zobrazit dalších 47</button>
+  </main>
+
+  <nav class="tabs" aria-label="Hlavní navigace">
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Přehled</a>
+    <a class="on" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg>Otázky</a>
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Kvíz</a>
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M9 2h6"></path></svg>Test</a>
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path></svg>Historie</a>
+  </nav>
+</div>
+</body>
+</html>

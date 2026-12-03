@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { addAnswers } from '@/data/answers';
 import { db } from '@/data/db';
 import { excludeQuestion } from '@/data/exclusions';
+import { markHard } from '@/data/hardQuestions';
 import { routes } from '@/shell/routes';
 
 function renderAt(path: string) {
@@ -109,5 +110,34 @@ describe('HistoryPage', () => {
 
     expect(await screen.findByText('Zatím tu nejsou žádné odpovědi.')).toBeInTheDocument();
     expect(await db.exclusions.count()).toBe(0);
+  });
+
+  it('marks the question of a row as hard', async () => {
+    renderAt('/historie');
+    await rows();
+    const [newest] = within(screen.getByRole('table')).getAllByRole('button', { name: 'Těžká otázka' }) as [
+      HTMLElement,
+    ];
+
+    fireEvent.click(newest);
+
+    expect(await screen.findByRole('button', { pressed: true, name: 'Těžká otázka' })).toBeInTheDocument();
+    expect(await db.hardQuestions.get('80b61a61')).toBeDefined();
+  });
+
+  it('removes the hard marks with the history on request', async () => {
+    await markHard('80b61a61', true);
+    renderAt('/historie');
+    await rows();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Smazat historii' }));
+    const dialog = within(screen.getByRole('dialog', { name: 'Smazat celou historii?' }));
+    const clear = dialog.getByRole('switch', { name: /Zrušit i označení těžkých otázek/ });
+    expect(clear).not.toBeChecked();
+    fireEvent.click(clear);
+    fireEvent.click(dialog.getByRole('button', { name: 'Smazat historii' }));
+
+    expect(await screen.findByText('Zatím tu nejsou žádné odpovědi.')).toBeInTheDocument();
+    expect(await db.hardQuestions.count()).toBe(0);
   });
 });

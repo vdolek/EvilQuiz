@@ -6,7 +6,7 @@ export function EqHistoryDay({ label, children }: { label: string; children: Rea
   return (
     <tbody className={styles.day}>
       <tr className={styles.dayRow}>
-        <th colSpan={6} scope="rowgroup" className={styles.dayLabel}>
+        <th colSpan={7} scope="rowgroup" className={styles.dayLabel}>
           {label}
         </th>
       </tr>

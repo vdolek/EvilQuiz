@@ -25,7 +25,7 @@ export interface RunningTest {
 export interface RunningQuiz {
   id: 'running';
   categories: CategoryId[];
-  mode: 'all' | 'mistakes';
+  mode: 'all' | 'mistakes' | 'hard';
   /** The chosen original option index of a step, none before the answer. */
   steps: { questionId: string; order: number[]; chosen?: number | undefined }[];
   /** The index of the step on screen. */
@@ -55,6 +55,12 @@ export interface Exclusion {
   excludedAt: number;
 }
 
+/** A question marked as hard, practised in the quiz of hard questions. */
+export interface HardQuestion {
+  questionId: string;
+  markedAt: number;
+}
+
 // Each schema change is a new version() call; a released version is never edited.
 export class EvilQuizDb extends Dexie {
   answers!: EntityTable<Answer, 'id'>;
@@ -62,6 +68,7 @@ export class EvilQuizDb extends Dexie {
   testResults!: EntityTable<TestResult, 'id'>;
   exclusions!: EntityTable<Exclusion, 'questionId'>;
   runningQuizzes!: EntityTable<RunningQuiz, 'id'>;
+  hardQuestions!: EntityTable<HardQuestion, 'questionId'>;
 
   constructor() {
     super('evilquiz');
@@ -71,6 +78,7 @@ export class EvilQuizDb extends Dexie {
     this.version(4).stores({ testResults: '++id, submittedAt' });
     this.version(5).stores({ exclusions: 'questionId' });
     this.version(6).stores({ runningQuizzes: 'id' });
+    this.version(7).stores({ hardQuestions: 'questionId' });
     this.on('ready', () => {
       if ('storage' in navigator) {
         void navigator.storage.persist();

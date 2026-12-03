@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { addAnswers, deleteAnswers, useLastAnswers, useStats } from '@/data/answers';
 import { db } from '@/data/db';
 import { excludeQuestion } from '@/data/exclusions';
+import { markHard } from '@/data/hardQuestions';
 
 describe('answers', () => {
   it('keeps the last answer of each question', async () => {
@@ -105,23 +106,27 @@ describe('answers', () => {
     });
   });
 
-  it('deletes the practice test results with the answers and keeps the exclusions', async () => {
+  it('deletes the practice test results with the answers and keeps the exclusions and hard marks', async () => {
     await addAnswers([{ questionId: 'a', chosen: 1, correct: false, mode: 'test' }]);
     await db.testResults.add({ items: [], answers: [], startedAt: 0, submittedAt: 1 });
     await excludeQuestion('a');
+    await markHard('a', true);
 
-    await deleteAnswers({ restoreExcluded: false });
+    await deleteAnswers({ restoreExcluded: false, clearHard: false });
 
     expect(await db.answers.count()).toBe(0);
     expect(await db.testResults.count()).toBe(0);
     expect(await db.exclusions.count()).toBe(1);
+    expect(await db.hardQuestions.count()).toBe(1);
   });
 
-  it('deletes the exclusions with the answers on request', async () => {
+  it('deletes the exclusions and the hard marks with the answers on request', async () => {
     await excludeQuestion('a');
+    await markHard('b', true);
 
-    await deleteAnswers({ restoreExcluded: true });
+    await deleteAnswers({ restoreExcluded: true, clearHard: true });
 
     expect(await db.exclusions.count()).toBe(0);
+    expect(await db.hardQuestions.count()).toBe(0);
   });
 });

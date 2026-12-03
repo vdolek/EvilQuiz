@@ -96,4 +96,16 @@ describe('QuestionPage', () => {
     expect(await screen.findByRole('button', { name: 'Vyřadit z testování' })).toBeInTheDocument();
     expect(screen.queryByText('Vyřazená')).not.toBeInTheDocument();
   });
+
+  it('marks the question as hard and removes the mark', async () => {
+    renderAt('/otazky/079a98b8');
+
+    fireEvent.click(await screen.findByRole('button', { name: /Označit jako těžkou/ }));
+
+    expect(await screen.findByRole('button', { pressed: true, name: /Těžká/ })).toBeInTheDocument();
+    expect(screen.getByText('Těžká', { selector: 'span' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { pressed: true, name: /Těžká/ }));
+
+    expect(await screen.findByRole('button', { pressed: false, name: /Označit jako těžkou/ })).toBeInTheDocument();
+  });
 });

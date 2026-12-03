@@ -3,10 +3,10 @@
   display: grid;
   overflow: hidden;
   grid-template-areas:
-    'when mode . result'
-    'question question question question'
-    'answer answer answer answer';
-  grid-template-columns: auto auto minmax(0, 1fr) auto;
+    'when mode . mark result'
+    'question question question question question'
+    'answer answer answer answer answer';
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
   gap: var(--eq-space-1) 0;
   align-items: center;
   padding: var(--eq-space-3-5) var(--eq-space-4);
@@ -64,6 +64,13 @@
 
 .result {
   grid-area: result;
+}
+
+.mark {
+  position: relative;
+  z-index: 1;
+  grid-area: mark;
+  margin: calc(-1 * var(--eq-space-2-5)) var(--eq-space-1) calc(-1 * var(--eq-space-2-5)) 0;
 }
 
 .question {
@@ -136,6 +143,11 @@
 
   .when {
     color: var(--eq-text);
+  }
+
+  .row > .mark {
+    margin: 0;
+    padding: var(--eq-space-1-25) var(--eq-space-2);
   }
 
   .category,

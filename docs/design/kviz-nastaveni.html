@@ -28,6 +28,7 @@ a{color:#2B4FB8}a:hover{color:#213F96}
 .tile .n{margin-left:auto;color:#55606C;font-size:14px}
 .tile.on{border-color:#2B4FB8;background:#F5F8FF}
 .kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border:1px solid #CED5DD;border-bottom-width:2px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;color:#3A4550}
+.hb{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #CED5DD;background:#fff;color:#15202B;font:600 14px/1.2 Inter,sans-serif;cursor:pointer;white-space:nowrap;box-sizing:border-box}.hb[aria-pressed="true"]{background:#FBE1EC;border-color:#E7A3C0;color:#8F1F4F}.kh{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border:1px solid #CED5DD;border-bottom-width:2px;border-radius:6px;font-size:12px;font-weight:600;background:#fff;color:#3A4550;box-sizing:border-box}.chip.chip-hard{background:#FBE1EC;color:#8F1F4F;font-weight:600}.hi{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:0;background:transparent;color:#55606C;cursor:pointer;padding:0;flex:none}.hi[aria-pressed="true"]{color:#B02A62}
 </style>
 </head>
 <body>
@@ -70,9 +71,10 @@ a{color:#2B4FB8}a:hover{color:#213F96}
 
       <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
         <legend class="lbl" style="padding:0;margin-bottom:12px">Otázky</legend>
-        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-          <label class="tile on" style="min-height:64px"><input type="radio" name="m" checked><span><span style="display:block;font-weight:600">Všechny otázky</span><span class="muted" style="font-size:14px">770 ve vybraných kategoriích</span></span></label>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+          <label class="tile" style="min-height:64px"><input type="radio" name="m"><span><span style="display:block;font-weight:600">Všechny otázky</span><span class="muted" style="font-size:14px">770 ve vybraných kategoriích</span></span></label>
           <label class="tile" style="min-height:64px"><input type="radio" name="m"><span><span style="display:block;font-weight:600">Jen chyby</span><span class="muted" style="font-size:14px">37 s chybnou poslední odpovědí</span></span></label>
+          <label class="tile on" style="min-height:64px"><input type="radio" name="m" checked><span><span style="display:block;font-weight:600">Jen těžké</span><span class="muted" style="font-size:14px">9 označených jako těžké</span></span></label>
         </div>
       </fieldset>
 

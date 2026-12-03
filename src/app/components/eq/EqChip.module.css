@@ -26,6 +26,12 @@
   font-weight: var(--eq-font-weight-bold);
 }
 
+.hard {
+  background: var(--eq-hard-soft);
+  color: var(--eq-hard);
+  font-weight: var(--eq-font-weight-bold);
+}
+
 .warning > svg {
   color: var(--eq-warning-icon);
 }
