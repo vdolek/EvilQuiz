@@ -63,6 +63,9 @@ const shapes = {
       <path d="M3 3v5h5" />
     </>
   ),
+  flame: (
+    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+  ),
   sliders: (
     <>
       <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12" />
@@ -81,10 +84,21 @@ export type EqIconName = keyof typeof shapes;
  */
 export type EqIconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'tab' | 'compact';
 
-export function EqIcon({ name, size, bold = false }: { name: EqIconName; size: EqIconSize; bold?: boolean }) {
+/** `filled` paints the shape in the text colour as well as its outline. */
+export function EqIcon({
+  name,
+  size,
+  bold = false,
+  filled = false,
+}: {
+  name: EqIconName;
+  size: EqIconSize;
+  bold?: boolean;
+  filled?: boolean;
+}) {
   return (
     <svg
-      className={[styles.icon, styles[size], bold && styles.bold].filter(Boolean).join(' ')}
+      className={[styles.icon, styles[size], bold && styles.bold, filled && styles.filled].filter(Boolean).join(' ')}
       viewBox="0 0 24 24"
       aria-hidden="true"
     >

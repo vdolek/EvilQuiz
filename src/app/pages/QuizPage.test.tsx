@@ -5,6 +5,7 @@ import { questions, type Question } from '@/content/content';
 import { addAnswers } from '@/data/answers';
 import { db } from '@/data/db';
 import { excludeQuestion } from '@/data/exclusions';
+import { markHard } from '@/data/hardQuestions';
 import { optionOrder } from '@/practice/practice';
 import { routes } from '@/shell/routes';
 
@@ -91,6 +92,29 @@ describe('QuizPage', () => {
     fireEvent.click(main().getByRole('button', { name: /Další otázka/ }));
 
     expect(main().getByText('Ve vybraných kategoriích už nezbývá žádná chyba.')).toBeInTheDocument();
+  });
+
+  it('asks only the hard questions and marks them with the button or T', async () => {
+    const [first, hard] = questions.slice(8, 10) as [Question, Question];
+    await markHard(hard.id, true);
+    await markHard(first.id, true);
+    await excludeQuestion(first.id);
+    renderAt('/kviz');
+
+    fireEvent.click(await screen.findByRole('radio', { name: /Jen těžké/ }));
+    expect(screen.getByText('1 označená jako těžká')).toBeInTheDocument();
+    await start();
+
+    expect(main().getByRole('heading', { level: 1, name: hard.text })).toBeInTheDocument();
+    expect(main().getByText('Kvíz · všechny kategorie · jen těžké')).toBeInTheDocument();
+    fireEvent.click(main().getByRole('button', { pressed: true, name: /Těžká/ }));
+    expect(await main().findByRole('button', { pressed: false, name: /Označit jako těžkou/ })).toBeInTheDocument();
+    expect(await db.hardQuestions.get(hard.id)).toBeUndefined();
+
+    fireEvent.keyDown(window, { key: 't' });
+
+    expect(await main().findByRole('button', { pressed: true, name: /Těžká/ })).toBeInTheDocument();
+    expect(await db.hardQuestions.get(hard.id)).toBeDefined();
   });
 
   it('leaves the excluded questions out and excludes the answered one after confirming', async () => {

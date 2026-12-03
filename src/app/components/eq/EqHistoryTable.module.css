@@ -65,6 +65,10 @@
     width: var(--eq-history-col-mode);
   }
 
+  .head th:nth-child(7) {
+    width: var(--eq-history-col-hard);
+  }
+
   .more {
     display: flex;
     justify-content: center;

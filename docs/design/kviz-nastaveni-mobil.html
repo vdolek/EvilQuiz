@@ -25,10 +25,11 @@ a{color:#2B4FB8}a:hover{color:#213F96}
 .tile input{width:18px;height:18px;accent-color:#2B4FB8;margin:0;flex:none}
 .tile .n{margin-left:auto;color:#55606C;font-size:14px}
 .tile.on{border-color:#2B4FB8;background:#F5F8FF}
+.hb{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #CED5DD;background:#fff;color:#15202B;font:600 14px/1.2 Inter,sans-serif;cursor:pointer;white-space:nowrap;box-sizing:border-box}.hb[aria-pressed="true"]{background:#FBE1EC;border-color:#E7A3C0;color:#8F1F4F}.kh{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border:1px solid #CED5DD;border-bottom-width:2px;border-radius:6px;font-size:12px;font-weight:600;background:#fff;color:#3A4550;box-sizing:border-box}.chip.chip-hard{background:#FBE1EC;color:#8F1F4F;font-weight:600}.hi{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:0;background:transparent;color:#55606C;cursor:pointer;padding:0;flex:none}.hi[aria-pressed="true"]{color:#B02A62}
 </style>
 </head>
 <body>
-<div class="r" style="width:390px;height:1010px;display:flex;flex-direction:column">
+<div class="r" style="width:390px;height:1090px;display:flex;flex-direction:column">
   <header class="mtop"><a class="brand" href="#"><svg class="logo" width="30" height="30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="eqlogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C66DA"/><stop offset="1" stop-color="#1F3C93"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#eqlogo)"/><path d="M166 186Q130 128 138 70Q172 116 214 132Z" fill="#fff"/><path d="M346 186Q382 128 374 70Q340 116 298 132Z" fill="#fff"/><path d="M180 226a76 76 0 1 1 112 67c-24 13-36 30-36 54v8" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="420" r="32" fill="#4CC98E"/></svg>EvilQuiz</a></header>
 
   <main style="flex:1;padding:20px 16px;display:flex;flex-direction:column;gap:18px">
@@ -53,8 +54,9 @@ a{color:#2B4FB8}a:hover{color:#213F96}
 
     <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
       <legend class="lbl" style="padding:0;margin-bottom:8px">Otázky</legend>
-      <label class="tile on" style="min-height:64px"><input type="radio" name="m" checked><span><span style="display:block;font-weight:600">Všechny otázky</span><span class="muted" style="font-size:14px">770 ve vybraných kategoriích</span></span></label>
+      <label class="tile" style="min-height:64px"><input type="radio" name="m"><span><span style="display:block;font-weight:600">Všechny otázky</span><span class="muted" style="font-size:14px">770 ve vybraných kategoriích</span></span></label>
       <label class="tile" style="min-height:64px"><input type="radio" name="m"><span><span style="display:block;font-weight:600">Jen chyby</span><span class="muted" style="font-size:14px">37 s chybnou poslední odpovědí</span></span></label>
+          <label class="tile on" style="min-height:64px"><input type="radio" name="m" checked><span><span style="display:block;font-weight:600">Jen těžké</span><span class="muted" style="font-size:14px">9 označených jako těžké</span></span></label>
     </fieldset>
 
     <a class="btn btn-p" href="#" style="min-height:52px;font-size:16px">Spustit kvíz<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>

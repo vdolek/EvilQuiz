@@ -21,3 +21,10 @@
   color: inherit;
   font-size: var(--eq-font-size-2xs);
 }
+
+.small {
+  min-width: var(--eq-key-size-sm);
+  height: var(--eq-key-size-sm);
+  padding: 0 var(--eq-space-1);
+  font-size: var(--eq-font-size-2xs);
+}

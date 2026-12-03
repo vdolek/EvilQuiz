@@ -12,6 +12,7 @@ import { EqDateTime } from '@/components/eq/EqDateTime';
 import { EqDefinitionList } from '@/components/eq/EqDefinitionList';
 import { EqDialog } from '@/components/eq/EqDialog';
 import { EqFormFooter } from '@/components/eq/EqFormFooter';
+import { EqHardToggle } from '@/components/eq/EqHardToggle';
 import { EqHint } from '@/components/eq/EqHint';
 import { EqIcon } from '@/components/eq/EqIcon';
 import { EqKbd } from '@/components/eq/EqKbd';
@@ -33,6 +34,7 @@ import { categories, categoryById, comments, questions, type CategoryId, type Qu
 import { addAnswers, useLastAnswers } from '@/data/answers';
 import type { RunningQuiz } from '@/data/db';
 import { excludeQuestion, useExcluded } from '@/data/exclusions';
+import { markHard, useHard } from '@/data/hardQuestions';
 import { deleteRunningQuiz, saveRunningQuiz, startRunningQuiz, useRunningQuiz } from '@/data/runningQuiz';
 import { optionOrder, pickNext, returnAfter } from '@/practice/practice';
 import { leftToFocus } from '@/practice/keys';
@@ -41,7 +43,9 @@ const questionById = new Map(questions.map((question) => [question.id, question]
 const commentById = new Map(comments.map((comment) => [comment.id, comment]));
 const plural = new Intl.PluralRules('cs');
 
-type Mode = 'all' | 'mistakes';
+type Mode = 'all' | 'mistakes' | 'hard';
+
+const modeNames = { all: 'Všechny otázky', mistakes: 'Jen chyby', hard: 'Jen těžké' };
 
 interface Step {
   question: Question;
@@ -122,6 +126,7 @@ export function QuizPage() {
   const stored = useRunningQuiz();
   const last = useLastAnswers();
   const excluded = useExcluded();
+  const hard = useHard();
 
   // A quiz left running before a reload or a visit to another page goes on where it was.
   const quiz = local ?? (stored && stored.startedAt !== ended ? fromStored(stored) : undefined);
@@ -139,7 +144,8 @@ export function QuizPage() {
         (question) =>
           chosen.includes(question.category) &&
           included(question.id, sessionExcluded) &&
-          (chosenMode === 'all' || lastRight(question.id, results) === false),
+          (chosenMode === 'all' ||
+            (chosenMode === 'mistakes' ? lastRight(question.id, results) === false : hard?.has(question.id) === true)),
       )
       .map((question) => question.id);
 
@@ -232,6 +238,8 @@ export function QuizPage() {
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
       back(quiz);
+    } else if ((event.key === 't' || event.key === 'T') && step !== undefined && hard !== undefined) {
+      void markHard(step.question.id, !hard.has(step.question.id));
     }
   });
   const running = quiz !== undefined;
@@ -251,8 +259,13 @@ export function QuizPage() {
     }
     const allSelected = selected.length === categories.length;
     const mistakes = last === undefined ? 0 : poolOf(selected, 'mistakes').length;
+    const hardCount = poolOf(selected, 'hard').length;
     const all = questions.filter((question) => selected.includes(question.category) && included(question.id)).length;
-    const pool = mode === 'all' ? all : mistakes;
+    const pool = { all, mistakes, hard: hardCount }[mode];
+    const hardForm = plural.select(hardCount);
+    const hardDetail = `${String(hardCount)} ${
+      hardForm === 'one' ? 'označená jako těžká' : hardForm === 'few' ? 'označené jako těžké' : 'označených jako těžké'
+    }`;
     return (
       <EqNarrow>
         <EqPageHeader
@@ -314,7 +327,7 @@ export function QuizPage() {
               />
             ))}
           </EqTileGroup>
-          <EqTileGroup label="Otázky">
+          <EqTileGroup label="Otázky" triple>
             <EqTile
               type="radio"
               name="rezim"
@@ -335,6 +348,16 @@ export function QuizPage() {
                 setMode('mistakes');
               }}
             />
+            <EqTile
+              type="radio"
+              name="rezim"
+              label="Jen těžké"
+              detail={hardDetail}
+              checked={mode === 'hard'}
+              onChange={() => {
+                setMode('hard');
+              }}
+            />
           </EqTileGroup>
           <EqFormFooter
             hint={
@@ -345,7 +368,7 @@ export function QuizPage() {
           >
             <EqButton
               size="lg"
-              disabled={last === undefined || excluded === undefined || pool === 0}
+              disabled={last === undefined || excluded === undefined || hard === undefined || pool === 0}
               onClick={() => {
                 const first = drawn({
                   categories: selected,
@@ -378,7 +401,7 @@ export function QuizPage() {
       : count === 1
         ? chosenCategories.map((category) => category.name).join('')
         : `${String(count)} ${plural.select(count) === 'few' ? 'kategorie' : 'kategorií'}`;
-  const title = `Kvíz · ${scope}${quiz.mode === 'mistakes' ? ' · jen chyby' : ''}`;
+  const title = `Kvíz · ${scope}${quiz.mode === 'all' ? '' : ` · ${modeNames[quiz.mode].toLowerCase()}`}`;
   const answered = quiz.steps.filter((step) => step.chosen !== undefined);
   const right = answered.filter((step) => step.chosen === step.question.correct).length;
   const score = `${String(right)} z ${String(answered.length)} správně`;
@@ -459,7 +482,7 @@ export function QuizPage() {
                   </EqChipRow>
                 ),
               },
-              { label: 'Otázky', value: quiz.mode === 'all' ? 'Všechny otázky' : 'Jen chyby' },
+              { label: 'Otázky', value: modeNames[quiz.mode] },
               { label: 'Spuštěno', value: <EqDateTime at={quiz.startedAt} /> },
             ]}
           />
@@ -485,7 +508,11 @@ export function QuizPage() {
       <EqNarrow session>
         {head}
         <EqCard>
-          <p>Ve vybraných kategoriích už nezbývá žádná chyba.</p>
+          <p>
+            {quiz.mode === 'hard'
+              ? 'Ve vybraných kategoriích už nezbývá žádná těžká otázka.'
+              : 'Ve vybraných kategoriích už nezbývá žádná chyba.'}
+          </p>
           <div>
             <EqButton
               onClick={() => {
@@ -523,6 +550,16 @@ export function QuizPage() {
         <EqChipRow>
           <EqChip short={categoryById[question.category].short}>{categoryById[question.category].name}</EqChip>
           <EqChip>padla {question.occurrences.length}×</EqChip>
+          {hard !== undefined && (
+            <EqHardToggle
+              variant="inline"
+              shortcut="T"
+              hard={hard.has(question.id)}
+              onToggle={(marked) => {
+                void markHard(question.id, marked);
+              }}
+            />
+          )}
         </EqChipRow>
         <EqQuestionText size="quiz" focused>
           {question.text}

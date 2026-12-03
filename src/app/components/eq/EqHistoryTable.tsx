@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import styles from './EqHistoryTable.module.css';
 
 /**
- * The answer history: a table on desktop, a card per day on mobile. `children` are `EqHistoryDay`s;
+ * The answer history: a table on desktop, a card per day on mobile, the last column the hard mark. `children` are `EqHistoryDay`s;
  * `more` sits below them.
  */
 export function EqHistoryTable({ label, children, more }: { label: string; children: ReactNode; more: ReactNode }) {
@@ -18,6 +18,7 @@ export function EqHistoryTable({ label, children, more }: { label: string; child
               <th scope="col">Moje odpověď</th>
               <th scope="col">Výsledek</th>
               <th scope="col">Režim</th>
+              <th scope="col" aria-label="Těžká" />
             </tr>
           </thead>
           {children}

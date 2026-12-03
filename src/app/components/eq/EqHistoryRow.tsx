@@ -1,9 +1,13 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { EqDateTime } from './EqDateTime';
 import { EqStatus } from './EqStatus';
 import styles from './EqHistoryRow.module.css';
 
-/** One answer of `EqHistoryDay`, with `correctAnswer` under a wrong one; the whole row links to the question. */
+/**
+ * One answer of `EqHistoryDay`, with `correctAnswer` under a wrong one; the whole row links to the
+ * question except `mark`, the hard mark toggle.
+ */
 export function EqHistoryRow({
   at,
   to,
@@ -13,6 +17,7 @@ export function EqHistoryRow({
   correctAnswer,
   right,
   mode,
+  mark,
 }: {
   at: number;
   to: string;
@@ -22,6 +27,7 @@ export function EqHistoryRow({
   correctAnswer?: string | undefined;
   right: boolean;
   mode: string;
+  mark: ReactNode;
 }) {
   return (
     <tr className={styles.row}>
@@ -50,6 +56,7 @@ export function EqHistoryRow({
         <span className={styles.mobile}>{'\u00a0· '}</span>
         {mode}
       </td>
+      <td className={styles.mark}>{mark}</td>
     </tr>
   );
 }

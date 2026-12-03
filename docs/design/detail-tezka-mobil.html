@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Těžké – detail otázky – mobil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2B4FB8}a:hover{color:#213F96}
+.r{font-family:Inter,system-ui,sans-serif;color:#15202B;background:#F3F5F7;font-size:16px;line-height:1.5;font-feature-settings:"tnum" 1}
+.mtop{height:56px;background:#fff;border-bottom:1px solid #DDE2E8;display:flex;align-items:center;gap:4px;padding:0 8px;flex:none}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid #DDE2E8;padding-bottom:20px;flex:none}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;font-size:12px;font-weight:500;color:#55606C;text-decoration:none}
+.tabs a.on{color:#2B4FB8}
+.card{background:#fff;border:1px solid #DDE2E8;border-radius:16px}
+.muted{color:#55606C}
+.lbl{font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#55606C}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:500;background:#EEF1F4;color:#3A4550;white-space:nowrap}
+.st{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.st-ok{background:#E6F3EC;color:#1D6B4A}
+.st-bad{background:#FBEAE5;color:#A83A1F}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid #DDE2E8;border-radius:12px;background:#fff;font-size:15px}
+.opt-n{flex:none;width:28px;height:28px;border-radius:8px;background:#EEF1F4;display:grid;place-items:center;font-weight:600;font-size:14px;color:#3A4550}
+.opt-ok{background:#E6F3EC;border-color:#8CC5A6}
+.opt-ok .opt-n{background:#1D6B4A;color:#fff}
+.tag-ok{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:#1D6B4A;margin-top:2px}
+.md p{margin:0 0 10px}.md ul{margin:0;padding-left:20px}.md li{margin:4px 0}
+.src{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
+.btn{background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:10px;font:600 15px/1.2 Inter,sans-serif;border:1px solid transparent;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn-p{background:#2B4FB8;color:#fff}
+.btn-s{background:#fff;color:#15202B;border-color:#CED5DD}
+.chip.chip-ex{background:#E4DAFA;color:#4F2BA8;font-weight:600}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #EEF1F4;font-size:15px}
+.iconbtn{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;color:#15202B;text-decoration:none}
+.hb{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #CED5DD;background:#fff;color:#15202B;font:600 14px/1.2 Inter,sans-serif;cursor:pointer;white-space:nowrap;box-sizing:border-box}.hb[aria-pressed="true"]{background:#FBE1EC;border-color:#E7A3C0;color:#8F1F4F}.kh{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border:1px solid #CED5DD;border-bottom-width:2px;border-radius:6px;font-size:12px;font-weight:600;background:#fff;color:#3A4550;box-sizing:border-box}.chip.chip-hard{background:#FBE1EC;color:#8F1F4F;font-weight:600}.hi{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:0;background:transparent;color:#55606C;cursor:pointer;padding:0;flex:none}.hi[aria-pressed="true"]{color:#B02A62}
+</style>
+</head>
+<body>
+<div class="r" style="width:390px;height:2040px;display:flex;flex-direction:column">
+  <header class="mtop">
+    <a class="iconbtn" href="#" aria-label="Zpět na otázky"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></a>
+    <span style="font-weight:600;font-size:17px">Otázka</span>
+  </header>
+
+  <main style="flex:1;padding:16px;display:flex;flex-direction:column;gap:14px">
+    <section class="card" style="padding:18px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">Trestní právo</span><span class="chip">padla 2×</span><span class="chip" style="background:#FFF3D6;color:#7A4E00"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9A6400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Pozor</span><span class="chip chip-hard"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>Těžká</span></div>
+      <h1 style="margin:0;font-size:20px;line-height:1.35;font-weight:600">Samosoudce okresního soudu může uložit trestním příkazem:</h1>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="opt"><span class="opt-n">1</span><span>trest odnětí svobody nepodmíněně</span></div>
+        <div class="opt"><span class="opt-n">2</span><span>trest odnětí svobody s podmíněným odkladem na dva roky</span></div>
+        <div class="opt opt-ok"><span class="opt-n">3</span><span style="display:flex;flex-direction:column"><span>trest vyhoštění do pěti let</span><span class="tag-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Správná odpověď</span></span></div>
+        <div class="opt"><span class="opt-n">4</span><span>trest propadnutí majetku.</span></div>
+      </div>
+      <section role="note" style="display:flex;gap:12px;padding:14px 16px;background:#FFF3D6;border:1px solid #EBCB85;border-radius:12px;color:#4A3000">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A6400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>
+        <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><strong style="font-size:16px">Pozor</strong><p style="margin:0;font-size:14px;line-height:1.55">Od 1. 1. 2026 lze trestním příkazem uložit i <strong>nepodmíněný trest odnětí svobody do šesti měsíců</strong> (§ 314e odst. 2 písm. a) tr. ř., vložené čl. III bodem 90 zákona č. 270/2025 Sb.). Nepodmíněný trest odnětí svobody tak dnes trestním příkazem uložit lze. Vyhoštění do pěti let je nově v písm. k).</p></div>
+      </section>
+    </section>
+
+    <section class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font-size:17px;font-weight:600;display:flex;align-items:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B4FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"></path><path d="M4 21V5"></path></svg>Komentář</h2>
+      <div class="md" style="font-size:15px;line-height:1.6">
+        <p>Samosoudce může trestním příkazem uložit jen tresty z výčtu v § 314e odst. 2 tr. ř. Patří mezi ně <strong>vyhoštění do pěti let</strong>, ne však propadnutí majetku. Odnětí svobody s podmíněným odkladem lze uložit jen <strong>do jednoho roku</strong>.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;border-top:1px solid #EEF1F4;padding-top:10px">
+        <span class="lbl">Zdroje</span>
+        <a class="src" href="https://www.zakonyprolidi.cz/cs/1961-141#p314e">§ 314e odst. 2 zákona č. 141/1961 Sb., trestní řád<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+        <a class="src" href="https://www.zakonyprolidi.cz/cs/2025-270">čl. III bod 90 zákona č. 270/2025 Sb.<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+      </div>
+    </section>
+
+    <section class="card" style="padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+      <h2 class="lbl" style="margin:0">Obtížnost</h2>
+      <p class="muted" style="margin:0;font-size:15px">Těžké otázky procvičíš v kvízu volbou Jen těžké.</p>
+      <button class="hb" type="button" aria-pressed="true" style="min-height:48px;width:100%;justify-content:center;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>Těžká<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+    </section>
+
+    <section class="card" style="padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+      <h2 class="lbl" style="margin:0">Testování</h2>
+      <p class="muted" style="margin:0;font-size:15px">Otázka se objevuje v kvízu i v cvičném testu.</p>
+      <button class="btn btn-s" type="button" style="width:100%"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg>Vyřadit z testování</button>
+    </section>
+
+    <section class="card" style="padding:16px 18px 6px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><h2 class="lbl" style="margin:0">Moje odpovědi</h2><span class="muted" style="font-size:14px">1 ze 3 správně</span></div>
+      <div class="row" style="flex-direction:column;gap:2px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:500">27. 11. 2026, 19:42</span><span class="st st-bad"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Špatně</span></div>
+        <span class="muted" style="font-size:14px">Kvíz · „trest propadnutí majetku.“</span>
+      </div>
+      <div class="row" style="flex-direction:column;gap:2px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:500">24. 11. 2026, 18:02</span><span class="st st-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Správně</span></div>
+        <span class="muted" style="font-size:14px">Cvičný test · „trest vyhoštění do pěti let“</span>
+      </div>
+      <div class="row" style="flex-direction:column;gap:2px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:500">19. 11. 2026, 21:40</span><span class="st st-bad"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Špatně</span></div>
+        <span class="muted" style="font-size:14px">Kvíz · „trest odnětí svobody nepodmíněně“</span>
+      </div>
+    </section>
+
+    <section class="card" style="padding:16px 18px 6px">
+      <h2 class="lbl" style="margin:0 0 6px">Padla v testech</h2>
+      <div class="row"><span>5. 9. 2023 · KSZ Plzeň</span><span class="muted">ot. 19</span></div>
+      <div class="row"><span>6. 2. 2020</span><span class="muted">ot. 19</span></div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Hlavní navigace">
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Přehled</a>
+    <a class="on" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg>Otázky</a>
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Kvíz</a>
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M9 2h6"></path></svg>Test</a>
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path></svg>Historie</a>
+  </nav>
+</div>
+</body>
+</html>

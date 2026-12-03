@@ -7,6 +7,10 @@
   stroke-linejoin: round;
 }
 
+.filled {
+  fill: currentColor;
+}
+
 .bold {
   stroke-width: var(--eq-icon-stroke-bold);
 }
