@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { categories, questions } from '@/content/content';
-import { drawTest, optionOrder, pickNext, scoreTest, type Random } from '@/practice/practice';
+import { categories, questions, type Question } from '@/content/content';
+import { drawTest, optionOrder, pickNext, scoreQuiz, scoreTest, type Random } from '@/practice/practice';
 
 /** A seeded generator, so that a run repeats. */
 function seeded(seed: number): Random {
@@ -120,5 +120,36 @@ describe('scoreTest', () => {
         answers.map((answer, index) => (index < 2 ? items[index]?.question.correct : answer)),
       ),
     ).toMatchObject({ score: 48, passed: true });
+  });
+});
+
+describe('scoreQuiz', () => {
+  it('counts every answer, breaks down only the answered categories and marks a mistake answered right later', () => {
+    const inCategory = (index: number) => questions.filter((question) => question.category === categories[index]?.id);
+    const [a, b] = inCategory(0) as [Question, Question];
+    const [c] = inCategory(2) as [Question];
+    const step = (question: Question, right: boolean) => ({
+      questionId: question.id,
+      order: [0, 1, 2, 3],
+      chosen: right ? question.correct : (question.correct + 1) % 4,
+    });
+
+    const result = scoreQuiz([
+      step(a, false),
+      step(b, false),
+      { questionId: 'gone', order: [0, 1, 2, 3], chosen: 0 },
+      step(c, true),
+      step(a, true),
+    ]);
+
+    expect(result).toMatchObject({ right: 2, total: 4 });
+    expect(result.byCategory.map((entry) => [entry.category.id, entry.right, entry.total])).toEqual([
+      [categories[0].id, 1, 3],
+      [categories[2].id, 1, 1],
+    ]);
+    expect(result.wrong.map((answer) => [answer.question.id, answer.number, answer.again])).toEqual([
+      [a.id, 1, true],
+      [b.id, 2, false],
+    ]);
   });
 });

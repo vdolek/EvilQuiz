@@ -106,9 +106,10 @@ describe('answers', () => {
     });
   });
 
-  it('deletes the practice test results with the answers and keeps the exclusions and hard marks', async () => {
+  it('deletes the test and quiz results with the answers and keeps the exclusions and hard marks', async () => {
     await addAnswers([{ questionId: 'a', chosen: 1, correct: false, mode: 'test' }]);
     await db.testResults.add({ items: [], answers: [], startedAt: 0, submittedAt: 1 });
+    await db.quizResults.add({ categories: [], mode: 'all', steps: [], exhausted: false, startedAt: 0, endedAt: 1 });
     await excludeQuestion('a');
     await markHard('a', true);
 
@@ -116,6 +117,7 @@ describe('answers', () => {
 
     expect(await db.answers.count()).toBe(0);
     expect(await db.testResults.count()).toBe(0);
+    expect(await db.quizResults.count()).toBe(0);
     expect(await db.exclusions.count()).toBe(1);
     expect(await db.hardQuestions.count()).toBe(1);
   });

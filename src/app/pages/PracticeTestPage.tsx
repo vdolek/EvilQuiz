@@ -302,10 +302,11 @@ export function PracticeTestPage() {
                 key={result.id}
                 to={`/cvicny-test/${String(result.id)}`}
                 at={result.submittedAt}
-                time={clock(result.submittedAt - result.startedAt)}
+                detail={`čas ${clock(result.submittedAt - result.startedAt)}`}
                 score={score}
                 max={result.items.length}
-                passed={passed}
+                tone={passed ? 'passed' : 'failed'}
+                badge={passed ? 'Nad hranicí' : 'Pod hranicí'}
               />
             ))}
           </EqTestRuns>

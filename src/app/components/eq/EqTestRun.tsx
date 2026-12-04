@@ -3,21 +3,26 @@ import { EqDateTime } from './EqDateTime';
 import { EqIcon } from './EqIcon';
 import styles from './EqTestRun.module.css';
 
-/** One practice test of `EqTestRuns`: when, how long, the score against the pass mark; the row links to its result. */
+/**
+ * One run of `EqTestRuns`: when, its `detail`, the score, against the pass mark where `tone` is not
+ * `neutral`, and its `badge`; the row links to its result.
+ */
 export function EqTestRun({
   to,
   at,
-  time,
+  detail,
   score,
   max,
-  passed,
+  tone,
+  badge,
 }: {
   to: string;
   at: number;
-  time: string;
+  detail: string;
   score: number;
   max: number;
-  passed: boolean;
+  tone: 'passed' | 'failed' | 'neutral';
+  badge: string;
 }) {
   return (
     <li className={styles.item}>
@@ -26,16 +31,16 @@ export function EqTestRun({
           <span className={styles.date}>
             <EqDateTime at={at} />
           </span>
-          <span className={styles.time}>čas {time}</span>
+          <span className={styles.time}>{detail}</span>
         </span>
         <span className={styles.track}>
           <progress className={styles.bar} value={score} max={max} aria-label="Body" />
-          <span className={styles.mark} />
+          {tone !== 'neutral' && <span className={styles.mark} />}
         </span>
         <span className={styles.score}>{`${String(score)} / ${String(max)}`}</span>
-        <span className={[styles.badge, passed ? styles.passed : styles.failed].join(' ')}>
-          <EqIcon name={passed ? 'check' : 'close'} size="xs" bold />
-          {passed ? 'Nad hranicí' : 'Pod hranicí'}
+        <span className={[styles.badge, styles[tone]].join(' ')}>
+          {tone !== 'neutral' && <EqIcon name={tone === 'passed' ? 'check' : 'close'} size="xs" bold />}
+          {badge}
         </span>
         <span className={styles.chevron}>
           <EqIcon name="chevronRight" size="lg" />

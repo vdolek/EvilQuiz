@@ -69,7 +69,7 @@ export function TestResultPage() {
       }
       score={
         <EqScoreCard
-          passed={result.passed}
+          tone={result.passed ? 'passed' : 'failed'}
           badge={`${result.passed ? 'Nad hranicí' : 'Pod hranicí'} ${String(passShare * 100)} %`}
           value={result.score}
           max={total}

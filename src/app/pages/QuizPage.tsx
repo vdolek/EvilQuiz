@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { EqActionBar } from '@/components/eq/EqActionBar';
 import { EqButton } from '@/components/eq/EqButton';
 import { EqCard } from '@/components/eq/EqCard';
@@ -27,25 +27,35 @@ import { EqQuestionText } from '@/components/eq/EqQuestionText';
 import { EqScore } from '@/components/eq/EqScore';
 import { EqSessionBar } from '@/components/eq/EqSessionBar';
 import { EqSourceList } from '@/components/eq/EqSourceList';
+import { EqTestRun } from '@/components/eq/EqTestRun';
+import { EqTestRuns } from '@/components/eq/EqTestRuns';
 import { EqTile } from '@/components/eq/EqTile';
 import { EqTileGroup } from '@/components/eq/EqTileGroup';
 import { EqVisible } from '@/components/eq/EqVisible';
 import { categories, categoryById, comments, questions, type CategoryId, type Question } from '@/content/content';
 import { addAnswers, useLastAnswers } from '@/data/answers';
-import type { RunningQuiz } from '@/data/db';
+import type { QuizMode, RunningQuiz } from '@/data/db';
 import { excludeQuestion, useExcluded } from '@/data/exclusions';
 import { markHard, useHard } from '@/data/hardQuestions';
+import { finishQuiz, useQuizResults } from '@/data/quizResults';
 import { deleteRunningQuiz, saveRunningQuiz, startRunningQuiz, useRunningQuiz } from '@/data/runningQuiz';
-import { optionOrder, pickNext, returnAfter } from '@/practice/practice';
+import {
+  clock,
+  exhaustedText,
+  optionOrder,
+  pickNext,
+  quizModeNames,
+  quizScope,
+  returnAfter,
+  scoreQuiz,
+} from '@/practice/practice';
 import { leftToFocus } from '@/practice/keys';
 
 const questionById = new Map(questions.map((question) => [question.id, question]));
 const commentById = new Map(comments.map((comment) => [comment.id, comment]));
 const plural = new Intl.PluralRules('cs');
 
-type Mode = 'all' | 'mistakes' | 'hard';
-
-const modeNames = { all: 'Všechny otázky', mistakes: 'Jen chyby', hard: 'Jen těžké' };
+const resultPage = 10;
 
 interface Step {
   question: Question;
@@ -55,7 +65,9 @@ interface Step {
 
 interface Quiz {
   categories: CategoryId[];
-  mode: Mode;
+  mode: QuizMode;
+  /** The questions of a `round` quiz. */
+  questions?: string[] | undefined;
   /** Questions shown so far, oldest first. */
   steps: Step[];
   /** The index of the step on screen; `steps.length` once the pool ran out. */
@@ -72,6 +84,7 @@ function toStored(quiz: Quiz): Omit<RunningQuiz, 'id'> {
   return {
     categories: quiz.categories,
     mode: quiz.mode,
+    questions: quiz.questions,
     steps: quiz.steps.map((step) => ({ questionId: step.question.id, order: step.order, chosen: step.chosen })),
     position: quiz.position,
     due: [...quiz.due],
@@ -94,6 +107,7 @@ function fromStored(stored: RunningQuiz): Quiz | undefined {
   return {
     categories: stored.categories,
     mode: stored.mode,
+    questions: stored.questions,
     steps,
     position: exhausted ? steps.length : Math.min(stored.position, steps.length - 1),
     due: new Map(stored.due),
@@ -117,35 +131,54 @@ function resultsOf(steps: Step[]) {
 export function QuizPage() {
   const [params] = useSearchParams();
   const [selected, setSelected] = useState<CategoryId[]>(() => categories.map((category) => category.id));
-  const [mode, setMode] = useState<Mode>(() => (params.get('rezim') === 'chyby' ? 'mistakes' : 'all'));
+  const navigate = useNavigate();
+  const [mode, setMode] = useState<Exclude<QuizMode, 'round'>>(() =>
+    params.get('rezim') === 'chyby' ? 'mistakes' : 'all',
+  );
   const [local, setLocal] = useState<Quiz>();
   // The start of a quiz ended here, ignored while its stored row is still being deleted.
   const [ended, setEnded] = useState<number>();
   const [confirming, setConfirming] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  // An ended quiz with answers, while its result is being stored.
+  const [finishing, setFinishing] = useState(false);
   const stored = useRunningQuiz();
   const last = useLastAnswers();
   const excluded = useExcluded();
   const hard = useHard();
+  const results = useQuizResults();
+  const [resultsShown, setResultsShown] = useState(resultPage);
 
   // A quiz left running before a reload or a visit to another page goes on where it was.
   const quiz = local ?? (stored && stored.startedAt !== ended ? fromStored(stored) : undefined);
 
   const lastRight = (id: string, results?: Map<string, boolean>) => results?.get(id) ?? last?.get(id)?.correct;
   const included = (id: string, sessionExcluded?: Set<string>) => !excluded?.has(id) && !sessionExcluded?.has(id);
+  const matches = (id: string, chosenMode: QuizMode, results?: Map<string, boolean>, round?: string[]) => {
+    switch (chosenMode) {
+      case 'all':
+        return true;
+      case 'mistakes':
+        return lastRight(id, results) === false;
+      case 'hard':
+        return hard?.has(id) === true;
+      case 'round':
+        return round?.includes(id) === true && results?.get(id) !== true;
+    }
+  };
   const poolOf = (
     chosen: CategoryId[],
-    chosenMode: Mode,
+    chosenMode: QuizMode,
     results?: Map<string, boolean>,
     sessionExcluded?: Set<string>,
+    round?: string[],
   ) =>
     questions
       .filter(
         (question) =>
           chosen.includes(question.category) &&
           included(question.id, sessionExcluded) &&
-          (chosenMode === 'all' ||
-            (chosenMode === 'mistakes' ? lastRight(question.id, results) === false : hard?.has(question.id) === true)),
+          matches(question.id, chosenMode, results, round),
       )
       .map((question) => question.id);
 
@@ -157,7 +190,7 @@ export function QuizPage() {
   // `next` showing its next question, or none where its pool is empty.
   function drawn(next: Quiz): Quiz {
     const results = resultsOf(next.steps);
-    const pool = poolOf(next.categories, next.mode, results, next.excluded);
+    const pool = poolOf(next.categories, next.mode, results, next.excluded, next.questions);
     const id = pickNext({
       pool,
       last: (candidate) => lastRight(candidate, results),
@@ -180,8 +213,14 @@ export function QuizPage() {
     };
   }
 
+  // A quiz whose pool ran out ends.
   function advance(next: Quiz) {
-    update(drawn(next));
+    const following = drawn(next);
+    if (following.exhausted) {
+      end(following);
+    } else {
+      update(following);
+    }
   }
 
   function choose(quiz: Quiz, original: number) {
@@ -192,7 +231,10 @@ export function QuizPage() {
     const correct = original === step.question.correct;
     void addAnswers([{ questionId: step.question.id, chosen: original, correct, mode: 'quiz' }]);
     const due = new Map(quiz.due);
-    if (!correct && poolOf(quiz.categories, quiz.mode, resultsOf(quiz.steps), quiz.excluded).length > returnAfter) {
+    if (
+      !correct &&
+      poolOf(quiz.categories, quiz.mode, resultsOf(quiz.steps), quiz.excluded, quiz.questions).length > returnAfter
+    ) {
       due.set(step.question.id, quiz.steps.length + returnAfter - 1);
     }
     const steps = [...quiz.steps];
@@ -215,11 +257,27 @@ export function QuizPage() {
     }
   }
 
+  // A quiz with an answer is kept and shows its result; one without goes back to the setup.
   function end(quiz: Quiz) {
     setEnded(quiz.startedAt);
     setLocal(undefined);
     setSettingsOpen(false);
-    void deleteRunningQuiz();
+    const steps = quiz.steps.flatMap(({ question, order, chosen }) =>
+      chosen === undefined ? [] : [{ questionId: question.id, order, chosen }],
+    );
+    if (steps.length === 0) {
+      void deleteRunningQuiz();
+      return;
+    }
+    setFinishing(true);
+    void finishQuiz({
+      categories: quiz.categories,
+      mode: quiz.mode,
+      steps,
+      exhausted: quiz.exhausted,
+      startedAt: quiz.startedAt,
+      endedAt: Date.now(),
+    }).then((id) => navigate(`/kviz/${String(id)}`));
   }
 
   const onKey = useEffectEvent((event: KeyboardEvent) => {
@@ -253,6 +311,9 @@ export function QuizPage() {
     };
   }, [running]);
 
+  if (finishing) {
+    return null;
+  }
   if (quiz === undefined) {
     if (stored === undefined) {
       return null;
@@ -262,6 +323,13 @@ export function QuizPage() {
     const hardCount = poolOf(selected, 'hard').length;
     const all = questions.filter((question) => selected.includes(question.category) && included(question.id)).length;
     const pool = { all, mistakes, hard: hardCount }[mode];
+    const scored = results?.map((result) => ({ result, score: scoreQuiz(result.steps) }));
+    const answeredRight = scored?.reduce((sum, { score }) => sum + score.right, 0) ?? 0;
+    const answeredTotal = scored?.reduce((sum, { score }) => sum + score.total, 0) ?? 0;
+    const quizzesCount = scored?.length ?? 0;
+    const quizzesForm =
+      plural.select(quizzesCount) === 'one' ? 'kvíz' : plural.select(quizzesCount) === 'few' ? 'kvízy' : 'kvízů';
+    const moreResults = Math.min(resultPage, quizzesCount - resultsShown);
     const hardForm = plural.select(hardCount);
     const hardDetail = `${String(hardCount)} ${
       hardForm === 'one' ? 'označená jako těžká' : hardForm === 'few' ? 'označené jako těžké' : 'označených jako těžké'
@@ -389,19 +457,45 @@ export function QuizPage() {
             </EqButton>
           </EqFormFooter>
         </EqPanel>
+        {scored !== undefined && scored.length > 0 && (
+          <EqTestRuns
+            title="Poslední kvízy"
+            summary={`${String(scored.length)} ${quizzesForm} · celkem ${String(Math.round((answeredRight / Math.max(1, answeredTotal)) * 100))} % správně`}
+            more={
+              moreResults > 0 && (
+                <EqButton
+                  variant="ghost"
+                  onClick={() => {
+                    setResultsShown(resultsShown + resultPage);
+                  }}
+                >
+                  {plural.select(moreResults) === 'other'
+                    ? `Zobrazit dalších ${String(moreResults)}`
+                    : `Zobrazit další ${String(moreResults)}`}
+                </EqButton>
+              )
+            }
+          >
+            {scored.slice(0, resultsShown).map(({ result, score }) => (
+              <EqTestRun
+                key={result.id}
+                to={`/kviz/${String(result.id)}`}
+                at={result.endedAt}
+                detail={`čas ${clock(result.endedAt - result.startedAt)} · ${quizScope(result.categories)}`}
+                score={score.right}
+                max={score.total}
+                tone="neutral"
+                badge={quizModeNames[result.mode]}
+              />
+            ))}
+          </EqTestRuns>
+        )}
       </EqNarrow>
     );
   }
 
-  const count = quiz.categories.length;
   const chosenCategories = categories.filter((category) => quiz.categories.includes(category.id));
-  const scope =
-    count === categories.length
-      ? 'všechny kategorie'
-      : count === 1
-        ? chosenCategories.map((category) => category.name).join('')
-        : `${String(count)} ${plural.select(count) === 'few' ? 'kategorie' : 'kategorií'}`;
-  const title = `Kvíz · ${scope}${quiz.mode === 'all' ? '' : ` · ${modeNames[quiz.mode].toLowerCase()}`}`;
+  const title = `Kvíz · ${quizScope(quiz.categories)}${quiz.mode === 'all' ? '' : ` · ${quizModeNames[quiz.mode].toLowerCase()}`}`;
   const answered = quiz.steps.filter((step) => step.chosen !== undefined);
   const right = answered.filter((step) => step.chosen === step.question.correct).length;
   const score = `${String(right)} z ${String(answered.length)} správně`;
@@ -482,7 +576,7 @@ export function QuizPage() {
                   </EqChipRow>
                 ),
               },
-              { label: 'Otázky', value: modeNames[quiz.mode] },
+              { label: 'Otázky', value: quizModeNames[quiz.mode] },
               { label: 'Spuštěno', value: <EqDateTime at={quiz.startedAt} /> },
             ]}
           />
@@ -508,18 +602,14 @@ export function QuizPage() {
       <EqNarrow session>
         {head}
         <EqCard>
-          <p>
-            {quiz.mode === 'hard'
-              ? 'Ve vybraných kategoriích už nezbývá žádná těžká otázka.'
-              : 'Ve vybraných kategoriích už nezbývá žádná chyba.'}
-          </p>
+          <p>{exhaustedText}</p>
           <div>
             <EqButton
               onClick={() => {
                 end(quiz);
               }}
             >
-              Zpět na nastavení
+              Zobrazit výsledky
             </EqButton>
           </div>
         </EqCard>

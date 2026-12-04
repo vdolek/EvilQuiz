@@ -10,8 +10,22 @@
   gap: var(--eq-space-4);
 }
 
+.withNotice {
+  grid-template-areas:
+    'header'
+    'notice'
+    'score'
+    'actions'
+    'breakdown'
+    'review';
+}
+
 .header {
   grid-area: header;
+}
+
+.notice {
+  grid-area: notice;
 }
 
 .actions {
@@ -46,6 +60,14 @@
     grid-template-columns: var(--eq-result-columns);
     gap: var(--eq-space-6);
     align-items: start;
+  }
+
+  .withNotice {
+    grid-template-areas:
+      'header actions'
+      'notice notice'
+      'score breakdown'
+      'review review';
   }
 
   .actions {
