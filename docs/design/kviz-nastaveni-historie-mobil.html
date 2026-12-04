@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kvíz – nastavení s minulými kvízy – mobil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2B4FB8}a:hover{color:#213F96}
+.r{font-family:Inter,system-ui,sans-serif;color:#15202B;background:#F3F5F7;font-size:16px;line-height:1.5;font-feature-settings:"tnum" 1}
+.hdr{height:64px;background:#fff;border-bottom:1px solid #DDE2E8;display:flex;justify-content:center;flex:none}
+.hdr-in{width:1120px;display:flex;align-items:center;gap:32px}
+.mtop{height:56px;background:#fff;border-bottom:1px solid #DDE2E8;display:flex;align-items:center;gap:10px;padding:0 16px;flex:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#15202B;text-decoration:none}
+.logo{width:30px;height:30px;display:block;flex:none}
+.nav{display:flex;gap:4px}
+.nav a{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;color:#55606C;text-decoration:none;font-weight:500;font-size:15px}
+.nav a.on{background:#EAF0FD;color:#2B4FB8}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid #DDE2E8;padding-bottom:20px;flex:none}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;font-size:12px;font-weight:500;color:#55606C;text-decoration:none}
+.tabs a.on{color:#2B4FB8}
+.card{background:#fff;border:1px solid #DDE2E8;border-radius:16px}
+.btn{background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px/1.2 Inter,sans-serif;border:1px solid transparent;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.btn-p{background:#2B4FB8;color:#fff}
+.btn-s{background:#fff;color:#15202B;border-color:#CED5DD}
+.btn-g{background:transparent;color:#2B4FB8;padding:0 8px;min-height:36px}
+.muted{color:#55606C}
+.lbl{font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#55606C}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:500;background:#EEF1F4;color:#3A4550;white-space:nowrap}
+.mode{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;border-radius:999px;background:#EEF1F4;color:#3A4550;font-weight:600;white-space:nowrap}
+.chip-again{background:#E6F3EC;color:#1D6B4A;font-weight:600}
+.bar{position:relative;height:12px;border-radius:999px;background:#E6EAEE}
+.bar span{display:block;height:100%;background:#2B4FB8;border-radius:999px}
+.sbar{height:8px;border-radius:999px;background:#E6EAEE;overflow:hidden}
+.sbar span{display:block;height:100%;background:#2B4FB8;border-radius:999px}
+.crow{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid #EEF1F4}
+.w{display:flex;gap:16px;padding:16px 0;border-top:1px solid #EEF1F4;color:#15202B;align-items:flex-start}
+.wm{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px solid #EEF1F4;color:#15202B}
+.ans{display:flex;align-items:flex-start;gap:6px;font-size:14px}
+.hb{position:relative;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:8px;border:1px solid #CED5DD;background:#fff;color:#15202B;font:600 13px/1 Inter,sans-serif;cursor:pointer;white-space:nowrap;box-sizing:border-box}.hb::after{content:"";position:absolute;inset:-8px -4px}
+.hb[aria-pressed="true"]{background:#FBE1EC;border-color:#E7A3C0;color:#8F1F4F}
+.hi{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:0;background:transparent;color:#55606C;cursor:pointer;padding:0;flex:none}
+.hi[aria-pressed="true"]{color:#B02A62}
+.info{display:flex;gap:12px;align-items:flex-start;padding:16px 20px;border-radius:12px;background:#EAF0FD;color:#213F96;font-weight:500}
+.tile{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border:1px solid #DDE2E8;border-radius:12px;background:#fff;font-size:15px;cursor:pointer}
+.tile input{width:18px;height:18px;accent-color:#2B4FB8;margin:0;flex:none}
+.tile .n{margin-left:auto;color:#55606C;font-size:14px}
+.tile.on{border-color:#2B4FB8;background:#F5F8FF}
+.kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border:1px solid #CED5DD;border-bottom-width:2px;border-radius:6px;font-size:13px;font-weight:600;background:#fff;color:#3A4550}
+.hist{margin:0;padding:0;list-style:none}
+.hist li{border-top:1px solid #EEF1F4}
+.hist a{display:grid;align-items:center;color:#15202B;text-decoration:none}
+.hist a:hover{background:#F5F8FF}
+</style>
+</head>
+<body>
+<div class="r" style="width:390px;height:1560px;display:flex;flex-direction:column">
+  <header class="mtop"><a class="brand" href="#"><svg class="logo" width="30" height="30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="eqlogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C66DA"/><stop offset="1" stop-color="#1F3C93"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#eqlogo)"/><path d="M166 186Q130 128 138 70Q172 116 214 132Z" fill="#fff"/><path d="M346 186Q382 128 374 70Q340 116 298 132Z" fill="#fff"/><path d="M180 226a76 76 0 1 1 112 67c-24 13-36 30-36 54v8" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="420" r="32" fill="#4CC98E"/></svg>EvilQuiz</a></header>
+
+<main style="flex:1;padding:20px 16px;display:flex;flex-direction:column;gap:18px">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <h1 style="margin:0;font-size:26px;line-height:1.2;font-weight:700">Kvíz</h1>
+      <p style="margin:0;font-size:15px" class="muted">Náhodné otázky bez konce. Přednost mají nezodpovězené a chybné.</p>
+    </div>
+    <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <legend class="lbl" style="padding:0">Kategorie</legend>
+        <div><button class="btn btn-g" type="button" style="min-height:44px">Vybrat vše</button><button class="btn btn-g" type="button" style="min-height:44px">Zrušit výběr</button></div>
+      </div>
+      <label class="tile on" style="padding:0 14px"><input type="checkbox" checked>Trestní právo<span class="n">242</span></label><label class="tile" style="padding:0 14px"><input type="checkbox">Civilní právo<span class="n">85</span></label><label class="tile" style="padding:0 14px"><input type="checkbox">Správní právo<span class="n">64</span></label><label class="tile on" style="padding:0 14px"><input type="checkbox" checked>Ústavní právo<span class="n">61</span></label><label class="tile on" style="padding:0 14px"><input type="checkbox" checked>Státní zastupitelství a justice<span class="n">116</span></label><label class="tile" style="padding:0 14px"><input type="checkbox">Obecné znalosti<span class="n">140</span></label><label class="tile" style="padding:0 14px"><input type="checkbox">Logické myšlení<span class="n">62</span></label>
+    </fieldset>
+    <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+      <legend class="lbl" style="padding:0;margin-bottom:8px">Otázky</legend>
+      <label class="tile on" style="min-height:64px;padding:0 14px"><input type="radio" name="m" checked><span><span style="display:block;font-weight:600">Všechny otázky</span><span class="muted" style="font-size:14px">419 ve vybraných kategoriích</span></span></label>
+      <label class="tile" style="min-height:64px;padding:0 14px"><input type="radio" name="m"><span><span style="display:block;font-weight:600">Jen chyby</span><span class="muted" style="font-size:14px">21 s chybnou poslední odpovědí</span></span></label>
+      <label class="tile" style="min-height:64px;padding:0 14px"><input type="radio" name="m"><span><span style="display:block;font-weight:600">Jen těžké</span><span class="muted" style="font-size:14px">7 označených jako těžké</span></span></label>
+    </fieldset>
+    <a class="btn btn-p" href="#" style="min-height:52px;font-size:16px">Spustit kvíz<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <section style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h2 class="lbl" style="margin:0">Poslední kvízy</h2>
+        <p class="muted" style="margin:0 0 4px;font-size:14px">12 kvízů · celkem 76 % správně</p>
+      </div>
+      <div class="card" style="overflow:hidden"><ul class="hist" style="margin-top:-1px"><li><a href="#" style="grid-template-columns:minmax(0,1fr) auto 20px;gap:6px 12px;padding:14px 16px"><span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:500;font-size:15px">4. 12. 2026, 14:05</span><span class="muted" style="font-size:13px">čas 18:40 · 3 kategorie</span></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span style="font-weight:600">14 / 20</span><span class="mode" style="height:22px;padding:0 8px;font-size:12px;align-items:center">Všechny otázky</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A949E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="m9 6 6 6-6 6"></path></svg></a></li><li><a href="#" style="grid-template-columns:minmax(0,1fr) auto 20px;gap:6px 12px;padding:14px 16px"><span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:500;font-size:15px">3. 12. 2026, 21:12</span><span class="muted" style="font-size:13px">čas 9:05 · všechny kategorie</span></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span style="font-weight:600">11 / 12</span><span class="mode" style="height:22px;padding:0 8px;font-size:12px;align-items:center">Jen chyby</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A949E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="m9 6 6 6-6 6"></path></svg></a></li><li><a href="#" style="grid-template-columns:minmax(0,1fr) auto 20px;gap:6px 12px;padding:14px 16px"><span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:500;font-size:15px">3. 12. 2026, 19:47</span><span class="muted" style="font-size:13px">čas 32:10 · všechny kategorie</span></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span style="font-weight:600">29 / 41</span><span class="mode" style="height:22px;padding:0 8px;font-size:12px;align-items:center">Všechny otázky</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A949E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="m9 6 6 6-6 6"></path></svg></a></li><li><a href="#" style="grid-template-columns:minmax(0,1fr) auto 20px;gap:6px 12px;padding:14px 16px"><span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:500;font-size:15px">2. 12. 2026, 20:30</span><span class="muted" style="font-size:13px">čas 6:20 · Trestní právo</span></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span style="font-weight:600">4 / 9</span><span class="mode" style="height:22px;padding:0 8px;font-size:12px;align-items:center">Jen těžké</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A949E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="m9 6 6 6-6 6"></path></svg></a></li></ul>
+      <div style="border-top:1px solid #EEF1F4;padding:6px 0;display:flex;justify-content:center"><button class="btn" type="button" style="color:#2B4FB8;background:transparent">Zobrazit dalších 8</button></div></div>
+    </section>
+  </main>
+  <nav class="tabs" aria-label="Hlavní navigace">
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Přehled</a>
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg>Otázky</a>
+    <a class="on" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Kvíz</a>
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M9 2h6"></path></svg>Test</a>
+    <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path></svg>Historie</a>
+  </nav>
+
+</div>
+</body>
+</html>

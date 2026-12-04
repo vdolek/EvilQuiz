@@ -36,7 +36,7 @@ a{color:#2B4FB8}a:hover{color:#213F96}
 .btn-s{background:#fff;color:#15202B;border-color:#CED5DD}
 .chip.chip-ex{background:#E4DAFA;color:#4F2BA8;font-weight:600}
 .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #EEF1F4;font-size:15px}
-.hb{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #CED5DD;background:#fff;color:#15202B;font:600 14px/1.2 Inter,sans-serif;cursor:pointer;white-space:nowrap;box-sizing:border-box}.hb[aria-pressed="true"]{background:#FBE1EC;border-color:#E7A3C0;color:#8F1F4F}.kh{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border:1px solid #CED5DD;border-bottom-width:2px;border-radius:6px;font-size:12px;font-weight:600;background:#fff;color:#3A4550;box-sizing:border-box}.chip.chip-hard{background:#FBE1EC;color:#8F1F4F;font-weight:600}.hi{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:0;background:transparent;color:#55606C;cursor:pointer;padding:0;flex:none}.hi[aria-pressed="true"]{color:#B02A62}
+.hb{position:relative;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:8px;border:1px solid #CED5DD;background:#fff;color:#15202B;font:600 13px/1 Inter,sans-serif;cursor:pointer;white-space:nowrap;box-sizing:border-box}.hb::after{content:"";position:absolute;inset:-8px -4px}.hb[aria-pressed="true"]{background:#FBE1EC;border-color:#E7A3C0;color:#8F1F4F}.kh{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border:1px solid #CED5DD;border-bottom-width:2px;border-radius:5px;font-size:12px;font-weight:600;background:#fff;color:#3A4550;box-sizing:border-box}.chip.chip-hard{background:#FBE1EC;color:#8F1F4F;font-weight:600}.hi{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:0;background:transparent;color:#55606C;cursor:pointer;padding:0;flex:none}.hi[aria-pressed="true"]{color:#B02A62}
 </style>
 </head>
 <body>
@@ -60,7 +60,7 @@ a{color:#2B4FB8}a:hover{color:#213F96}
     <div style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start">
       <div style="display:flex;flex-direction:column;gap:20px">
         <section class="card" style="padding:28px;display:flex;flex-direction:column;gap:20px">
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">Trestní právo</span><span class="chip">padla 2×</span><span class="chip" style="background:#FFF3D6;color:#7A4E00"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9A6400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Pozor</span><span class="chip chip-hard"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>Těžká</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="chip">Trestní právo</span><span class="chip">padla 2×</span><span class="chip" style="background:#FFF3D6;color:#7A4E00"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9A6400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>Pozor</span><button class="hb" type="button" aria-pressed="true" style="margin-left:auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>Těžká</button></div>
           <h1 style="margin:0;font-size:24px;line-height:1.35;font-weight:600">Samosoudce okresního soudu může uložit trestním příkazem:</h1>
           <div style="display:flex;flex-direction:column;gap:10px">
             <div class="opt"><span class="opt-n">1</span><span>trest odnětí svobody nepodmíněně</span></div>
@@ -88,11 +88,6 @@ a{color:#2B4FB8}a:hover{color:#213F96}
       </div>
 
       <div style="display:flex;flex-direction:column;gap:20px">
-        <section class="card" style="padding:20px 24px;display:flex;flex-direction:column;gap:12px">
-          <h2 class="lbl" style="margin:0">Obtížnost</h2>
-          <p class="muted" style="margin:0;font-size:15px">Těžké otázky procvičíš v kvízu volbou Jen těžké.</p>
-          <button class="hb" type="button" aria-pressed="true" style="min-height:44px;justify-content:center;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>Těžká<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
-        </section>
 
         <section class="card" style="padding:20px 24px;display:flex;flex-direction:column;gap:12px">
           <h2 class="lbl" style="margin:0">Testování</h2>
