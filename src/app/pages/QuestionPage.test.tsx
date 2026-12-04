@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 import { addAnswers } from '@/data/answers';
+import { db } from '@/data/db';
 import { routes } from '@/shell/routes';
 
 function renderAt(path: string) {
@@ -100,12 +101,12 @@ describe('QuestionPage', () => {
   it('marks the question as hard and removes the mark', async () => {
     renderAt('/otazky/079a98b8');
 
-    fireEvent.click(await screen.findByRole('button', { name: /Označit jako těžkou/ }));
+    fireEvent.click(await screen.findByRole('button', { pressed: false, name: 'Těžká' }));
 
-    expect(await screen.findByRole('button', { pressed: true, name: /Těžká/ })).toBeInTheDocument();
-    expect(screen.getByText('Těžká', { selector: 'span' })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { pressed: true, name: /Těžká/ }));
+    expect(await screen.findByRole('button', { pressed: true, name: 'Těžká' })).toBeInTheDocument();
+    expect(await db.hardQuestions.get('079a98b8')).toBeDefined();
+    fireEvent.click(screen.getByRole('button', { pressed: true, name: 'Těžká' }));
 
-    expect(await screen.findByRole('button', { pressed: false, name: /Označit jako těžkou/ })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { pressed: false, name: 'Těžká' })).toBeInTheDocument();
   });
 });

@@ -19,6 +19,7 @@ Open a file directly in a browser. Links and forms do nothing.
 | [`vyradit.html`](vyradit.html), [`vyradit-mobil.html`](vyradit-mobil.html) | Exclude from testing confirmation | detail, quiz |
 | [`upozorneni.html`](upozorneni.html) | The "Pozor" note on an outdated or disputed answer | detail, quiz |
 | [`kviz-nastaveni.html`](kviz-nastaveni.html), [`kviz-nastaveni-mobil.html`](kviz-nastaveni-mobil.html) | Quiz setup | `/kviz` |
+| [`kviz-nastaveni-historie.html`](kviz-nastaveni-historie.html), [`kviz-nastaveni-historie-mobil.html`](kviz-nastaveni-historie-mobil.html) | Quiz setup with past quizzes | `/kviz` |
 | [`kviz-otazka.html`](kviz-otazka.html), [`kviz-otazka-mobil.html`](kviz-otazka-mobil.html) | Quiz question before answering | `/kviz` |
 | [`kviz-tezka.html`](kviz-tezka.html), [`kviz-tezka-mobil.html`](kviz-tezka-mobil.html) | Quiz question with the hard mark toggle | `/kviz` |
 | [`kviz-tezka-po-odpovedi.html`](kviz-tezka-po-odpovedi.html), [`kviz-tezka-po-odpovedi-mobil.html`](kviz-tezka-po-odpovedi-mobil.html) | Quiz after an answer to a question marked as hard | `/kviz` |
@@ -26,11 +27,13 @@ Open a file directly in a browser. Links and forms do nothing.
 | [`kviz-spatne.html`](kviz-spatne.html), [`kviz-spatne-mobil.html`](kviz-spatne-mobil.html) | Quiz after a wrong answer | `/kviz` |
 | [`kviz-historie.html`](kviz-historie.html), [`kviz-historie-mobil.html`](kviz-historie-mobil.html) | Quiz browsing back to an answered question of the run | `/kviz` |
 | [`kviz-nastaveni-behu.html`](kviz-nastaveni-behu.html), [`kviz-nastaveni-behu-mobil.html`](kviz-nastaveni-behu-mobil.html) | Settings of the running quiz | `/kviz` |
+| [`kviz-vysledek.html`](kviz-vysledek.html), [`kviz-vysledek-mobil.html`](kviz-vysledek-mobil.html) | Quiz result | `/kviz/:id` |
+| [`kviz-vysledek-dosly.html`](kviz-vysledek-dosly.html), [`kviz-vysledek-dosly-mobil.html`](kviz-vysledek-dosly-mobil.html) | Quiz result of a quiz that ran out of questions | `/kviz/:id` |
 | [`test-uvod.html`](test-uvod.html), [`test-uvod-mobil.html`](test-uvod-mobil.html) | Practice test start | `/cvicny-test` |
 | [`test-uvod-historie.html`](test-uvod-historie.html), [`test-uvod-historie-mobil.html`](test-uvod-historie-mobil.html) | Practice test start with past tests | `/cvicny-test` |
 | [`test-probiha.html`](test-probiha.html), [`test-probiha-mobil.html`](test-probiha-mobil.html) | Practice test in progress | `/cvicny-test` |
 | [`test-odevzdat.html`](test-odevzdat.html), [`test-odevzdat-mobil.html`](test-odevzdat-mobil.html) | Practice test submit confirmation | `/cvicny-test` |
-| [`test-vysledek.html`](test-vysledek.html), [`test-vysledek-mobil.html`](test-vysledek-mobil.html) | Practice test result | `/cvicny-test/:id` |
+| [`test-vysledek.html`](test-vysledek.html), [`test-vysledek-mobil.html`](test-vysledek-mobil.html) | Practice test result with the hard mark of each wrong answer | `/cvicny-test/:id` |
 | [`historie.html`](historie.html), [`historie-mobil.html`](historie-mobil.html) | Answer history with the hard mark of each row | `/historie` |
 | [`historie-smazat.html`](historie-smazat.html), [`historie-smazat-mobil.html`](historie-smazat-mobil.html) | Delete history confirmation | `/historie` |
 | [`radky.html`](radky.html), [`radky-mobil.html`](radky-mobil.html) | Hover, press and focus of a clickable row | `/otazky`, `/historie` |

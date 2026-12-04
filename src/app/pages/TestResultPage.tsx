@@ -4,6 +4,7 @@ import { EqBreakdown } from '@/components/eq/EqBreakdown';
 import { EqButton } from '@/components/eq/EqButton';
 import { EqChip } from '@/components/eq/EqChip';
 import { EqDateTime } from '@/components/eq/EqDateTime';
+import { EqHardToggle } from '@/components/eq/EqHardToggle';
 import { EqLinkButton } from '@/components/eq/EqLinkButton';
 import { EqMarkdown } from '@/components/eq/EqMarkdown';
 import { EqNote } from '@/components/eq/EqNote';
@@ -15,6 +16,7 @@ import { EqScoreCard } from '@/components/eq/EqScoreCard';
 import { EqSourceList } from '@/components/eq/EqSourceList';
 import { EqVisible } from '@/components/eq/EqVisible';
 import { categoryById, comments } from '@/content/content';
+import { markHard, useHard } from '@/data/hardQuestions';
 import { useTestResult } from '@/data/testResults';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { clock, passMark, passShare, points, restoreItems, scoreTest, testDuration } from '@/practice/practice';
@@ -26,6 +28,7 @@ const plural = new Intl.PluralRules('cs');
 export function TestResultPage() {
   const { id = '' } = useParams();
   const stored = useTestResult(id);
+  const hard = useHard();
   const [reviewShown, setReviewShown] = useState(reviewPage);
   if (stored === undefined) {
     return null;
@@ -66,7 +69,7 @@ export function TestResultPage() {
       }
       score={
         <EqScoreCard
-          passed={result.passed}
+          tone={result.passed ? 'passed' : 'failed'}
           badge={`${result.passed ? 'Nad hranicí' : 'Pod hranicí'} ${String(passShare * 100)} %`}
           value={result.score}
           max={total}
@@ -128,7 +131,19 @@ export function TestResultPage() {
                 <EqReviewItem
                   key={question.id}
                   number={index + 1}
-                  meta={<EqChip short={category.short}>{category.name}</EqChip>}
+                  meta={
+                    <>
+                      <EqChip short={category.short}>{category.name}</EqChip>
+                      {hard !== undefined && (
+                        <EqHardToggle
+                          hard={hard.has(question.id)}
+                          onToggle={(marked) => {
+                            void markHard(question.id, marked);
+                          }}
+                        />
+                      )}
+                    </>
+                  }
                   question={question.text}
                   yours={chosen === undefined ? 'Bez odpovědi' : `Tvoje: ${question.options[chosen] ?? ''}`}
                   correct={`Správně: ${question.options[question.correct] ?? ''}`}

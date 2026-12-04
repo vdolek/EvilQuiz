@@ -158,3 +158,60 @@ export function scoreTest(items: TestItem[], answers: (number | undefined)[]) {
     wrong: items.flatMap((_, index) => (right[index] ? [] : [index])),
   };
 }
+
+/** Why a quiz ended by itself. */
+export const exhaustedText = 'Z vybraných otázek už žádná nezbývá, kvíz proto skončil.';
+
+/** The name of each quiz mode. */
+export const quizModeNames = {
+  all: 'Všechny otázky',
+  mistakes: 'Jen chyby',
+  hard: 'Jen těžké',
+  round: 'Chyby z kola',
+} as const;
+
+/** The categories of a quiz in words: all of them, the one by name, or their count. */
+export function quizScope(chosen: CategoryId[]) {
+  if (chosen.length === categories.length) {
+    return 'všechny kategorie';
+  }
+  if (chosen.length === 1) {
+    return categories.find((category) => category.id === chosen[0])?.name ?? '';
+  }
+  return `${String(chosen.length)} ${plural.select(chosen.length) === 'few' ? 'kategorie' : 'kategorií'}`;
+}
+
+/**
+ * The score of an ended quiz over every answer, by category in the order of `categories` and only
+ * where it has answers. Each wrong answer keeps its step number and whether a later answer in the
+ * quiz got its question right. Steps of questions no longer in the content are left out.
+ */
+export function scoreQuiz(steps: { questionId: string; order: number[]; chosen: number }[]) {
+  const answers = steps.flatMap((step, index) => {
+    const question = questionById.get(step.questionId);
+    return question === undefined ? [] : [{ question, chosen: step.chosen, number: index + 1 }];
+  });
+  const isRight = (answer: (typeof answers)[number]) => answer.chosen === answer.question.correct;
+  return {
+    right: answers.filter(isRight).length,
+    total: answers.length,
+    byCategory: categories.flatMap((category) => {
+      const inCategory = answers.filter((answer) => answer.question.category === category.id);
+      return inCategory.length === 0
+        ? []
+        : [{ category, right: inCategory.filter(isRight).length, total: inCategory.length }];
+    }),
+    wrong: answers.flatMap((answer, index) =>
+      isRight(answer)
+        ? []
+        : [
+            {
+              ...answer,
+              again: answers
+                .slice(index + 1)
+                .some((later) => later.question.id === answer.question.id && isRight(later)),
+            },
+          ],
+    ),
+  };
+}

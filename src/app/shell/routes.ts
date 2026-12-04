@@ -8,6 +8,7 @@ import { PracticeTestPage } from '@/pages/PracticeTestPage';
 import { QuestionPage } from '@/pages/QuestionPage';
 import { QuestionsPage } from '@/pages/QuestionsPage';
 import { QuizPage } from '@/pages/QuizPage';
+import { QuizResultPage } from '@/pages/QuizResultPage';
 import { TestResultPage } from '@/pages/TestResultPage';
 
 /**
@@ -35,6 +36,11 @@ export const routes: RouteObject[] = [
             handle: { back: { to: '/otazky', label: 'Zpět na otázky', title: 'Otázka' } } satisfies RouteHandle,
           },
           { path: 'kviz', Component: QuizPage, handle: { title: 'Kvíz' } satisfies RouteHandle },
+          {
+            path: 'kviz/:id',
+            Component: QuizResultPage,
+            handle: { back: { to: '/kviz', label: 'Zpět na kvíz', title: 'Výsledek kvízu' } } satisfies RouteHandle,
+          },
           { path: 'cvicny-test', Component: PracticeTestPage, handle: { title: 'Cvičný test' } satisfies RouteHandle },
           {
             path: 'cvicny-test/:id',

@@ -3,11 +3,11 @@ import { EqIcon } from './EqIcon';
 import styles from './EqScoreCard.module.css';
 
 /**
- * The score of a test: the `badge` of passing or failing, `value` large with `of` beside it, a bar
- * with the pass mark and its desktop-only `markLabel`, and a note.
+ * A score: the `badge` of passing, failing or, `neutral`, of what was scored; `value` large with `of`
+ * beside it; a bar with the pass mark and its desktop-only `markLabel` where there is one; a note.
  */
 export function EqScoreCard({
-  passed,
+  tone,
   badge,
   value,
   max,
@@ -15,18 +15,18 @@ export function EqScoreCard({
   markLabel,
   children,
 }: {
-  passed: boolean;
+  tone: 'passed' | 'failed' | 'neutral';
   badge: string;
   value: number;
   max: number;
   of: ReactNode;
-  markLabel: string;
+  markLabel?: string;
   children: ReactNode;
 }) {
   return (
     <section className={styles.card} aria-label="Výsledek">
-      <span className={[styles.badge, passed ? styles.passed : styles.failed].join(' ')}>
-        <EqIcon name={passed ? 'check' : 'close'} size="sm" bold />
+      <span className={[styles.badge, styles[tone]].join(' ')}>
+        {tone !== 'neutral' && <EqIcon name={tone === 'passed' ? 'check' : 'close'} size="sm" bold />}
         {badge}
       </span>
       <div className={styles.figure}>
@@ -36,9 +36,9 @@ export function EqScoreCard({
       <div className={styles.scale}>
         <div className={styles.track}>
           <progress className={styles.bar} value={value} max={max} aria-label="Body" />
-          <span className={styles.mark} />
+          {markLabel !== undefined && <span className={styles.mark} />}
         </div>
-        <span className={styles.markLabel}>{markLabel}</span>
+        {markLabel !== undefined && <span className={styles.markLabel}>{markLabel}</span>}
       </div>
       <p className={styles.note}>{children}</p>
     </section>

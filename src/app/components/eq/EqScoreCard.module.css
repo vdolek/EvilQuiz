@@ -29,6 +29,11 @@
   color: var(--eq-wrong);
 }
 
+.neutral {
+  background: var(--eq-surface-muted);
+  color: var(--eq-text-secondary);
+}
+
 .figure {
   display: flex;
   align-items: baseline;

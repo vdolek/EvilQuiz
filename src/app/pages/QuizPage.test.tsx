@@ -6,7 +6,7 @@ import { addAnswers } from '@/data/answers';
 import { db } from '@/data/db';
 import { excludeQuestion } from '@/data/exclusions';
 import { markHard } from '@/data/hardQuestions';
-import { optionOrder } from '@/practice/practice';
+import { exhaustedText, optionOrder } from '@/practice/practice';
 import { routes } from '@/shell/routes';
 
 function renderAt(path: string) {
@@ -91,7 +91,9 @@ describe('QuizPage', () => {
     fireEvent.keyDown(window, { key: key(mistake, mistake.correct) });
     fireEvent.click(main().getByRole('button', { name: /Další otázka/ }));
 
-    expect(main().getByText('Ve vybraných kategoriích už nezbývá žádná chyba.')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Výsledek kvízu' })).toBeInTheDocument();
+    expect(screen.getByText(exhaustedText)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Procvičit chyby z tohoto kola' })).not.toBeInTheDocument();
   });
 
   it('asks only the hard questions and marks them with the button or T', async () => {
@@ -108,7 +110,7 @@ describe('QuizPage', () => {
     expect(main().getByRole('heading', { level: 1, name: hard.text })).toBeInTheDocument();
     expect(main().getByText('Kvíz · všechny kategorie · jen těžké')).toBeInTheDocument();
     fireEvent.click(main().getByRole('button', { pressed: true, name: /Těžká/ }));
-    expect(await main().findByRole('button', { pressed: false, name: /Označit jako těžkou/ })).toBeInTheDocument();
+    expect(await main().findByRole('button', { pressed: false, name: /Těžká/ })).toBeInTheDocument();
     expect(await db.hardQuestions.get(hard.id)).toBeUndefined();
 
     fireEvent.keyDown(window, { key: 't' });
@@ -176,5 +178,43 @@ describe('QuizPage', () => {
     await waitFor(async () => {
       expect(await db.exclusions.get(first.id)).toBeDefined();
     });
+  });
+
+  it('ends a quiz without an answer back at the setup', async () => {
+    renderAt('/kviz');
+    await start();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ukončit kvíz' }));
+
+    expect(await screen.findByRole('button', { name: 'Spustit kvíz' })).toBeInTheDocument();
+    expect(await db.runningQuizzes.count()).toBe(0);
+    expect(await db.quizResults.count()).toBe(0);
+  });
+
+  it('ends a quiz into its result, practises its mistakes and lists both', async () => {
+    const [first, second] = questions as [Question, Question];
+    renderAt('/kviz');
+    await start();
+    fireEvent.keyDown(window, { key: key(first, (first.correct + 1) % 4) });
+    fireEvent.keyDown(window, { key: 'Enter' });
+    fireEvent.keyDown(window, { key: key(second, second.correct) });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ukončit kvíz' }));
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Výsledek kvízu' })).toBeInTheDocument();
+    expect(screen.getByText('Chybné odpovědi (1)')).toBeInTheDocument();
+    expect(screen.getByText(first.text)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Procvičit chyby z tohoto kola' }));
+
+    expect(await main().findByRole('heading', { level: 1, name: first.text })).toBeInTheDocument();
+    expect(main().getByText(/chyby z kola$/)).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: key(first, first.correct) });
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(await screen.findByText(exhaustedText)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('link', { name: 'Nový kvíz' }));
+
+    const past = await screen.findByRole('region', { name: 'Poslední kvízy' });
+    expect(within(past).getAllByRole('link')).toHaveLength(2);
+    expect(within(past).getByText('Chyby z kola')).toBeInTheDocument();
   });
 });

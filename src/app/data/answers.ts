@@ -9,20 +9,25 @@ export async function addAnswers(answers: Omit<Answer, 'id' | 'answeredAt'>[]) {
 }
 
 /**
- * Deletes every stored answer and practice test result, with `restoreExcluded` also every exclusion
+ * Deletes every stored answer, practice test result and quiz result, with `restoreExcluded` also every exclusion
  * and with `clearHard` every hard mark.
  */
 export async function deleteAnswers({ restoreExcluded, clearHard }: { restoreExcluded: boolean; clearHard: boolean }) {
-  await db.transaction('rw', db.answers, db.testResults, db.exclusions, db.hardQuestions, async () => {
-    await db.answers.clear();
-    await db.testResults.clear();
-    if (restoreExcluded) {
-      await db.exclusions.clear();
-    }
-    if (clearHard) {
-      await db.hardQuestions.clear();
-    }
-  });
+  await db.transaction(
+    'rw',
+    [db.answers, db.testResults, db.quizResults, db.exclusions, db.hardQuestions],
+    async () => {
+      await db.answers.clear();
+      await db.testResults.clear();
+      await db.quizResults.clear();
+      if (restoreExcluded) {
+        await db.exclusions.clear();
+      }
+      if (clearHard) {
+        await db.hardQuestions.clear();
+      }
+    },
+  );
 }
 
 /** Every answer, newest first; undefined while loading. */

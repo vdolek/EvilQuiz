@@ -49,22 +49,6 @@ export function QuestionPage() {
     <EqColumns
       aside={
         <>
-          {hard !== undefined && (
-            <EqActionCard
-              title="Obtížnost"
-              action={
-                <EqHardToggle
-                  variant="block"
-                  hard={isHard}
-                  onToggle={(marked) => {
-                    void markHard(id, marked);
-                  }}
-                />
-              }
-            >
-              Těžké otázky procvičíš v kvízu volbou Jen těžké.
-            </EqActionCard>
-          )}
           {excluded !== undefined &&
             (isExcluded ? (
               <EqActionCard
@@ -131,8 +115,15 @@ export function QuestionPage() {
           <EqChip>{categoryById[question.category].name}</EqChip>
           <EqChip>padla {question.occurrences.length}×</EqChip>
           {comment.warning !== undefined && <EqChip tone="warning">Pozor</EqChip>}
-          {isHard && <EqChip tone="hard">Těžká</EqChip>}
           {isExcluded && <EqChip tone="excluded">Vyřazená</EqChip>}
+          {hard !== undefined && (
+            <EqHardToggle
+              hard={isHard}
+              onToggle={(marked) => {
+                void markHard(id, marked);
+              }}
+            />
+          )}
         </EqChipRow>
         <EqQuestionText>{question.text}</EqQuestionText>
         <EqOptionList>

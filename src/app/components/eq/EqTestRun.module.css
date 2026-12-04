@@ -85,6 +85,11 @@
   color: var(--eq-wrong);
 }
 
+.neutral {
+  background: var(--eq-surface-muted);
+  color: var(--eq-text-secondary);
+}
+
 .chevron {
   display: flex;
   grid-area: chevron;

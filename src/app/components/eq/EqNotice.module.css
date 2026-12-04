@@ -1,0 +1,22 @@
+.notice {
+  display: flex;
+  gap: var(--eq-space-3);
+  align-items: flex-start;
+  padding: var(--eq-space-3-5) var(--eq-space-4);
+  border-radius: var(--eq-radius-lg);
+  background: var(--eq-accent-soft);
+  color: var(--eq-accent-hover);
+  font-size: var(--eq-font-size-base);
+  font-weight: var(--eq-font-weight-medium);
+}
+
+.notice > svg {
+  margin-top: var(--eq-space-0-5);
+}
+
+@media (min-width: 48rem) {
+  .notice {
+    padding: var(--eq-space-4) var(--eq-space-5);
+    font-size: var(--eq-font-size-md);
+  }
+}

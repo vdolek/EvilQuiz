@@ -21,11 +21,16 @@ export interface RunningTest {
   startedAt: number;
 }
 
+/** The questions of a quiz: every one, the last answered wrong, the hard ones, or the wrong ones of an ended quiz. */
+export type QuizMode = 'all' | 'mistakes' | 'hard' | 'round';
+
 /** The quiz in progress, the only row: its settings and every question shown so far, oldest first. */
 export interface RunningQuiz {
   id: 'running';
   categories: CategoryId[];
-  mode: 'all' | 'mistakes' | 'hard';
+  mode: QuizMode;
+  /** The questions of a `round` quiz: those answered wrong in an ended quiz. */
+  questions?: string[] | undefined;
   /** The chosen original option index of a step, none before the answer. */
   steps: { questionId: string; order: number[]; chosen?: number | undefined }[];
   /** The index of the step on screen. */
@@ -49,6 +54,19 @@ export interface TestResult {
   submittedAt: number;
 }
 
+/** An ended quiz with at least one answer, kept to show its result again. */
+export interface QuizResult {
+  id: number;
+  categories: CategoryId[];
+  mode: QuizMode;
+  /** The answered questions, oldest first, with the chosen original option index. */
+  steps: { questionId: string; order: number[]; chosen: number }[];
+  /** Whether the quiz ended because no question was left. */
+  exhausted: boolean;
+  startedAt: number;
+  endedAt: number;
+}
+
 /** A question left out of the quiz, the practice test and the statistics. */
 export interface Exclusion {
   questionId: string;
@@ -69,6 +87,7 @@ export class EvilQuizDb extends Dexie {
   exclusions!: EntityTable<Exclusion, 'questionId'>;
   runningQuizzes!: EntityTable<RunningQuiz, 'id'>;
   hardQuestions!: EntityTable<HardQuestion, 'questionId'>;
+  quizResults!: EntityTable<QuizResult, 'id'>;
 
   constructor() {
     super('evilquiz');
@@ -79,6 +98,7 @@ export class EvilQuizDb extends Dexie {
     this.version(5).stores({ exclusions: 'questionId' });
     this.version(6).stores({ runningQuizzes: 'id' });
     this.version(7).stores({ hardQuestions: 'questionId' });
+    this.version(8).stores({ quizResults: '++id, endedAt' });
     this.on('ready', () => {
       if ('storage' in navigator) {
         void navigator.storage.persist();

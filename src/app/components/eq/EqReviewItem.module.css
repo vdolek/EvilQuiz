@@ -9,7 +9,7 @@
     'content content content';
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: var(--eq-space-1-5) var(--eq-space-2);
-  align-items: center;
+  align-items: start;
   padding: var(--eq-space-3-5) 0;
   list-style: none;
   cursor: pointer;
@@ -22,6 +22,7 @@
 .number {
   grid-area: number;
   font-weight: var(--eq-font-weight-bold);
+  line-height: var(--eq-control-height-xs);
 }
 
 .content {
@@ -30,7 +31,9 @@
 
 .meta {
   display: flex;
+  flex-wrap: wrap;
   grid-area: meta;
+  align-items: center;
   gap: var(--eq-space-2);
 }
 
@@ -64,7 +67,10 @@
 }
 
 .chevron {
+  display: flex;
   grid-area: chevron;
+  align-items: center;
+  height: var(--eq-control-height-xs);
   color: var(--eq-text-faint);
 }
 
