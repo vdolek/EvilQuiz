@@ -115,13 +115,11 @@ describe('HistoryPage', () => {
   it('marks the question of a row as hard', async () => {
     renderAt('/historie');
     await rows();
-    const [newest] = within(screen.getByRole('table')).getAllByRole('button', { name: 'Těžká otázka' }) as [
-      HTMLElement,
-    ];
+    const [newest] = within(screen.getByRole('table')).getAllByRole('button', { name: 'Těžká' }) as [HTMLElement];
 
     fireEvent.click(newest);
 
-    expect(await screen.findByRole('button', { pressed: true, name: 'Těžká otázka' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { pressed: true, name: 'Těžká' })).toBeInTheDocument();
     expect(await db.hardQuestions.get('80b61a61')).toBeDefined();
   });
 

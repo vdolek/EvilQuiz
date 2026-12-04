@@ -108,7 +108,7 @@ describe('QuizPage', () => {
     expect(main().getByRole('heading', { level: 1, name: hard.text })).toBeInTheDocument();
     expect(main().getByText('Kvíz · všechny kategorie · jen těžké')).toBeInTheDocument();
     fireEvent.click(main().getByRole('button', { pressed: true, name: /Těžká/ }));
-    expect(await main().findByRole('button', { pressed: false, name: /Označit jako těžkou/ })).toBeInTheDocument();
+    expect(await main().findByRole('button', { pressed: false, name: /Těžká/ })).toBeInTheDocument();
     expect(await db.hardQuestions.get(hard.id)).toBeUndefined();
 
     fireEvent.keyDown(window, { key: 't' });

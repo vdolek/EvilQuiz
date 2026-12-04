@@ -4,53 +4,34 @@ import { EqVisible } from './EqVisible';
 import styles from './EqHardToggle.module.css';
 
 /**
- * Marks a question as hard and removes the mark. `inline` sits at the end of a chip row, short on
- * mobile, with its `shortcut` on desktop; `block` fills a card; `icon` is a bare icon in a list row.
+ * Marks a question as hard and removes the mark, as high as a chip. It sits at the end of a chip row,
+ * with its `shortcut` on desktop. A click inside a `<summary>` does not toggle its `<details>`.
  */
 export function EqHardToggle({
   hard,
   onToggle,
-  variant,
   shortcut,
 }: {
   hard: boolean;
   onToggle: (hard: boolean) => void;
-  variant: 'inline' | 'block' | 'icon';
   shortcut?: string;
 }) {
-  const toggle = () => {
-    onToggle(!hard);
-  };
-  if (variant === 'icon') {
-    return (
-      <button type="button" className={styles.icon} aria-pressed={hard} aria-label="Těžká otázka" onClick={toggle}>
-        <EqIcon name="flame" size="lg" filled={hard} />
-      </button>
-    );
-  }
-  const label = hard ? (
-    <>
-      Těžká
-      <EqIcon name="check" size="sm" bold />
-    </>
-  ) : (
-    'Označit jako těžkou'
-  );
   return (
-    <button type="button" className={[styles.button, styles[variant]].join(' ')} aria-pressed={hard} onClick={toggle}>
-      <EqIcon name="flame" size={variant === 'block' ? 'md' : 'sm'} filled={hard} />
-      {variant === 'block' ? (
-        label
-      ) : (
-        <>
-          <EqVisible on="desktop">{label}</EqVisible>
-          <EqVisible on="mobile">Těžká</EqVisible>
-          {shortcut !== undefined && (
-            <EqVisible on="desktop">
-              <EqKbd small>{shortcut}</EqKbd>
-            </EqVisible>
-          )}
-        </>
+    <button
+      type="button"
+      className={styles.button}
+      aria-pressed={hard}
+      onClick={(event) => {
+        event.preventDefault();
+        onToggle(!hard);
+      }}
+    >
+      <EqIcon name="flame" size="xs" filled={hard} />
+      Těžká
+      {shortcut !== undefined && (
+        <EqVisible on="desktop">
+          <EqKbd small>{shortcut}</EqKbd>
+        </EqVisible>
       )}
     </button>
   );

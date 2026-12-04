@@ -121,6 +121,7 @@
   --eq-radius-pill: 999px;
   --eq-border-thick: 2px;
   --eq-touch-target: 44px;
+  --eq-control-height-xs: 28px;
   --eq-control-height-sm: 36px;
   --eq-control-height-nav: 40px;
   --eq-control-height-compact: 40px;
@@ -144,6 +145,7 @@
   --eq-tile-height-lg: 64px;
   --eq-key-size: 24px;
   --eq-key-size-sm: 22px;
+  --eq-key-size-xs: 20px;
   --eq-swatch-size: 14px;
   --eq-bar-height-sm: 6px;
   --eq-bar-height-md: 8px;
@@ -174,7 +176,7 @@
   --eq-history-col-category: 10rem;
   --eq-history-col-answer: 20%;
   --eq-history-col-result: 7.75rem;
-  --eq-history-col-hard: 60px;
+  --eq-history-col-hard: 7.5rem;
   --eq-history-col-mode: 6rem;
   --eq-test-run-columns: minmax(0, 1fr) 12.5rem 6rem 8.125rem var(--eq-icon-lg);
   --eq-review-number-width: 1.75rem;

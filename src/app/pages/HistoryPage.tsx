@@ -277,7 +277,6 @@ export function HistoryPage() {
                   mark={
                     hard !== undefined && (
                       <EqHardToggle
-                        variant="icon"
                         hard={hard.has(question.id)}
                         onToggle={(marked) => {
                           void markHard(question.id, marked);

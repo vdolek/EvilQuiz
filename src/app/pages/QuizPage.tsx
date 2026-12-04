@@ -552,7 +552,6 @@ export function QuizPage() {
           <EqChip>padla {question.occurrences.length}×</EqChip>
           {hard !== undefined && (
             <EqHardToggle
-              variant="inline"
               shortcut="T"
               hard={hard.has(question.id)}
               onToggle={(marked) => {

@@ -70,7 +70,7 @@
   position: relative;
   z-index: 1;
   grid-area: mark;
-  margin: calc(-1 * var(--eq-space-2-5)) var(--eq-space-1) calc(-1 * var(--eq-space-2-5)) 0;
+  margin: calc(-1 * var(--eq-space-0-5)) var(--eq-space-2) calc(-1 * var(--eq-space-0-5)) 0;
 }
 
 .question {
@@ -147,7 +147,7 @@
 
   .row > .mark {
     margin: 0;
-    padding: var(--eq-space-1-25) var(--eq-space-2);
+    padding: var(--eq-space-2-5) var(--eq-space-4);
   }
 
   .category,
