@@ -45,3 +45,13 @@ HTTPS outside `localhost`.
 docker build -t evilquiz .   # from the repository root
 docker run --rm -p 8080:8080 evilquiz
 ```
+
+`deploy/docker-compose.yml` runs the published image behind a reverse proxy that terminates TLS.
+The port is published on `127.0.0.1` only. `deploy/.env` (gitignored, `deploy/.env.example`
+documents the keys) picks the image tag and the host port.
+
+```
+cd deploy
+cp .env.example .env
+docker compose up -d
+```
