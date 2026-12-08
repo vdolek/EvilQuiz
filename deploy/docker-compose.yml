@@ -1,0 +1,13 @@
+name: evilquiz
+
+services:
+  app:
+    image: ghcr.io/vdolek/evilquiz:${EVILQUIZ_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "${EVILQUIZ_PORT:-8080}:8080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
