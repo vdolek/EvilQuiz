@@ -6,22 +6,30 @@ import type { Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
-// The full-bleed icons the platforms crop themselves: the Apple touch icon and the maskable icons.
-// Android picks its splash icon by a larger ideal size than its launcher icon, so the largest one is flat.
+// The full-bleed icons the platforms crop themselves. The Apple icon is the logo without its corners; the maskable
+// icons keep their picture inside the safe zone, and the largest is flat because Android picks it for the splash.
 const splashColor = '#dc5e22';
-const appleIcon = { name: 'apple-touch-icon-180x180.png', size: 180, flat: false };
+const appleIcon = { name: 'apple-touch-icon-180x180.png', size: 180, source: 'logo' } as const;
 const maskableIcons = [
-  { name: 'maskable-icon-192x192.png', size: 192, flat: false },
-  { name: 'maskable-icon-256x256.png', size: 256, flat: false },
-  { name: 'maskable-icon-333x333.png', size: 333, flat: false },
-  { name: 'maskable-icon-512x512.png', size: 512, flat: true },
-];
-const appIcons = [appleIcon, ...maskableIcons];
+  { name: 'maskable-icon-192x192.png', size: 192, source: 'maskable' },
+  { name: 'maskable-icon-256x256.png', size: 256, source: 'maskable' },
+  { name: 'maskable-icon-333x333.png', size: 333, source: 'maskable' },
+  { name: 'maskable-icon-512x512.png', size: 512, source: 'splash' },
+] as const;
+const appIcons = [appleIcon, ...maskableIcons] as const;
 
-async function renderAppIcon(size: number, flat: boolean) {
-  const svg = await readFile(new URL('./app/pwa/app-icon.svg', import.meta.url), 'utf8');
-  const image = Buffer.from(flat ? svg.replace('fill="url(#tile)"', `fill="${splashColor}"`) : svg);
-  const png = await generateMaskableAsset('png', image, size, { padding: 0, outputOptions: { compressionLevel: 9 } });
+async function renderAppIcon(size: number, source: 'logo' | 'maskable' | 'splash') {
+  const logo = await readFile(new URL('./public/favicon.svg', import.meta.url), 'utf8');
+  const maskable = await readFile(new URL('./app/pwa/app-icon.svg', import.meta.url), 'utf8');
+  const svg = {
+    logo: logo.replace(/ rx="[^"]*"/, ''),
+    maskable,
+    splash: maskable.replace('fill="url(#tile)"', `fill="${splashColor}"`),
+  }[source];
+  const png = await generateMaskableAsset('png', Buffer.from(svg), size, {
+    padding: 0,
+    outputOptions: { compressionLevel: 9 },
+  });
   return png.toBuffer();
 }
 
@@ -35,7 +43,7 @@ function appIconsPlugin(): Plugin {
           next();
           return;
         }
-        renderAppIcon(icon.size, icon.flat).then((png) => {
+        renderAppIcon(icon.size, icon.source).then((png) => {
           response.setHeader('Content-Type', 'image/png');
           response.end(png);
         }, next);
@@ -43,7 +51,7 @@ function appIconsPlugin(): Plugin {
     },
     async generateBundle() {
       for (const icon of appIcons) {
-        this.emitFile({ type: 'asset', fileName: icon.name, source: await renderAppIcon(icon.size, icon.flat) });
+        this.emitFile({ type: 'asset', fileName: icon.name, source: await renderAppIcon(icon.size, icon.source) });
       }
     },
     transformIndexHtml() {
