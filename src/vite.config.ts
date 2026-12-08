@@ -6,8 +6,7 @@ import type { Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
-// The full-bleed icons the platforms crop themselves. The Apple icon is the logo without its corners; the maskable
-// icons keep their picture inside the safe zone, and the largest is flat because Android picks it for the splash.
+// The full-bleed icons the platforms crop themselves, derived from the logo (docs/app-icons.md).
 const splashColor = '#dc5e22';
 const appleIcon = { name: 'apple-touch-icon-180x180.png', size: 180, source: 'logo' } as const;
 const maskableIcons = [
@@ -19,13 +18,10 @@ const maskableIcons = [
 const appIcons = [appleIcon, ...maskableIcons] as const;
 
 async function renderAppIcon(size: number, source: 'logo' | 'maskable' | 'splash') {
-  const logo = await readFile(new URL('./public/favicon.svg', import.meta.url), 'utf8');
-  const maskable = await readFile(new URL('./app/pwa/app-icon.svg', import.meta.url), 'utf8');
-  const svg = {
-    logo: logo.replace(/ rx="[^"]*"/, ''),
-    maskable,
-    splash: maskable.replace('fill="url(#tile)"', `fill="${splashColor}"`),
-  }[source];
+  const logo = (await readFile(new URL('./public/favicon.svg', import.meta.url), 'utf8')).replace(/ rx="[^"]*"/, '');
+  const maskable = logo.replace('scale(0.9)', 'scale(0.74)');
+  if (maskable === logo) throw new Error('favicon.svg has no scale(0.9) group');
+  const svg = { logo, maskable, splash: maskable.replace('fill="url(#tile)"', `fill="${splashColor}"`) }[source];
   const png = await generateMaskableAsset('png', Buffer.from(svg), size, {
     padding: 0,
     outputOptions: { compressionLevel: 9 },
