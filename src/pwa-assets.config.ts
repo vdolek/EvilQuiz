@@ -1,6 +1,6 @@
 import { defineConfig, minimal2023Preset } from '@vite-pwa/assets-generator/config';
 
-// The maskable and Apple icons come from `app/pwa/app-icon.svg` (vite.config.ts).
+// The maskable and Apple icons are rendered in vite.config.ts.
 export default defineConfig({
   headLinkOptions: { preset: '2023' },
   preset: {

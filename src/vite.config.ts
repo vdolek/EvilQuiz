@@ -6,13 +6,26 @@ import type { Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
-// The full-bleed icons the platforms crop themselves: the Apple touch icon and the maskable icon.
-const appleIcon = { name: 'apple-touch-icon-180x180.png', size: 180 };
-const appIcons = [appleIcon, { name: 'maskable-icon-512x512.png', size: 512 }];
+// The full-bleed icons the platforms crop themselves, derived from the logo (docs/app-icons.md).
+const splashColor = '#dc5e22';
+const appleIcon = { name: 'apple-touch-icon-180x180.png', size: 180, source: 'logo' } as const;
+const maskableIcons = [
+  { name: 'maskable-icon-192x192.png', size: 192, source: 'maskable' },
+  { name: 'maskable-icon-256x256.png', size: 256, source: 'maskable' },
+  { name: 'maskable-icon-333x333.png', size: 333, source: 'maskable' },
+  { name: 'maskable-icon-512x512.png', size: 512, source: 'splash' },
+] as const;
+const appIcons = [appleIcon, ...maskableIcons] as const;
 
-async function renderAppIcon(size: number) {
-  const image = await readFile(new URL('./app/pwa/app-icon.svg', import.meta.url));
-  const png = await generateMaskableAsset('png', image, size, { padding: 0, outputOptions: { compressionLevel: 9 } });
+async function renderAppIcon(size: number, source: 'logo' | 'maskable' | 'splash') {
+  const logo = (await readFile(new URL('./public/favicon.svg', import.meta.url), 'utf8')).replace(/ rx="[^"]*"/, '');
+  const maskable = logo.replace('scale(0.9)', 'scale(0.74)');
+  if (maskable === logo) throw new Error('favicon.svg has no scale(0.9) group');
+  const svg = { logo, maskable, splash: maskable.replace('fill="url(#tile)"', `fill="${splashColor}"`) }[source];
+  const png = await generateMaskableAsset('png', Buffer.from(svg), size, {
+    padding: 0,
+    outputOptions: { compressionLevel: 9 },
+  });
   return png.toBuffer();
 }
 
@@ -26,7 +39,7 @@ function appIconsPlugin(): Plugin {
           next();
           return;
         }
-        renderAppIcon(icon.size).then((png) => {
+        renderAppIcon(icon.size, icon.source).then((png) => {
           response.setHeader('Content-Type', 'image/png');
           response.end(png);
         }, next);
@@ -34,7 +47,7 @@ function appIconsPlugin(): Plugin {
     },
     async generateBundle() {
       for (const icon of appIcons) {
-        this.emitFile({ type: 'asset', fileName: icon.name, source: await renderAppIcon(icon.size) });
+        this.emitFile({ type: 'asset', fileName: icon.name, source: await renderAppIcon(icon.size, icon.source) });
       }
     },
     transformIndexHtml() {
@@ -58,11 +71,17 @@ export default defineConfig({
         description: 'Procvičování testových otázek',
         lang: 'cs',
         theme_color: '#ffffff',
+        background_color: splashColor,
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          ...maskableIcons.map((icon) => ({
+            src: icon.name,
+            sizes: `${String(icon.size)}x${String(icon.size)}`,
+            type: 'image/png',
+            purpose: 'maskable',
+          })),
         ],
       },
       pwaAssets: { config: true, injectThemeColor: false },
