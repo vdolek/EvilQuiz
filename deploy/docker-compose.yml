@@ -5,8 +5,7 @@ services:
     image: ghcr.io/vdolek/evilquiz:${EVILQUIZ_TAG:-latest}
     restart: unless-stopped
     ports:
-      # Loopback only: the reverse proxy in front terminates TLS, which the service worker needs.
-      - "127.0.0.1:${EVILQUIZ_PORT:-8080}:8080"
+      - "${EVILQUIZ_PORT:-8080}:8080"
     logging:
       driver: json-file
       options:
