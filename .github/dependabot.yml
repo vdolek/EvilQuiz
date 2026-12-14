@@ -6,15 +6,27 @@ updates:
     schedule:
       interval: 'weekly'
       day: 'monday'
+      time: '06:00'
+      timezone: 'Europe/Prague'
     cooldown:
       default-days: 7
+    # A dependency joins the first group it matches; a major update outside the groups gets its own
+    # pull request
     groups:
+      minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
       react:
         patterns:
           - 'react'
           - 'react-dom'
           - '@types/react'
           - '@types/react-dom'
+        update-types:
+          - 'major'
       lint:
         patterns:
           - 'eslint'
@@ -23,12 +35,16 @@ updates:
           - 'typescript-eslint'
           - 'prettier'
           - 'prettier-*'
+        update-types:
+          - 'major'
       test:
         patterns:
           - 'vitest'
           - 'jsdom'
           - '@testing-library/*'
           - '@playwright/test'
+        update-types:
+          - 'major'
 
   # Base images in the Dockerfile
   - package-ecosystem: 'docker'
@@ -36,6 +52,17 @@ updates:
     schedule:
       interval: 'weekly'
       day: 'monday'
+      time: '06:00'
+      timezone: 'Europe/Prague'
+    cooldown:
+      default-days: 7
+    groups:
+      minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
 
   # GitHub Actions used in .github/workflows
   - package-ecosystem: 'github-actions'
@@ -43,3 +70,14 @@ updates:
     schedule:
       interval: 'weekly'
       day: 'monday'
+      time: '06:00'
+      timezone: 'Europe/Prague'
+    cooldown:
+      default-days: 7
+    groups:
+      minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
