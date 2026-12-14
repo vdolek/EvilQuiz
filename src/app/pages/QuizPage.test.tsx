@@ -208,7 +208,11 @@ describe('QuizPage', () => {
 
     expect(await main().findByRole('heading', { level: 1, name: first.text })).toBeInTheDocument();
     expect(main().getByText(/chyby z kola$/)).toBeInTheDocument();
-    fireEvent.keyDown(window, { key: key(first, first.correct) });
+    // The quiz comes from the database, so its key listener may be added after the heading shows.
+    await waitFor(() => {
+      fireEvent.keyDown(window, { key: key(first, first.correct) });
+      expect(main().getByRole('button', { name: /Další otázka/ })).toBeInTheDocument();
+    });
     fireEvent.keyDown(window, { key: 'Enter' });
     expect(await screen.findByText(exhaustedText)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: 'Nový kvíz' }));
