@@ -165,6 +165,7 @@ export const exhaustedText = 'Z vybraných otázek už žádná nezbývá, kvíz
 /** The name of each quiz mode. */
 export const quizModeNames = {
   all: 'Všechny otázky',
+  unanswered: 'Jen nezodpovězené',
   mistakes: 'Jen chyby',
   hard: 'Jen těžké',
   round: 'Chyby z kola',

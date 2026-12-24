@@ -56,7 +56,7 @@ a{color:#2B4FB8}a:hover{color:#213F96}
 </style>
 </head>
 <body>
-<div class="r" style="width:1440px;height:1240px;display:flex;flex-direction:column">
+<div class="r" style="width:1440px;height:1380px;display:flex;flex-direction:column">
   <header class="hdr">
     <div class="hdr-in">
       <a class="brand" href="#"><svg class="logo" width="30" height="30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="eqlogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3C66DA"/><stop offset="1" stop-color="#1F3C93"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#eqlogo)"/><path d="M166 186Q130 128 138 70Q172 116 214 132Z" fill="#fff"/><path d="M346 186Q382 128 374 70Q340 116 298 132Z" fill="#fff"/><path d="M180 226a76 76 0 1 1 112 67c-24 13-36 30-36 54v8" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="420" r="32" fill="#4CC98E"/></svg>EvilQuiz</a>
@@ -85,8 +85,9 @@ a{color:#2B4FB8}a:hover{color:#213F96}
       </fieldset>
       <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
         <legend class="lbl" style="padding:0;margin-bottom:12px">Otázky</legend>
-        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
           <label class="tile on" style="min-height:64px"><input type="radio" name="m" checked><span><span style="display:block;font-weight:600">Všechny otázky</span><span class="muted" style="font-size:14px">419 ve vybraných kategoriích</span></span></label>
+          <label class="tile" style="min-height:64px"><input type="radio" name="m"><span><span style="display:block;font-weight:600">Jen nezodpovězené</span><span class="muted" style="font-size:14px">146 zatím bez odpovědi</span></span></label>
           <label class="tile" style="min-height:64px"><input type="radio" name="m"><span><span style="display:block;font-weight:600">Jen chyby</span><span class="muted" style="font-size:14px">21 s chybnou poslední odpovědí</span></span></label>
           <label class="tile" style="min-height:64px"><input type="radio" name="m"><span><span style="display:block;font-weight:600">Jen těžké</span><span class="muted" style="font-size:14px">7 označených jako těžké</span></span></label>
         </div>

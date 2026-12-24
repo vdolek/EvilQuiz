@@ -158,6 +158,9 @@ export function QuizPage() {
     switch (chosenMode) {
       case 'all':
         return true;
+      case 'unanswered':
+        // A question of this quiz stays until answered right.
+        return results?.has(id) ? !results.get(id) : last?.has(id) === false;
       case 'mistakes':
         return lastRight(id, results) === false;
       case 'hard':
@@ -319,10 +322,11 @@ export function QuizPage() {
       return null;
     }
     const allSelected = selected.length === categories.length;
+    const unanswered = poolOf(selected, 'unanswered').length;
     const mistakes = last === undefined ? 0 : poolOf(selected, 'mistakes').length;
     const hardCount = poolOf(selected, 'hard').length;
     const all = questions.filter((question) => selected.includes(question.category) && included(question.id)).length;
-    const pool = { all, mistakes, hard: hardCount }[mode];
+    const pool = { all, unanswered, mistakes, hard: hardCount }[mode];
     const scored = results?.map((result) => ({ result, score: scoreQuiz(result.steps) }));
     const answeredRight = scored?.reduce((sum, { score }) => sum + score.right, 0) ?? 0;
     const answeredTotal = scored?.reduce((sum, { score }) => sum + score.total, 0) ?? 0;
@@ -395,7 +399,7 @@ export function QuizPage() {
               />
             ))}
           </EqTileGroup>
-          <EqTileGroup label="Otázky" triple>
+          <EqTileGroup label="Otázky">
             <EqTile
               type="radio"
               name="rezim"
@@ -404,6 +408,16 @@ export function QuizPage() {
               checked={mode === 'all'}
               onChange={() => {
                 setMode('all');
+              }}
+            />
+            <EqTile
+              type="radio"
+              name="rezim"
+              label="Jen nezodpovězené"
+              detail={`${String(unanswered)} zatím bez odpovědi`}
+              checked={mode === 'unanswered'}
+              onChange={() => {
+                setMode('unanswered');
               }}
             />
             <EqTile

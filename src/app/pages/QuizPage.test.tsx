@@ -96,6 +96,35 @@ describe('QuizPage', () => {
     expect(screen.queryByRole('button', { name: 'Procvičit chyby z tohoto kola' })).not.toBeInTheDocument();
   });
 
+  it('asks only the unanswered questions and brings a wrong one back until it is right', async () => {
+    const [wrong, right, ...answered] = questions as [Question, Question, ...Question[]];
+    await addAnswers(
+      answered.map((question, index) => ({
+        questionId: question.id,
+        chosen: 0,
+        correct: index % 2 === 0,
+        mode: 'test' as const,
+      })),
+    );
+    renderAt('/kviz');
+
+    fireEvent.click(await screen.findByRole('radio', { name: /Jen nezodpovězené/ }));
+    expect(await screen.findByText('2 zatím bez odpovědi')).toBeInTheDocument();
+    await start();
+
+    expect(main().getByRole('heading', { level: 1, name: wrong.text })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: key(wrong, (wrong.correct + 1) % 4) });
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(main().getByRole('heading', { level: 1, name: right.text })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: key(right, right.correct) });
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(main().getByRole('heading', { level: 1, name: wrong.text })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: key(wrong, wrong.correct) });
+    fireEvent.keyDown(window, { key: 'Enter' });
+
+    expect(await screen.findByText(exhaustedText)).toBeInTheDocument();
+  });
+
   it('asks only the hard questions and marks them with the button or T', async () => {
     const [first, hard] = questions.slice(8, 10) as [Question, Question];
     await markHard(hard.id, true);
