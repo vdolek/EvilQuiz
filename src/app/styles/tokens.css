@@ -1,4 +1,4 @@
-/* The design tokens: the one source of colours, fonts and sizes, taken from docs/design/. */
+/* The design tokens: the one source of colours, fonts and sizes. */
 :root {
   /* Surfaces and text */
   --eq-bg: #f3f5f7;

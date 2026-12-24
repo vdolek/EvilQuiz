@@ -24,7 +24,6 @@ and the code. Everything outside it belongs to the repository as a whole.
 - `src/app/pwa/` the service worker registration.
 - `src/e2e/` the Playwright tests, run against the production build on desktop and mobile.
 - `deploy/nginx/` the server configuration of the image.
-- `docs/design/` the canvas exports of the screens.
 - `docs/visual-proof.md` how a pull request gets its screenshots.
 
 The rules are in `.claude/rules/` and load themselves — always, or when a file in their area is read.
