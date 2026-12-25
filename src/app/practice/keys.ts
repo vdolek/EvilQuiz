@@ -1,7 +1,10 @@
-/** Whether a shortcut key belongs to the focused element: any key in a text field, Enter on a link or button. */
+/**
+ * Whether a shortcut key belongs to the focused element: any key in a text field or while a dialog is open, Enter on a
+ * link or button.
+ */
 export function leftToFocus(event: KeyboardEvent) {
   const target = event.target;
-  if (event.altKey || event.ctrlKey || event.metaKey) {
+  if (event.altKey || event.ctrlKey || event.metaKey || document.querySelector('dialog[open]') !== null) {
     return true;
   }
   if (!(target instanceof HTMLElement)) {

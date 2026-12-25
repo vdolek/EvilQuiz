@@ -1,4 +1,4 @@
-import { useRef, type PointerEvent } from 'react';
+import { useRef, type MouseEvent, type PointerEvent } from 'react';
 import { build } from '@/build';
 import { EqIcon } from '@/components/eq/EqIcon';
 import styles from './AppVersion.module.css';
@@ -17,11 +17,18 @@ function moment(value: string | null) {
   return `${dateFormat.format(at)} ${timeFormat.format(at)}`;
 }
 
+/** Whether the pointer is on the backdrop of the dialog. */
+function isOutside(event: MouseEvent<HTMLDialogElement>) {
+  const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+  return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
+}
+
 /** The version of the app as a small text; a click opens the details of its build. A phone shows it only `onOverview`. */
 export function AppVersion({ onOverview }: { onOverview: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const grip = useRef<HTMLSpanElement>(null);
   const dragStart = useRef<number>(null);
+  const pressedOutside = useRef(false);
 
   function startDrag(event: PointerEvent<HTMLElement>) {
     // Only the sheet of a phone shows the grip and drags.
@@ -62,7 +69,19 @@ export function AppVersion({ onOverview }: { onOverview: boolean }) {
       >
         {build.version}
       </button>
-      <dialog ref={dialog} className={styles.dialog} aria-label="EvilQuiz" closedby="any">
+      <dialog
+        ref={dialog}
+        className={styles.dialog}
+        aria-label="EvilQuiz"
+        onPointerDown={(event) => {
+          pressedOutside.current = isOutside(event);
+        }}
+        onClick={(event) => {
+          if (pressedOutside.current && isOutside(event)) {
+            event.currentTarget.close();
+          }
+        }}
+      >
         <div
           className={styles.header}
           onPointerDown={startDrag}
