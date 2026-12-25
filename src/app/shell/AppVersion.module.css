@@ -12,8 +12,10 @@
   cursor: pointer;
 }
 
+/* Stands right above the tab bar, over the bottom padding of the page. */
 .version.onOverview {
   display: block;
+  margin-bottom: calc(-1 * var(--eq-space-5));
 }
 
 .version:hover {
@@ -110,6 +112,7 @@
     bottom: max(var(--eq-space-2), env(safe-area-inset-bottom));
     display: block;
     min-height: 0;
+    margin-bottom: 0;
     padding: var(--eq-space-1);
     line-height: var(--eq-line-height-snug);
   }
