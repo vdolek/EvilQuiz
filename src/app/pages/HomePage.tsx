@@ -1,17 +1,10 @@
-import { useState } from 'react';
-import { build } from '@/build';
 import { EqActionLink } from '@/components/eq/EqActionLink';
-import { EqButton } from '@/components/eq/EqButton';
 import { EqCategoryTable } from '@/components/eq/EqCategoryTable';
-import { EqDateTime } from '@/components/eq/EqDateTime';
-import { EqDefinitionList } from '@/components/eq/EqDefinitionList';
-import { EqDialog } from '@/components/eq/EqDialog';
 import { EqIcon } from '@/components/eq/EqIcon';
 import { EqLinkButton } from '@/components/eq/EqLinkButton';
 import { EqOverviewLayout } from '@/components/eq/EqOverviewLayout';
 import { EqPageHeader } from '@/components/eq/EqPageHeader';
 import { EqProgressSummary } from '@/components/eq/EqProgressSummary';
-import { EqTextButton } from '@/components/eq/EqTextButton';
 import { EqVisible } from '@/components/eq/EqVisible';
 import { questions, tests } from '@/content/content';
 import { useStats } from '@/data/answers';
@@ -35,7 +28,6 @@ function forms(count: number, one: string, few: string, other: string) {
 
 export function HomePage() {
   const stats = useStats();
-  const [aboutOpen, setAboutOpen] = useState(false);
   const excluded = useExcluded();
   const testQuestions = testCounts(excluded ?? new Set()).reduce((sum, entry) => sum + entry.count, 0);
   if (stats === undefined) {
@@ -152,51 +144,6 @@ export function HomePage() {
         />
       }
       note="Všechna data zůstávají jen v tomto prohlížeči. Aplikace funguje i offline."
-      version={
-        <>
-          <EqTextButton
-            aria-haspopup="dialog"
-            onClick={() => {
-              setAboutOpen(true);
-            }}
-          >
-            Verze {build.version}
-          </EqTextButton>
-          <EqDialog
-            title="O aplikaci"
-            open={aboutOpen}
-            tone="info"
-            onClose={() => {
-              setAboutOpen(false);
-            }}
-            control={
-              <EqDefinitionList
-                items={[
-                  { label: 'Verze', value: build.version },
-                  ...(build.commit === null ? [] : [{ label: 'Commit', value: build.commit.slice(0, 7) }]),
-                  ...(build.committedAt === null
-                    ? []
-                    : [{ label: 'Datum commitu', value: <EqDateTime at={Date.parse(build.committedAt)} /> }]),
-                  ...(build.builtAt === null
-                    ? []
-                    : [{ label: 'Sestaveno', value: <EqDateTime at={Date.parse(build.builtAt)} /> }]),
-                ]}
-              />
-            }
-            actions={
-              <EqButton
-                variant="secondary"
-                size="tall"
-                onClick={() => {
-                  setAboutOpen(false);
-                }}
-              >
-                Zavřít
-              </EqButton>
-            }
-          />
-        </>
-      }
     />
   );
 }

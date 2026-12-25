@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { addAnswers } from '@/data/answers';
@@ -32,13 +32,5 @@ describe('HomePage', () => {
     expect(screen.getByRole('link', { name: /^Opakovat chyby/ })).toHaveTextContent(
       '1 otázka s chybnou poslední odpovědí',
     );
-  });
-
-  it('opens the details of the build from the version', async () => {
-    renderAt('/');
-
-    fireEvent.click(await screen.findByRole('button', { name: 'Verze 0.0.0' }));
-
-    expect(screen.getByRole('dialog', { name: 'O aplikaci' })).toHaveTextContent('0.0.0');
   });
 });

@@ -1,6 +1,7 @@
 import { useState, type MouseEvent } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useMatches, useNavigate } from 'react-router';
 import { EqIcon } from '@/components/eq/EqIcon';
+import { AppVersion } from '@/shell/AppVersion';
 import type { RouteHandle } from '@/shell/routes';
 import styles from './AppLayout.module.css';
 
@@ -72,6 +73,7 @@ export function AppLayout() {
           </Link>
         )}
         <Outlet context={headerSlot ?? undefined} />
+        <AppVersion onOverview={location.pathname === '/'} />
       </main>
       <ScrollRestoration />
     </div>

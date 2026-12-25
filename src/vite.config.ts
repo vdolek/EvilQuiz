@@ -2,7 +2,7 @@ import babel from '@rolldown/plugin-babel';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { generateMaskableAsset } from '@vite-pwa/assets-generator/api';
 import { readFile } from 'node:fs/promises';
-import type { Plugin } from 'vite';
+import type { Plugin, PreviewServer } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 import type { BuildInfo } from './app/build';
@@ -65,12 +65,20 @@ const build: BuildInfo = {
   builtAt: process.env.BUILD_DATE ?? null,
 };
 
-// The web server answers /version with this file.
-function versionFilePlugin(): Plugin {
+// The web server answers /version with the emitted file, the dev and the preview server with the same JSON.
+function versionPlugin(): Plugin {
+  const source = JSON.stringify(build);
+  const serve = ({ middlewares }: Pick<PreviewServer, 'middlewares'>) => {
+    middlewares.use('/version', (_request, response) => {
+      response.setHeader('Content-Type', 'application/json').end(source);
+    });
+  };
   return {
-    name: 'evilquiz-version-file',
+    name: 'evilquiz-version',
+    configureServer: serve,
+    configurePreviewServer: serve,
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify(build) });
+      this.emitFile({ type: 'asset', fileName: 'version.json', source });
     },
   };
 }
@@ -81,7 +89,7 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     appIconsPlugin(),
-    versionFilePlugin(),
+    versionPlugin(),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,

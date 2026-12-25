@@ -1,21 +1,19 @@
 import type { ReactNode } from 'react';
 import styles from './EqOverviewLayout.module.css';
 
-/** The overview: `progress` beside the `actions` card on desktop, the `categories` and a `note` with the `version` below. */
+/** The overview: `progress` beside the `actions` card on desktop, the `categories` and a `note` below. */
 export function EqOverviewLayout({
   header,
   progress,
   actions,
   categories,
   note,
-  version,
 }: {
   header: ReactNode;
   progress: ReactNode;
   actions: ReactNode;
   categories: ReactNode;
   note: string;
-  version: ReactNode;
 }) {
   return (
     <div className={styles.layout}>
@@ -25,10 +23,7 @@ export function EqOverviewLayout({
         {actions}
       </nav>
       <div className={styles.categories}>{categories}</div>
-      <div className={styles.note}>
-        <p>{note}</p>
-        {version}
-      </div>
+      <p className={styles.note}>{note}</p>
     </div>
   );
 }
