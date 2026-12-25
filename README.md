@@ -38,7 +38,8 @@ The service worker exists only in the production build: `pnpm build && pnpm prev
 
 `master` publishes `ghcr.io/vdolek/evilquiz:edge` and `:master-<sha>`; a GitHub Release `vX.Y.Z`
 publishes `:X.Y.Z`, `:X.Y`, `:X` and `:latest`. The image is nginx serving the static build on port
-8080, with `/healthz` for health checks. TLS is terminated in front of it; a service worker needs
+8080, with `/healthz` for health checks and `/version` for the version, the commit and the build date.
+A build from `master` is versioned `<last release>-edge.<commits since>`. TLS is terminated in front of it; a service worker needs
 HTTPS outside `localhost`.
 
 ```

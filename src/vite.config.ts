@@ -2,9 +2,10 @@ import babel from '@rolldown/plugin-babel';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { generateMaskableAsset } from '@vite-pwa/assets-generator/api';
 import { readFile } from 'node:fs/promises';
-import type { Plugin } from 'vite';
+import type { Plugin, PreviewServer } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
+import type { BuildInfo } from './app/build';
 
 // The full-bleed icons the platforms crop themselves, derived from the logo (docs/app-icons.md).
 const splashColor = '#dc5e22';
@@ -56,11 +57,39 @@ function appIconsPlugin(): Plugin {
   };
 }
 
+// The image build passes the values (Dockerfile); a local build has only the default version.
+const build: BuildInfo = {
+  version: process.env.VERSION ?? '0.0.0',
+  commit: process.env.SOURCE_REVISION ?? null,
+  committedAt: process.env.SOURCE_DATE ?? null,
+  builtAt: process.env.BUILD_DATE ?? null,
+};
+
+// The web server answers /version with the emitted file, the dev and the preview server with the same JSON.
+function versionPlugin(): Plugin {
+  const source = JSON.stringify(build);
+  const serve = ({ middlewares }: Pick<PreviewServer, 'middlewares'>) => {
+    middlewares.use('/version', (_request, response) => {
+      response.setHeader('Content-Type', 'application/json').end(source);
+    });
+  };
+  return {
+    name: 'evilquiz-version',
+    configureServer: serve,
+    configurePreviewServer: serve,
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'version.json', source });
+    },
+  };
+}
+
 export default defineConfig({
+  define: { __BUILD__: JSON.stringify(build) },
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     appIconsPlugin(),
+    versionPlugin(),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
@@ -87,6 +116,8 @@ export default defineConfig({
       pwaAssets: { config: true, injectThemeColor: false },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        // Answered by the web server, not by the app.
+        navigateFallbackDenylist: [/^\/version$/],
       },
     }),
   ],

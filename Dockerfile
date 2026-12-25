@@ -9,6 +9,11 @@ RUN npm install --global --no-audit --no-fund "$(node -p 'require("./package.jso
 
 COPY src/ ./
 # CI has already type-checked this commit; the image only bundles it.
+# Below the installed packages, whose cache a new commit keeps.
+ARG VERSION=0.0.0
+ARG SOURCE_REVISION
+ARG SOURCE_DATE
+ARG BUILD_DATE
 RUN pnpm exec vite build
 
 FROM nginxinc/nginx-unprivileged:1.31-alpine AS final

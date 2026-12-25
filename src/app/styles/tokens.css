@@ -8,6 +8,7 @@
   --eq-text-secondary: #3a4550;
   --eq-text-muted: #55606c;
   --eq-text-faint: #8a949e;
+  --eq-text-version: #6f7a85;
   --eq-border: #dde2e8;
   --eq-border-strong: #ced5dd;
   --eq-divider: #eef1f4;
@@ -184,4 +185,7 @@
   --eq-overview-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   --eq-category-columns: minmax(0, 2.2fr) minmax(0, 3fr) 5.625rem 5.625rem;
   --eq-dialog-width: 30rem;
+  --eq-about-width: 25rem;
+  --eq-about-label-width: 7.5rem;
+  --eq-grip-width: 36px;
 }
