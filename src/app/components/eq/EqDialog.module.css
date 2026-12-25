@@ -70,7 +70,8 @@
 }
 
 .exclude,
-.settings {
+.settings,
+.info {
   background: var(--eq-accent-soft);
   color: var(--eq-accent);
 }

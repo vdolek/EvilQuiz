@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { EqIcon } from './EqIcon';
 import styles from './EqDialog.module.css';
 
-const icons = { warning: 'alert', danger: 'trash', exclude: 'ban', settings: 'sliders' } as const;
+const icons = { warning: 'alert', danger: 'trash', exclude: 'ban', settings: 'sliders', info: 'info' } as const;
 
 /**
  * A native modal dialog shown while `open`; Escape calls `onClose`. With `actions` it is a
@@ -22,7 +22,7 @@ export function EqDialog({
   open: boolean;
   onClose: () => void;
   actions?: ReactNode;
-  tone?: 'warning' | 'danger' | 'exclude' | 'settings';
+  tone?: 'warning' | 'danger' | 'exclude' | 'settings' | 'info';
   control?: ReactNode;
   children?: ReactNode;
 }) {
