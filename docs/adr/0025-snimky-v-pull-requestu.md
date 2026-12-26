@@ -16,17 +16,21 @@ Vzhled obrazovek nehlídají testy ([ADR-0023](0023-testy.md)) a návrh není v 
   a pro mobil.
 - Snímky pořizuje skript z produkčního buildu. Selže, když stránka vyhodí chybu.
 - Obrázky nejsou součástí diffu. Leží na osiřelé větvi `docs/images` a tělo pull requestu na ně
-  odkazuje přes konkrétní commit.
+  odkazuje přes větev, ne přes commit.
 - Postup popisuje [docs/visual-proof.md](../visual-proof.md).
 
 ## Zvažované alternativy
 
+- Odkaz na konkrétní commit: platil do 2026-12-26, kdy vlastník zvolil odkaz na větev. Důvod zapsaný
+  není.
 - Obrázky v hlavní větvi nebo nahrané ručně do GitHubu: nikde zapsané nejsou.
 
 ## Důsledky
 
 - Větev `docs/images` jen roste. Ruleset ji chrání před smazáním a přepsáním historie, aby staré
   odkazy platily.
+- Nový push souboru stejného jména vymění obrázek i v těle pull requestu. Původní snímek zůstává jen
+  v historii větve.
 - Snímky pořizuje autor změny. V pull requestu jsou jediným dokladem vzhledu.
 
 ## Zdroje
