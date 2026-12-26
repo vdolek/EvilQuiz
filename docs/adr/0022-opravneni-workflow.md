@@ -12,7 +12,8 @@ Workflow sestavují kód z pull requestů a publikují obraz do veřejného regi
 ## Rozhodnutí
 
 - Výchozí oprávnění workflow je `contents: read`. Zápis do `packages`, `attestations` a `id-token`
-  má jen job, který obraz publikuje. Workflow nasazení nemá oprávnění žádná.
+  má jen job, který obraz publikuje. Workflow nasazení nemá oprávnění žádná, workflow štítků jen
+  `pull-requests: write` ([ADR-0044](0044-stitky-stavu-pull-requestu.md)).
 - Každý checkout má `persist-credentials: false`.
 - Publikovaný obraz dostane atestaci původu sestavení, uloženou na GitHubu.
 - Nasazení spouští token ze secretu, omezený na spouštění akcí
