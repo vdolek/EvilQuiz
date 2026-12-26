@@ -27,10 +27,10 @@ nastavení pro AI zvolil vlastník při založení repozitáře; proč právě t
 ## Důsledky
 
 - Relace ve vzdáleném prostředí může hned pouštět `pnpm verify`.
-- Postup práce drží jen pravidla ([ADR-0033](0033-pokyny-pro-ai.md) až
-  [ADR-0035](0035-ai-a-pull-requesty.md) a
-  [ADR-0041](0041-schvaleni-kresby-a-navazujici-pull-requesty.md)), ne automatizace. Jejich dodržení
-  hlídá revize vlastníka a CI.
+- Postup práce drží jen pravidla ([ADR-0033](0033-pokyny-pro-ai.md),
+  [ADR-0034](0034-zmeny-pokynu-a-otazky.md),
+  [ADR-0041](0041-schvaleni-kresby-a-navazujici-pull-requesty.md)
+  a [ADR-0043](0043-revize-pred-predanim.md)), ne automatizace. Jejich dodržení hlídá revize a CI.
 - Hook potřebuje síť k registru balíčků.
 
 ## Zdroje
