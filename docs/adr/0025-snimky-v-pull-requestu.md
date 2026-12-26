@@ -3,13 +3,12 @@
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
 - **Oblast:** Testování a kvalita
-- **Důvod:** odvozený
+- **Důvod:** potvrzený vlastníkem
 
 ## Kontext
 
 Vzhled obrazovek nehlídají testy ([ADR-0023](0023-testy.md)) a návrh není v repozitáři
-([ADR-0015](0015-design-canvas.md)). Proč snímky, PR #4 neuvádí; odvozeno: revize má vidět výsledek
-v obou variantách.
+([ADR-0015](0015-design-canvas.md)). Revize má vidět výsledek v obou variantách.
 
 ## Rozhodnutí
 
@@ -38,3 +37,4 @@ v obou variantách.
   [.github/scripts/push-pr-images.sh](../../.github/scripts/push-pr-images.sh)
 - [.claude/rules/github.md](../../.claude/rules/github.md)
 - Nastavení repozitáře na GitHubu: ruleset `docs/images`
+- Důvod potvrdil vlastník 2026-12-26, mimo repozitář

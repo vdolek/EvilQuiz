@@ -9,6 +9,8 @@
 
 Po publikaci obrazu čekalo nasazení na další plánovaný běh aktualizací (PR #53). Vlastník chce, aby
 schválením nasazení do produkce bylo samo vydání verze a nasazení po něm už proběhlo automaticky.
+Zkušební prostředí stojí vedle produkce, aby se nové funkce zkoušely odděleně a nezasahovaly do
+produkce, kterou vlastník skutečně používá.
 
 ## Rozhodnutí
 

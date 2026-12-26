@@ -8,7 +8,8 @@ paths:
 - Every screen is first-class on both desktop and mobile. A change to a screen is designed and
   checked in both.
 - A screen is drawn on the design canvas in Claude first, in a desktop (1440 px) and a mobile
-  (390 px) variant. The canvas is binding on values; code follows it, never the other way round.
+  (390 px) variant, and the owner approves the drawing before code. The canvas is binding on
+  values; code follows it, never the other way round. A replaced board is titled `Nahrazeno – …`.
 - No component or styling library. Components are our own `Eq` primitives in
   `src/app/components/eq/`; a screen composes them and adds no styles of its own. A primitive is added
   when a screen needs it. A library only positions floating elements (`@floating-ui/react`);

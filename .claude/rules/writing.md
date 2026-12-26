@@ -5,7 +5,7 @@ pull requests, comments, issues, chat.
 
 - Say it in the fewest words that still hold.
 - Write plain declarative sentences. No metaphors, no aphorisms, no rhetorical structure.
-- State what holds, not why. Give a reason only where the text misleads without it.
+- State what holds, not why. Give a reason only in an ADR or where the text misleads without it.
 - No filler: no recaps, no lead-in sentences, no narrating a diff in words.
 - Report a verification by its result, not its protocol.
 - No tables of evidence, no pasted tool output.

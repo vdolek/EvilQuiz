@@ -3,7 +3,7 @@
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
 - **Oblast:** Frontend a UI
-- **Důvod:** odvozený
+- **Důvod:** potvrzený vlastníkem
 
 ## Kontext
 
@@ -22,9 +22,8 @@ Klávesové zkratky schválil vlastník 2026-11-29.
 
 ## Zvažované alternativy
 
-- Stav filtrů mimo URL: PR #16 volí URL bez zdůvodnění. Odvozeno: adresa jde uložit a tlačítko Zpět
-  vrátí seznam tak, jak byl.
-- Anglické trasy: nikde zapsané nejsou. Odvozeno: adresy jsou součástí českého rozhraní.
+- Stav filtrů mimo URL: adresa s filtry jde uložit a tlačítko Zpět vrátí seznam tak, jak byl.
+- Anglické trasy: adresy jsou součástí českého rozhraní.
 
 ## Důsledky
 
@@ -39,3 +38,4 @@ Klávesové zkratky schválil vlastník 2026-11-29.
 - [src/app/practice/keys.ts](../../src/app/practice/keys.ts)
 - [src/app/pages/QuestionsPage.tsx](../../src/app/pages/QuestionsPage.tsx)
 - Rozhodnutí vlastníka z 2026-11-29, mimo repozitář
+- Důvod potvrdil vlastník 2026-12-26, mimo repozitář

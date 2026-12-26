@@ -3,12 +3,13 @@
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-30
 - **Oblast:** Architektura
-- **Důvod:** odvozený
+- **Důvod:** potvrzený vlastníkem
 
 ## Kontext
 
-Vlastník zadal PWA s offline režimem od prvního commitu (2026-11-29). Proč, zapsáno není. Způsob
-aktualizace dostal dnešní podobu 2026-11-30 (PR #28, PR #34).
+Vlastník zadal PWA s offline režimem od prvního commitu (2026-11-29). Chce aplikaci používat na
+telefonu jako aplikaci: nainstalovanou na plochu a funkční i bez připojení. Způsob aktualizace dostal
+dnešní podobu 2026-11-30 (PR #28, PR #34).
 
 ## Rozhodnutí
 
@@ -45,3 +46,4 @@ aktualizace dostal dnešní podobu 2026-11-30 (PR #28, PR #34).
 - [src/e2e/smoke.spec.ts](../../src/e2e/smoke.spec.ts)
 - [README.md](../../README.md)
 - Zadání vlastníka z 2026-11-29, mimo repozitář
+- Důvod instalace a offline režimu potvrdil vlastník 2026-12-26, mimo repozitář

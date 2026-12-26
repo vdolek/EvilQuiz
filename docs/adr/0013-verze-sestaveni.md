@@ -3,12 +3,12 @@
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-12-25
 - **Oblast:** API a integrace
-- **Důvod:** odvozený
+- **Důvod:** potvrzený vlastníkem
 
 ## Kontext
 
-Z běžící aplikace ani z nasazeného obrazu nešlo poznat, ze kterého commitu pochází. Proč se to začalo
-řešit, PR #57 neuvádí; odvozeno: aby šlo ověřit, co je nasazené a co má uživatel v prohlížeči.
+Z běžící aplikace ani z nasazeného obrazu nešlo poznat, ze kterého commitu pochází. Vlastník chce mít
+možnost ověřit, co je nasazené a co má uživatel v prohlížeči.
 
 ## Rozhodnutí
 
@@ -42,3 +42,4 @@ Z běžící aplikace ani z nasazeného obrazu nešlo poznat, ze kterého commit
 - [src/app/shell/AppVersion.tsx](../../src/app/shell/AppVersion.tsx)
 - [src/e2e/smoke.spec.ts](../../src/e2e/smoke.spec.ts)
 - [README.md](../../README.md)
+- Důvod potvrdil vlastník 2026-12-26, mimo repozitář

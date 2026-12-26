@@ -23,8 +23,7 @@ test připravit.
 ## Zvažované alternativy
 
 - Hvězdičky u otázek a export a import dat: vlastník je 2026-11-29 odmítl. Důvod zapsaný není.
-- Rozhraní ve více jazycích: vlastník rozhodl, že bude jen česky. Důvod zapsaný není; odvozeno:
-  český je i celý obsah.
+- Rozhraní ve více jazycích: vlastník rozhodl, že bude jen česky, protože český je i celý obsah.
 
 ## Důsledky
 
@@ -40,3 +39,4 @@ test připravit.
 - [.claude/rules/writing.md](../../.claude/rules/writing.md): texty rozhraní česky, bez i18n
 - [docs/sources/](../sources/)
 - Zadání vlastníka z 2026-11-29, mimo repozitář
+- Důvod jediného jazyka potvrdil vlastník 2026-12-26, mimo repozitář

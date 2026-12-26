@@ -3,7 +3,7 @@
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-30
 - **Oblast:** Produkt a rozsah
-- **Důvod:** odvozený
+- **Důvod:** potvrzený vlastníkem
 
 ## Kontext
 
@@ -27,7 +27,7 @@ nepostoupí nikdo s úspěšností pod 80 %.
   a dotaz jen při nezodpovězených otázkách.
 - Tlačítka „Předchozí“ a „Další“ nad otázkou: vlastník je 2026-11-30 odmítl, zůstávají pod odpověďmi
   ([ADR-0017](0017-stabilni-rozlozeni.md)).
-- Jiná pravidla než z metodiky: nikde zapsaná nejsou. Odvozeno: cvičný test má skutečný test napodobit.
+- Jiná pravidla než z metodiky: cvičný test má skutečný test napodobit.
 
 ## Důsledky
 
@@ -44,3 +44,4 @@ nepostoupí nikdo s úspěšností pod 80 %.
 - [src/app/practice/practice.ts](../../src/app/practice/practice.ts): `drawTest`, `passShare`,
   `testMinutes`, `testCounts`, `scoreTest`
 - Rozhodnutí vlastníka z 2026-11-29 a 2026-11-30, mimo repozitář
+- Důvod potvrdil vlastník 2026-12-26, mimo repozitář

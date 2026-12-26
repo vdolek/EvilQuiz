@@ -3,7 +3,7 @@
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
 - **Oblast:** Produkt a rozsah
-- **Důvod:** odvozený
+- **Důvod:** potvrzený vlastníkem
 
 ## Kontext
 
@@ -19,8 +19,8 @@ ve funkci, jiné jsou chybné nebo sporné. Při psaní komentářů se to ukáz
 
 ## Zvažované alternativy
 
-- Opravit správnou odpověď podle dnešního stavu: vlastník to 2026-11-29 odmítl. Důvod zapsaný není;
-  odvozeno: aplikace má zdroj reprodukovat věrně a posouzení nechat na uživateli.
+- Opravit správnou odpověď podle dnešního stavu: vlastník to 2026-11-29 odmítl. Aplikace má zdroj
+  reprodukovat věrně a posouzení nechat na uživateli.
 
 ## Důsledky
 
@@ -32,3 +32,4 @@ ve funkci, jiné jsou chybné nebo sporné. Při psaní komentářů se to ukáz
 
 - PR #14 (`db4b5b7`), PR #16 (`eaf2c82`)
 - [src/app/content/content.ts](../../src/app/content/content.ts): `Question.correct`, `QuestionComment.warning`
+- Důvod potvrdil vlastník 2026-12-26, mimo repozitář

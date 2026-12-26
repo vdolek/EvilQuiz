@@ -3,12 +3,12 @@
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
 - **Oblast:** Práce s AI
-- **Důvod:** odvozený
+- **Důvod:** potvrzený vlastníkem
 
 ## Kontext
 
 AI pracuje podle pokynů, které sama dokáže upravit, a zadání doplňuje vlastním úsudkem. Pravidla
-tomu dávají meze; proč, zapsáno není. Odvozeno: pokyny mají vyjadřovat vůli vlastníka, ne stav kódu.
+tomu dávají meze: pokyny mají vyjadřovat vůli vlastníka, ne stav kódu.
 
 ## Rozhodnutí
 
@@ -21,7 +21,8 @@ tomu dávají meze; proč, zapsáno není. Odvozeno: pokyny mají vyjadřovat v�
 
 ## Zvažované alternativy
 
-- AI upravuje pokyny sama podle toho, co při práci zjistí: pravidlo to vylučuje. Důvod zapsaný není.
+- AI upravuje pokyny sama podle toho, co při práci zjistí: pokyny by pak popisovaly stav kódu, ne
+  vůli vlastníka.
 
 ## Důsledky
 
@@ -35,3 +36,4 @@ tomu dávají meze; proč, zapsáno není. Odvozeno: pokyny mají vyjadřovat v�
 - [.claude/rules/instructions.md](../../.claude/rules/instructions.md)
 - [.claude/rules/code.md](../../.claude/rules/code.md)
 - PR #9 (`c6f24c5`), PR #13 (`ffcd40f`), PR #16 (`eaf2c82`), PR #17 (`ba816d3`)
+- Důvod potvrdil vlastník 2026-12-26, mimo repozitář

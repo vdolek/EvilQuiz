@@ -28,8 +28,8 @@ smyšlenek, opřené o spolehlivé a ověřené zdroje, nejlépe o předpis nebo
 
 ## Důsledky
 
-- Správnost komentářů stojí na dvojí kontrole AI a na schváleném vzorku. Že by celou sadu přečetl
-  člověk, zapsáno není.
+- Správnost komentářů stojí na dvojí kontrole AI. Člověk četl jen vzorek, který byl v pořádku; celou
+  sadu nečetl.
 - 15 komentářů se opírá o zdroj slabší než předpis (PR #14).
 - Odkazy stárnou. Kontrola 299 stránek našla jednu chybnou adresu (PR #25); pravidelná kontrola
   určená není.
@@ -41,3 +41,4 @@ smyšlenek, opřené o spolehlivé a ověřené zdroje, nejlépe o předpis nebo
 - [src/app/content/content.ts](../../src/app/content/content.ts): `QuestionComment`
 - [src/app/content/content.test.ts](../../src/app/content/content.test.ts)
 - Zadání vlastníka z 2026-11-29, mimo repozitář
+- Rozsah lidské kontroly potvrdil vlastník 2026-12-26, mimo repozitář

@@ -3,7 +3,7 @@
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
 - **Oblast:** Testování a kvalita
-- **Důvod:** odvozený
+- **Důvod:** potvrzený vlastníkem
 
 ## Kontext
 
@@ -20,9 +20,8 @@ Pravidla pro kód stála jen v pokynech pro AI. Část z nich umí zkontrolovat 
 
 ## Zvažované alternativy
 
-- Pravidla jen jako text v pokynech: stav před PR #9. Důvod přesunu PR neuvádí; odvozeno: pravidlo,
-  které hlídá stroj, nejde přehlédnout a nezabírá místo v pokynech
-  ([ADR-0033](0033-pokyny-pro-ai.md)).
+- Pravidla jen jako text v pokynech: stav před PR #9. Pravidlo, které hlídá stroj, nejde přehlédnout
+  a nezabírá místo v pokynech ([ADR-0033](0033-pokyny-pro-ai.md)).
 - Výjimka komentářem v kódu: konfigurace ji dělá neúčinnou.
 
 ## Důsledky
@@ -37,3 +36,4 @@ Pravidla pro kód stála jen v pokynech pro AI. Část z nich umí zkontrolovat 
 - [src/eslint.config.ts](../../src/eslint.config.ts), [src/tsconfig.base.json](../../src/tsconfig.base.json)
 - [.claude/rules/code.md](../../.claude/rules/code.md)
 - [src/package.json](../../src/package.json): `lint`, `format:check`
+- Důvod potvrdil vlastník 2026-12-26, mimo repozitář

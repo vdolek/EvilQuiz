@@ -1,15 +1,15 @@
-# ADR-0032: Z prohlížeče nic neodchází, aplikace proto nemá žádnou telemetrii
+# ADR-0032: Aplikace záměrně nemá žádnou telemetrii a z prohlížeče nic neodchází
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
 - **Oblast:** Telemetrie
-- **Důvod:** odvozený
+- **Důvod:** potvrzený vlastníkem
 
 ## Kontext
 
 Pravidlo datové vrstvy říká, že nic neopouští prohlížeč. Aplikace nemá backend, který by data přijal
-([ADR-0006](0006-spa-bez-backendu.md)). Výslovné rozhodnutí o telemetrii nikde zapsané není; tento
-záznam popisuje, co z pravidla plyne.
+([ADR-0006](0006-spa-bez-backendu.md)). Telemetrie chybí záměrně: aplikace je zatím jednorázová
+a čistě frontendová.
 
 ## Rozhodnutí
 
@@ -19,8 +19,8 @@ záznam popisuje, co z pravidla plyne.
 
 ## Zvažované alternativy
 
-- Analytika nebo hlášení chyb z prohlížeče: v historii repozitáře se neobjevují. Zda je vlastník
-  odmítl, nebo se o nich jen nerozhodovalo, zapsáno není.
+- Analytika nebo hlášení chyb z prohlížeče: vlastník je zatím záměrně nezavádí. V historii
+  repozitáře se neobjevují.
 
 ## Důsledky
 
@@ -32,7 +32,9 @@ záznam popisuje, co z pravidla plyne.
 
 ## Zdroje
 
+- PR #1 (`8b8cdbc`)
 - [.claude/rules/data.md](../../.claude/rules/data.md)
 - [deploy/nginx/security-headers.inc](../../deploy/nginx/security-headers.inc),
   [deploy/nginx/default.conf](../../deploy/nginx/default.conf)
 - [deploy/docker-compose.yml](../../deploy/docker-compose.yml)
+- Důvod potvrdil vlastník 2026-12-26, mimo repozitář

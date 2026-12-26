@@ -3,13 +3,12 @@
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-12-14
 - **Oblast:** CI, verze a závislosti
-- **Důvod:** odvozený
+- **Důvod:** potvrzený vlastníkem
 
 ## Kontext
 
 Dependabot běží od založení repozitáře. Do 2026-12-14 otevíral drobné aktualizace po jednotlivých
-balíčcích nebo malých skupinách. Proč se to změnilo, PR #49 neuvádí; odvozeno: méně pull requestů ke
-schválení.
+balíčcích nebo malých skupinách. PR #49 je spojil, aby bylo méně pull requestů ke schválení.
 
 ## Rozhodnutí
 
@@ -27,7 +26,7 @@ schválení.
 
 - Pull request na každou aktualizaci: stav před PR #49.
 - Připnutí na SHA nebo digest: PR #8 nechává značky verzí a vlastník to tak chce. Důvod zapsaný není.
-- Automatické slučování aktualizací: zavedené není.
+- Automatické slučování aktualizací: vlastník ho 2026-12-14 odložil. Zamítnuté není, zavedené také ne.
 
 ## Důsledky
 
@@ -41,4 +40,5 @@ schválení.
 - PR #8 (`d273605`), PR #49 (`7a87b2b`)
 - [.claude/rules/code.md](../../.claude/rules/code.md)
 - [Dockerfile](../../Dockerfile), [.github/workflows/](../../.github/workflows/)
-- Rozhodnutí vlastníka z 2026-11-29, mimo repozitář
+- Rozhodnutí vlastníka z 2026-11-29 a 2026-12-14, mimo repozitář
+- Důvod potvrdil vlastník 2026-12-26, mimo repozitář

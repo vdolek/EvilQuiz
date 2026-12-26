@@ -3,7 +3,7 @@
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
 - **Oblast:** Bezpečnost a přihlášení
-- **Důvod:** odvozený
+- **Důvod:** potvrzený vlastníkem
 
 ## Kontext
 
@@ -17,8 +17,7 @@ Aplikace nemá backend ([ADR-0006](0006-spa-bez-backendu.md)) a mimo prohlíže�
 
 ## Zvažované alternativy
 
-- Přihlášení: v historii repozitáře se neobjevuje a důvod zapsaný není. Odvozeno: na serveru není co
-  chránit.
+- Přihlášení: v historii repozitáře se neobjevuje. Na serveru není co chránit.
 
 ## Důsledky
 
@@ -28,5 +27,7 @@ Aplikace nemá backend ([ADR-0006](0006-spa-bez-backendu.md)) a mimo prohlíže�
 
 ## Zdroje
 
+- PR #1 (`8b8cdbc`)
 - [CLAUDE.md](../../CLAUDE.md), [README.md](../../README.md)
 - [.claude/rules/data.md](../../.claude/rules/data.md)
+- Důvod potvrdil vlastník 2026-12-26, mimo repozitář

@@ -3,7 +3,7 @@
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
 - **Oblast:** Architektura
-- **Důvod:** odvozený
+- **Důvod:** potvrzený vlastníkem
 
 ## Kontext
 
@@ -21,8 +21,8 @@ aplikaci bez serverové části.
 
 ## Zvažované alternativy
 
-- Backend s účty a synchronizací: v historii repozitáře se neobjevuje. Důvod volby zapsaný není;
-  odvozeno: pro jednoho uživatele a neměnný obsah server nic nepřináší a jeho provoz něco stojí.
+- Backend s účty a synchronizací: v historii repozitáře se neobjevuje. Pro jednoho uživatele
+  a neměnný obsah server nic nepřináší a jeho provoz něco stojí.
 
 ## Důsledky
 
@@ -37,3 +37,4 @@ aplikaci bez serverové části.
 - [CLAUDE.md](../../CLAUDE.md), [README.md](../../README.md)
 - [.claude/rules/data.md](../../.claude/rules/data.md)
 - Zadání vlastníka z 2026-11-29, mimo repozitář
+- Důvod potvrdil vlastník 2026-12-26, mimo repozitář

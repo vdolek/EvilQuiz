@@ -3,12 +3,13 @@
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
 - **Oblast:** Práce s AI
-- **Důvod:** odvozený
+- **Důvod:** potvrzený vlastníkem
 
 ## Kontext
 
 Kód, dokumentaci i pull requesty v repozitáři píše AI (Claude Code) podle zadání vlastníka. Pokyny
-se načítají do každé relace. Důvod jejich uspořádání a limitů zapsaný není.
+se načítají do každé relace. Krátké pokyny se do ní vejdou celé a snáz se drží v souladu s kódem. Proč
+jsou limity právě 80 a 160 řádků, zapsáno není.
 
 ## Rozhodnutí
 
@@ -24,8 +25,7 @@ se načítají do každé relace. Důvod jejich uspořádání a limitů zapsan�
 
 ## Zvažované alternativy
 
-- Jeden dlouhý soubor nebo pravidla s odůvodněním: pravidla je vylučují. Důvod zapsaný není;
-  odvozeno: krátké pokyny se do relace vejdou celé a snáz se drží v souladu s kódem.
+- Jeden dlouhý soubor nebo pravidla s odůvodněním: pravidla je vylučují, aby pokyny zůstaly krátké.
 
 ## Důsledky
 
@@ -42,3 +42,4 @@ se načítají do každé relace. Důvod jejich uspořádání a limitů zapsan�
 - [.claude/instruction-limits.json](../../.claude/instruction-limits.json)
 - [.github/scripts/check-instruction-limits.ts](../../.github/scripts/check-instruction-limits.ts)
 - [.github/workflows/CI.yml](../../.github/workflows/CI.yml)
+- Důvod potvrdil vlastník 2026-12-26, mimo repozitář

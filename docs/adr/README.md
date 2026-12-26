@@ -5,6 +5,8 @@ Významná rozhodnutí o této aplikaci, která dnes platí. Jeden soubor na roz
 
 ## Jak záznam vzniká
 
+- Významné je rozhodnutí, které určuje tvar aplikace nebo způsob práce a jehož změna by se dotkla víc
+  než jednoho souboru.
 - Nové nebo změněné významné rozhodnutí dostane ADR ve stejném pull requestu jako změna sama
   ([ADR-0040](0040-zaznamy-o-rozhodnutich.md)).
 - Nový záznam dostane další volné číslo a soubor `NNNN-kratky-nazev.md`. Čísla se nemění
@@ -17,8 +19,7 @@ Významná rozhodnutí o této aplikaci, která dnes platí. Jeden soubor na roz
 
 ## Pole záznamu
 
-- **Datum rozhodnutí** je den, kdy rozhodnutí dostalo dnešní podobu: den sloučení pull requestu, nebo
-  den, kdy rozhodl vlastník.
+- **Datum rozhodnutí** je den, kdy rozhodnutí v dnešní podobě vstoupilo do větve `master`.
 - **Oblast** je jedna z oblastí rejstříku.
 - **Důvod** říká, odkud je důvod rozhodnutí:
   - `doložený`: je zapsaný v repozitáři, v commitu nebo v pull requestu, na který záznam odkazuje;
@@ -113,8 +114,8 @@ Významná rozhodnutí o této aplikaci, která dnes platí. Jeden soubor na roz
 
 ### Telemetrie
 
-- [ADR-0032](0032-nic-neopousti-prohlizec.md): Z prohlížeče nic neodchází, aplikace proto nemá žádnou
-  telemetrii
+- [ADR-0032](0032-nic-neopousti-prohlizec.md): Aplikace záměrně nemá žádnou telemetrii a z prohlížeče
+  nic neodchází
 
 ### Práce s AI
 
@@ -128,6 +129,8 @@ Významná rozhodnutí o této aplikaci, která dnes platí. Jeden soubor na roz
   připraví vzdálené prostředí
 - [ADR-0037](0037-komentare-od-ai.md): Studijní komentáře píše AI a každý ověřuje druhý, nezávislý
   agent proti zdrojům
+- [ADR-0041](0041-schvaleni-kresby-a-navazujici-pull-requesty.md): Kresbu obrazovky schvaluje vlastník
+  před kódem a větší práce jde navazujícími pull requesty
 
 ### Dokumentace a pravidla repozitáře
 

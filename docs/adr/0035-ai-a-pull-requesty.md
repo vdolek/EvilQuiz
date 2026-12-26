@@ -3,12 +3,12 @@
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
 - **Oblast:** Práce s AI
-- **Důvod:** odvozený
+- **Důvod:** potvrzený vlastníkem
 
 ## Kontext
 
-Změny v repozitáři píše AI. Repozitář má jednoho vlastníka kódu. Proč je postup nastavený právě
-takto, zapsáno není; odvozeno: každou změnu má před sloučením vidět a schválit člověk.
+Změny v repozitáři píše AI. Repozitář má jednoho vlastníka kódu. Každou změnu má před sloučením vidět
+a schválit člověk.
 
 ## Rozhodnutí
 
@@ -28,13 +28,14 @@ takto, zapsáno není; odvozeno: každou změnu má před sloučením vidět a s
 ## Zvažované alternativy
 
 - Přímé commity do `master` nebo sloučení po zeleném CI bez vlastníka: pravidla i ruleset to vylučují.
-  Důvod zapsaný není.
+  Změnu by před sloučením neviděl člověk.
 
 ## Důsledky
 
 - Každá změna čeká na vlastníka.
 - Popis pull requestu je i zprávou commitu v `master`, takže nese zdůvodnění změny.
-- Větší práce se dělí do navazujících pull requestů (například PR #13 až #18).
+- Větší práce se dělí do navazujících pull requestů
+  ([ADR-0041](0041-schvaleni-kresby-a-navazujici-pull-requesty.md)).
 
 ## Zdroje
 
@@ -43,3 +44,4 @@ takto, zapsáno není; odvozeno: každou změnu má před sloučením vidět a s
 - [CODEOWNERS](../../CODEOWNERS)
 - PR #1 (`8b8cdbc`)
 - Nastavení repozitáře na GitHubu: ruleset `master`
+- Důvod potvrdil vlastník 2026-12-26, mimo repozitář
