@@ -36,7 +36,7 @@ kontrolami jako pull request.
 
 - [.github/workflows/CI.yml](../../.github/workflows/CI.yml),
   [.github/workflows/Docker.yml](../../.github/workflows/Docker.yml)
-- [Dockerfile](../../Dockerfile), [CODEOWNERS](../../CODEOWNERS)
+- [Dockerfile](../../Dockerfile), [CODEOWNERS](../../.github/CODEOWNERS)
 - [.claude/rules/github.md](../../.claude/rules/github.md)
 - [src/package.json](../../src/package.json): `verify`
 - PR #1 (`8b8cdbc`)

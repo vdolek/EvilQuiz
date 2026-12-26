@@ -41,7 +41,7 @@ a schválit člověk.
 
 - [.claude/rules/github.md](../../.claude/rules/github.md)
 - [.github/pull_request_template.md](../../.github/pull_request_template.md)
-- [CODEOWNERS](../../CODEOWNERS)
+- [CODEOWNERS](../../.github/CODEOWNERS)
 - PR #1 (`8b8cdbc`)
 - Nastavení repozitáře na GitHubu: ruleset `master`
 - Důvod potvrdil vlastník 2026-12-26, mimo repozitář
