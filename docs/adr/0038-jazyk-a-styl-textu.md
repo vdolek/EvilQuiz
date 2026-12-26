@@ -1,6 +1,6 @@
 # ADR-0038: Texty v repozitáři a na GitHubu jsou anglicky, rozhraní česky; píše se stručně
 
-- **Stav:** Platí
+- **Stav:** Nahrazeno [ADR-0042](0042-jazyk-textu.md)
 - **Datum rozhodnutí:** 2026-11-29
 - **Oblast:** Dokumentace a pravidla repozitáře
 - **Důvod:** odvozený

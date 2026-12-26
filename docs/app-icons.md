@@ -1,27 +1,27 @@
-# App icons
+# Ikony aplikace
 
-## Source
+## Zdroj
 
-`src/public/favicon.svg` is the logo and the only source. The favicon, the logo in the app and every PWA and Apple
-icon come from it; `src/vite.config.ts` and `src/pwa-assets.config.ts` render them at build time.
+`src/public/favicon.svg` je logo a jediný zdroj. Vzniká z něj favicon, logo v aplikaci i všechny ikony
+pro PWA a Apple; při sestavení je vykreslují `src/vite.config.ts` a `src/pwa-assets.config.ts`.
 
-## Look
+## Vzhled
 
-- A 512 × 512 tile with a diagonal gradient from `#f7833a` (top left) to `#c23a0a` (bottom right).
-- The maskable 512 px icon and the manifest's `background_color` are `#dc5e22`.
-- A white picture with round caps and joins: the question mark with horns, its dot green `#4cc98e`.
-- Corner radius 113 (22 %) in the logo and favicon. The Apple and maskable icons are full-bleed;
-  the platform rounds them.
-- The picture's box fills about 72 % of the tile in the logo, favicon, Apple and any-purpose icons,
-  and about 60 % in the maskable icons.
+- Dlaždice 512 × 512 s úhlopříčným přechodem z `#f7833a` (vlevo nahoře) do `#c23a0a` (vpravo dole).
+- Maskovatelná ikona 512 px a `background_color` v manifestu mají barvu `#dc5e22`.
+- Bílá kresba s oblými konci a spoji: otazník s rohy, jeho tečka je zelená `#4cc98e`.
+- Poloměr rohů je 113 (22 %) v logu a ve faviconu. Ikona pro Apple a maskovatelné ikony sahají až
+  k okraji; zaobluje je platforma.
+- Kresba zabírá asi 72 % dlaždice v logu, ve faviconu, v ikoně pro Apple a v ikonách s účelem `any`,
+  v maskovatelných ikonách asi 60 %.
 
-## Decisions
+## Rozhodnutí
 
-- **Smaller picture in maskable icons.** An Android launcher crops a maskable icon to its own shape
-  and keeps only the circle of 80 % diameter; a larger picture gets cut.
-- **Flat 512 px maskable icon.** Android draws the PWA splash screen from a maskable icon without
-  the mask, on `background_color`. Chrome picks the splash icon by an ideal size of 128 dp and the
-  launcher icon by 83 dp, taking the smallest icon at least that large. The maskable icons up to
-  333 px therefore keep the gradient for the launcher, and the 512 px one is flat in
-  `background_color`, so the splash shows the picture without a square. Below about 2.6× pixel
-  density the splash gets a gradient icon and its square edge shows faintly.
+- **Menší kresba v maskovatelných ikonách.** Launcher Androidu ořízne maskovatelnou ikonu do vlastního
+  tvaru a zachová jen kruh o průměru 80 %; větší kresba by se ořízla.
+- **Jednobarevná maskovatelná ikona 512 px.** Android kreslí úvodní obrazovku PWA z maskovatelné ikony
+  bez masky, na `background_color`. Chrome vybírá ikonu pro úvodní obrazovku podle ideální velikosti
+  128 dp a pro launcher podle 83 dp a vezme nejmenší ikonu, která je aspoň tak velká. Maskovatelné
+  ikony do 333 px si proto nechávají přechod pro launcher a ta s 512 px je jednobarevná v barvě
+  `background_color`, takže úvodní obrazovka ukáže kresbu bez čtverce. Při hustotě pixelů pod asi 2,6×
+  dostane úvodní obrazovka ikonu s přechodem a okraj čtverce je slabě vidět.

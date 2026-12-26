@@ -17,7 +17,7 @@ navazoval na předchozí. Vlastník 2026-12-26 zadal zapsat postup do pravidel.
 
 - Kresbu obrazovky na canvasu schvaluje vlastník dřív, než podle ní vznikne kód.
 - Práce, která stojí na dosud nesloučeném pull requestu, jde novým pull requestem založeným na jeho
-  větvi. Každý pull request má dál jedno téma ([ADR-0035](0035-ai-a-pull-requesty.md)).
+  větvi. Každý pull request má dál jedno téma ([ADR-0043](0043-revize-pred-predanim.md)).
 - Pravidla jsou v [.claude/rules/ui.md](../../.claude/rules/ui.md)
   a v [.claude/rules/github.md](../../.claude/rules/github.md).
 
@@ -26,7 +26,7 @@ navazoval na předchozí. Vlastník 2026-12-26 zadal zapsat postup do pravidel.
 - Kód podle neschválené kresby: nikde zapsané není. Odvozeno: canvas je závazný v hodnotách, takže
   o podobě obrazovky má vlastník rozhodnout dřív, než podle ní vznikne kód.
 - Jeden pull request na celou větší práci: vylučuje ho pravidlo jednoho tématu
-  ([ADR-0035](0035-ai-a-pull-requesty.md)).
+  ([ADR-0043](0043-revize-pred-predanim.md)).
 - Čekat s další částí na sloučení předchozí: nikde zapsané není. Odvozeno: práce nemá stát na revizi
   a každá část se má dát revidovat zvlášť.
 

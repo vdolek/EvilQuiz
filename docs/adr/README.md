@@ -124,19 +124,23 @@ Významná rozhodnutí o této aplikaci, která dnes platí. Jeden soubor na roz
 - [ADR-0034](0034-zmeny-pokynu-a-otazky.md): Pokyny pro AI mění jen vlastník a nejasnost je otázka
   položená před prací
 - [ADR-0035](0035-ai-a-pull-requesty.md): AI pracuje přes pull requesty; reviduje, schvaluje a slučuje
-  jen vlastník
+  jen vlastník (nahrazeno ADR-0043)
 - [ADR-0036](0036-hook-a-nastroje-pro-ai.md): Repozitář nese pro AI jen pravidla a jeden hook, který
   připraví vzdálené prostředí
 - [ADR-0037](0037-komentare-od-ai.md): Studijní komentáře píše AI a každý ověřuje druhý, nezávislý
   agent proti zdrojům
 - [ADR-0041](0041-schvaleni-kresby-a-navazujici-pull-requesty.md): Kresbu obrazovky schvaluje vlastník
   před kódem a větší práce jde navazujícími pull requesty
+- [ADR-0043](0043-revize-pred-predanim.md): AI pracuje přes pull requesty a před předáním je zreviduje;
+  schvaluje a slučuje jen vlastník
 
 ### Dokumentace a pravidla repozitáře
 
 - [ADR-0038](0038-jazyk-a-styl-textu.md): Texty v repozitáři a na GitHubu jsou anglicky, rozhraní
-  česky; píše se stručně
+  česky; píše se stručně (nahrazeno ADR-0042)
 - [ADR-0039](0039-verejny-repozitar-a-licence.md): Repozitář je veřejný, software proprietární a do
   repozitáře nepatří osobní údaje ani tajné hodnoty
 - [ADR-0040](0040-zaznamy-o-rozhodnutich.md): Významná rozhodnutí se zapisují jako ADR, česky a ve
   stejném pull requestu jako změna
+- [ADR-0042](0042-jazyk-textu.md): Dokumentace a rozhraní jsou česky, kód a historie gitu
+  anglicky, texty na GitHubu v obou jazycích

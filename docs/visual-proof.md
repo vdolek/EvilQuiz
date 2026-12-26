@@ -1,25 +1,27 @@
-# Visual proof
+# Snímky v pull requestu
 
-A pull request that changes a screen carries screenshots of every changed screen, each at the
-desktop size (1440×900) and the mobile size (390×844). The images never enter the diff: they live on
-the `docs/images` orphan branch under `pull-request/<number>/`.
+Pull request, který mění obrazovku, nese snímky každé změněné obrazovky ve velikosti pro desktop
+(1440×900) a pro mobil (390×844). Obrázky nejsou součástí diffu: leží na osiřelé větvi `docs/images`
+v adresáři `pull-request/<číslo>/`.
 
-1. From `src/`, build and serve the production build: `pnpm build`, then `pnpm preview` in the
-   background.
-2. Take the screenshots, one `<name>=<path>` per screen:
-
-   ```
-   pnpm screenshots /tmp/shots/<branch> home=/ not-found=/neexistuje
-   ```
-
-   A non-zero exit means a page threw; the screen is fixed before anything is pushed.
-   `EVILQUIZ_URL` points the script at another server.
-3. Open the pull request, its body without images.
-4. From the repository root, push the images and print the Screenshots block:
+1. V `src/` sestav a spusť produkční build: `pnpm build`, potom `pnpm preview` na pozadí.
+2. Pořiď snímky, jedno `<název>=<cesta>` na obrazovku:
 
    ```
-   .github/scripts/push-pr-images.sh <number> /tmp/shots/<branch>
+   pnpm screenshots /tmp/shots/<větev> home=/ not-found=/neexistuje
    ```
 
-5. Paste the printed lines verbatim under `## Screenshots`, nothing else in that section. Every URL
-   answers 200 and every line renders as an image; otherwise the body is written again.
+   Nenulový návratový kód znamená, že stránka vyhodila chybu; obrazovka se opraví dřív, než se cokoli
+   pushne. `EVILQUIZ_URL` nasměruje skript na jiný server.
+3. Otevři pull request, v těle zatím bez obrázků.
+4. Z kořene repozitáře pushni obrázky a vypiš blok pro oddíl Screenshots:
+
+   ```
+   .github/scripts/push-pr-images.sh <číslo> /tmp/shots/<větev>
+   ```
+
+   Odkazy míří na větev `docs/images`, ne na commit. Nový push souboru stejného jména tak obrázek
+   v těle vymění.
+5. Vypsané řádky vlož beze změny pod `## Screenshots` v anglické části těla, nic dalšího v tom oddílu
+   není. V české části se obrázky neopakují. Každá adresa vrací 200 a každý řádek se vykreslí jako
+   obrázek; jinak se tělo napíše znovu.

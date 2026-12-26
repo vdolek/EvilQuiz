@@ -1,6 +1,6 @@
 # ADR-0035: AI pracuje přes pull requesty; reviduje, schvaluje a slučuje jen vlastník
 
-- **Stav:** Platí
+- **Stav:** Nahrazeno [ADR-0043](0043-revize-pred-predanim.md)
 - **Datum rozhodnutí:** 2026-11-29
 - **Oblast:** Práce s AI
 - **Důvod:** potvrzený vlastníkem
