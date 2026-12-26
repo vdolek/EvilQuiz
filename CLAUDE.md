@@ -25,8 +25,10 @@ and the code. Everything outside it belongs to the repository as a whole.
 - `src/e2e/` the Playwright tests, run against the production build on desktop and mobile.
 - `deploy/nginx/` the server configuration of the image.
 - `docs/visual-proof.md` how a pull request gets its screenshots.
+- `docs/adr/` the records of the significant decisions (ADR), in Czech, indexed in its `README.md`.
 
 The rules are in `.claude/rules/` and load themselves — always, or when a file in their area is read.
+A pull request that makes or changes a significant decision carries its ADR in `docs/adr/`.
 
 ## Commands
 
