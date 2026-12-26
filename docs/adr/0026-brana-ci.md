@@ -17,7 +17,8 @@ kontrolami jako pull request.
 - `Docker.yml` volá `CI.yml` jako první job. Obraz se sestaví až po jeho úspěchu.
 - Ruleset větve `master` žádá pull request schválený vlastníkem kódu a úspěšnou kontrolu
   „Lint, Build and Test“. Větev nejde smazat ani přepsat.
-- Slučuje se jen metodou squash. Zprávou commitu je název a tělo pull requestu.
+- Slučuje se jen metodou squash. Zprávu commitu tvoří název pull requestu a zprávy jeho
+  commitů ([ADR-0042](0042-jazyk-textu.md)).
 
 ## Zvažované alternativy
 
