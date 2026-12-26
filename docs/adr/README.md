@@ -91,3 +91,5 @@ vybíralo. Co už říká jiný dokument nebo pravidlo, neopisuje a odkazuje na 
 | [0044](0044-stitky-stavu-pull-requestu.md) | Stav pull requestu od AI ukazuje jeden štítek; přepíná ho AI a doplňuje workflow | Práce s AI | 2026-12-26 | Platí |
 | [0045](0045-plan-opravy-a-meze-samostatnosti.md) | Větší změna má schválený plán, opravy patří do původních commitů a běžnou závislost smí AI přidat sama | Práce s AI | 2026-12-26 | Platí |
 | [0046](0046-akce-na-commit-a-tydenni-edge.md) | Akce v CI jsou připnuté na commit, `edge` se týdně sestaví znovu a vydání nečte sdílenou cache | CI, verze a závislosti | 2026-12-26 | Platí |
+| [0047](0047-zranitelnosti-a-tajemstvi.md) | Zranitelnosti a tajemství hlídají funkce GitHubu | Bezpečnost a přihlášení | 2026-12-26 | Platí |
+| [0048](0048-vymena-klicu-a-tokenu.md) | Klíče a tokeny se mění jen při podezření na únik nebo při vypršení | Bezpečnost a přihlášení | 2026-12-26 | Platí |
