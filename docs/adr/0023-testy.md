@@ -23,7 +23,8 @@ Vlastník nechce testy přehánět (2026-11-29). Proč, zapsáno není.
 - Cíl pokrytí: žádný stanovený není.
 - Automatický test aktualizace service workeru: vlastník ho nechtěl (PR #34).
 - Test hotového obrazu s nginx: vlastník ho 2026-11-29 nechtěl.
-- E2E v jiném prohlížeči než v Chromiu: nikde zapsané není.
+- E2E v jiném prohlížeči než v Chromiu: vlastník ho nechce
+  ([ADR-0049](0049-podporovane-prohlizece.md)).
 
 ## Důsledky
 

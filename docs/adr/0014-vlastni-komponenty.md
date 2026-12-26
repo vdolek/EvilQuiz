@@ -30,7 +30,8 @@ knihovnou omezený ani ji ohýbat.
 ## Důsledky
 
 - Každý ovládací prvek se píše a udržuje v repozitáři. Primitiv je dnes 77.
-- Chování prvků (fokus, klávesnice, přístupnost) si aplikace řeší sama; opírá se o nativní prvky.
+- Chování prvků (fokus, klávesnice) si aplikace řeší sama; opírá se o nativní prvky. Požadavky na
+  přístupnost nemá ([ADR-0050](0050-bez-pozadavku-na-pristupnost.md)).
 - Vzhled se mění v tokenech, ne po komponentách.
 - Knihovna pro plovoucí prvky, kterou pravidlo dovoluje, zatím nainstalovaná není.
 

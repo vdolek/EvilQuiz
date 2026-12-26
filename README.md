@@ -57,3 +57,5 @@ cd deploy
 cp .env.example .env
 docker compose up -d
 ```
+
+Klíče a tokeny, jejich výměnu a co se jí rozbije, popisuje [deploy/README.md](deploy/README.md).
