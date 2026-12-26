@@ -26,7 +26,8 @@ průběžný stav větve od vydané verze.
 
 ## Důsledky
 
-- Vydání vzniká ručně, vytvořením GitHub Release. Kdy vzniká a jak se volí číslo, repozitář neurčuje.
+- Vydání vzniká ručně, vytvořením GitHub Release, a je zároveň schválením nasazení do produkce
+  ([ADR-0030](0030-automaticke-nasazeni.md)). Kdy vzniká a jak se volí číslo, repozitář neurčuje.
 - Výpočet verze potřebuje celou historii a aspoň jednu značku `v*`.
 - `latest` ukazuje na poslední vydání, ne na `master`.
 - Verzi ukazuje aplikace i `GET /version` ([ADR-0013](0013-verze-sestaveni.md)).

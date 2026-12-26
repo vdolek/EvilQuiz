@@ -3,12 +3,13 @@
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
 - **Oblast:** Dokumentace a pravidla repozitáře
-- **Důvod:** doložený
+- **Důvod:** potvrzený vlastníkem
 
 ## Kontext
 
-Kód je veřejně na GitHubu a obraz ve veřejném registru. Licence říká, že zveřejnění slouží pohodlí
-držitele práv a těch, které oprávnil.
+Kód je veřejně na GitHubu a obraz ve veřejném registru. Vlastník chce repozitář veřejný, protože
+neobsahuje nic tajného a protože chce mít historii veřejně na GitHubu. Licence k tomu říká, že
+zveřejnění slouží pohodlí držitele práv a těch, které oprávnil.
 
 ## Rozhodnutí
 
@@ -20,12 +21,14 @@ držitele práv a těch, které oprávnil.
 
 ## Zvažované alternativy
 
-- Soukromý repozitář nebo otevřená licence: nikde zapsané nejsou. Licence jen říká, že veřejná
-  dostupnost není nabídka ani svolení.
+- Soukromý repozitář: vlastník chce veřejnou historii a repozitář nic tajného neobsahuje.
+- Otevřená licence: nikde zapsaná není. Licence jen říká, že veřejná dostupnost není nabídka ani
+  svolení.
 
 ## Důsledky
 
-- Veřejné je vše, co se commituje, včetně popisů pull requestů, snímků a těchto záznamů.
+- Veřejné je vše, co se commituje, včetně popisů pull requestů, snímků a těchto záznamů. Repozitář
+  smí zůstat veřejný jen, dokud v něm nic tajného není.
 - Licence se vztahuje jen na původní dílo držitele práv. Testy a metodika v `docs/sources/` jsou
   převzaté.
 - Příspěvek zvenčí licence podmiňuje výhradní licencí pro držitele práv.
@@ -36,3 +39,4 @@ držitele práv a těch, které oprávnil.
 - [.claude/rules/github.md](../../.claude/rules/github.md)
 - [.gitignore](../../.gitignore), [Dockerfile](../../Dockerfile)
 - PR #1 (`8b8cdbc`)
+- Důvod potvrdil vlastník 2026-12-26, mimo repozitář
