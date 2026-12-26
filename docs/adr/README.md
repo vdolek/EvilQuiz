@@ -93,3 +93,6 @@ vybíralo. Co už říká jiný dokument nebo pravidlo, neopisuje a odkazuje na 
 | [0046](0046-akce-na-commit-a-tydenni-edge.md) | Akce v CI jsou připnuté na commit, `edge` se týdně sestaví znovu a vydání nečte sdílenou cache | CI, verze a závislosti | 2026-12-26 | Platí |
 | [0047](0047-zranitelnosti-a-tajemstvi.md) | Zranitelnosti a tajemství hlídají funkce GitHubu | Bezpečnost a přihlášení | 2026-12-26 | Platí |
 | [0048](0048-vymena-klicu-a-tokenu.md) | Klíče a tokeny se mění jen při podezření na únik nebo při vypršení | Bezpečnost a přihlášení | 2026-12-26 | Platí |
+| [0049](0049-podporovane-prohlizece.md) | Podporují se poslední verze Chrome, Edge a Safari, testy běží jen v Chromiu | Testování a kvalita | 2026-12-26 | Platí |
+| [0050](0050-bez-pozadavku-na-pristupnost.md) | Aplikace nemusí splňovat žádnou přístupnost | Frontend a UI | 2026-12-26 | Platí |
+| [0051](0051-vykon-a-dohled.md) | Výkon se neměří a dohled s upozorněními se zatím neřeší | Nasazení a provoz | 2026-12-26 | Platí |
