@@ -19,7 +19,8 @@ proxy, která ukončuje TLS. Důvod volby nginx a neprivilegovaného obrazu zaps
   [ADR-0021](0021-csp-a-bezpecnostni-hlavicky.md), cache [ADR-0031](0031-cache-a-chunky.md).
 - Obraz má `HEALTHCHECK` nad `/healthz` a nese `LICENSE.txt`.
 - Aplikace běží v kořeni domény; cestu pod prefixem nepodporuje.
-- `deploy/docker-compose.yml` je ukázkové nasazení publikovaného obrazu.
+- `deploy/docker-compose.yml` je ukázkové nasazení publikovaného obrazu. Kontejneru odebírá všechny
+  capabilities a zakazuje získání nových práv.
 
 ## Zvažované alternativy
 
