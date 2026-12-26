@@ -13,7 +13,8 @@ verze.
 
 ## Rozhodnutí
 
-- Push do `master` publikuje značky `edge` a `master-<sha>`.
+- Push do `master` publikuje značky `edge` a `master-<sha>`. `edge` se navíc každý týden sestaví
+  znovu bez cache a vydání cache nečte ([ADR-0046](0046-akce-na-commit-a-tydenni-edge.md)).
 - GitHub Release `vX.Y.Z` publikuje značky `X.Y.Z`, `X.Y`, `X` a `latest`. Vydání vytváří vlastník
   ručně, když chce verzi nasadit do produkce.
 - Verze sestavení je u vydání číslo jeho značky, u jiného sestavení

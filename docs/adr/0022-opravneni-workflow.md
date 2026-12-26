@@ -22,14 +22,13 @@ Workflow sestavují kód z pull requestů a publikují obraz do veřejného regi
 ## Zvažované alternativy
 
 - Oprávnění k zápisu na úrovni celého workflow: stav před PR #8.
-- Připnout akce a základní obrazy na SHA: PR #8 výslovně nechává značky verzí
-  ([ADR-0028](0028-zavislosti.md)). Důvod zapsaný není.
+- Akce na značce verze: PR #8 ji výslovně nechal. Připnutí na commit zavádí
+  [ADR-0046](0046-akce-na-commit-a-tydenni-edge.md).
 
 ## Důsledky
 
 - Nový job si o potřebná oprávnění musí říct sám.
 - Původ obrazu jde ověřit příkazem z komentáře v `Docker.yml`.
-- Značku verze může vydavatel akce přesunout; připnutí na značku před tím nechrání.
 
 ## Zdroje
 
