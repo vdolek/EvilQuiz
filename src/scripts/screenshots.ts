@@ -15,15 +15,15 @@ if (outDir === undefined || targets.length === 0) {
 
 const origin = process.env.EVILQUIZ_URL ?? 'http://localhost:4173';
 const sizes = [
-  { width: 1440, height: 900, isMobile: false },
-  { width: 390, height: 844, isMobile: true },
+  { size: 'desktop', width: 1440, height: 900, isMobile: false },
+  { size: 'mobile', width: 390, height: 844, isMobile: true },
 ];
 
 await mkdir(outDir, { recursive: true });
 const browser = await chromium.launch();
 const broken: string[] = [];
 
-for (const { width, height, isMobile } of sizes) {
+for (const { size, width, height, isMobile } of sizes) {
   const context = await browser.newContext({
     viewport: { width, height },
     deviceScaleFactor: 2,
@@ -32,7 +32,7 @@ for (const { width, height, isMobile } of sizes) {
   });
   const page = await context.newPage();
   let screen = '';
-  page.on('pageerror', (error) => broken.push(`${screen} @${String(width)}: ${error.message}`));
+  page.on('pageerror', (error) => broken.push(`${screen} @${size}: ${error.message}`));
 
   for (const target of targets) {
     const [name, path] = /^([^=]+)=(.+)$/.exec(target)?.slice(1) ?? [];
@@ -42,7 +42,7 @@ for (const { width, height, isMobile } of sizes) {
     }
     screen = name;
     await page.goto(origin + path, { waitUntil: 'networkidle' });
-    const file = `${outDir}/${name}-${String(width)}.png`;
+    const file = `${outDir}/${name}-${size}.png`;
     await page.screenshot({ path: file });
     console.log(`saved ${file}`);
   }

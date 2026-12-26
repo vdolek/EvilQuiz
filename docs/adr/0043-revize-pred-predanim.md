@@ -22,15 +22,16 @@ chyby opravené.
 - Pull request, který mění chování, projde před předáním vlastníkovi code review. Přepracování projde
   code review nad vlastním diffem.
 - Security review má každý pull request, který mění uložená data, vykreslování Markdownu, obraz,
-  `deploy/`, workflow, skript nebo hook.
+  nasazení, tajemství, workflow, skript nebo hook. Řada pull requestů ho má jednou, nad celou řadou.
 - Nálezy se opraví před předáním. Výsledek zapíše komentář podle
   [šablony](../../.github/code_review_template.md).
 - Změna obrazovky jde napřed přes canvas ([ADR-0015](0015-design-canvas.md)) a její pull request nese
   snímky ([ADR-0025](0025-snimky-v-pull-requestu.md)).
 - AI neslučuje a neuzavírá konverzace v revizi. Obojí dělá vlastník; jeho schválení žádá i ruleset
   ([ADR-0026](0026-brana-ci.md)).
-- Plnou bránou je CI na GitHubu. Lokálně běží `pnpm verify`, nebo kontrola odpovídající změně.
-- Úplná pravidla jsou v [.claude/rules/github.md](../../.claude/rules/github.md).
+- Plnou bránou je CI na GitHubu. Lokálně běží jen kontrola odpovídající změně.
+- Úplná pravidla jsou v [.claude/rules/github.md](../../.claude/rules/github.md), citlivé oblasti
+  aplikace v [CLAUDE.md](../../CLAUDE.md).
 
 ## Zvažované alternativy
 
@@ -53,7 +54,7 @@ chyby opravené.
 - [.claude/rules/github.md](../../.claude/rules/github.md)
 - [.github/pull_request_template.md](../../.github/pull_request_template.md),
   [.github/code_review_template.md](../../.github/code_review_template.md)
-- [CODEOWNERS](../../CODEOWNERS)
+- [CODEOWNERS](../../.github/CODEOWNERS)
 - PR #1 (`8b8cdbc`)
 - Nastavení repozitáře na GitHubu: ruleset `master`
 - Rozhodnutí vlastníka z 2026-12-26, mimo repozitář

@@ -18,7 +18,8 @@ navazoval na předchozí. Vlastník 2026-12-26 zadal zapsat postup do pravidel.
 - Kresbu obrazovky na canvasu schvaluje vlastník dřív, než podle ní vznikne kód.
 - Práce, která stojí na dosud nesloučeném pull requestu, jde novým pull requestem založeným na jeho
   větvi. Každý pull request má dál jedno téma ([ADR-0043](0043-revize-pred-predanim.md)).
-- Pravidla jsou v [.claude/rules/ui.md](../../.claude/rules/ui.md)
+- Plán větší změny a skládání oprav určuje [ADR-0045](0045-plan-opravy-a-meze-samostatnosti.md).
+- Pravidla jsou v [.claude/rules/screens.md](../../.claude/rules/screens.md)
   a v [.claude/rules/github.md](../../.claude/rules/github.md).
 
 ## Zvažované alternativy
@@ -38,7 +39,7 @@ navazoval na předchozí. Vlastník 2026-12-26 zadal zapsat postup do pravidel.
 
 ## Zdroje
 
-- [.claude/rules/ui.md](../../.claude/rules/ui.md), [.claude/rules/github.md](../../.claude/rules/github.md)
+- [.claude/rules/screens.md](../../.claude/rules/screens.md), [.claude/rules/github.md](../../.claude/rules/github.md)
 - PR #3 (`068470b`), PR #4 (`cdb2630`), PR #14 (`db4b5b7`), PR #15 (`69218a9`), PR #16 (`eaf2c82`),
   PR #17 (`ba816d3`), PR #18 (`8aa514d`), PR #24 (`0acb1ed`), PR #25 (`02a87e4`), PR #26 (`951de22`),
   PR #27 (`09c8b84`), PR #28 (`437e854`), PR #29 (`7cedee8`), PR #30 (`de3a2a1`), PR #31 (`9856b1e`):

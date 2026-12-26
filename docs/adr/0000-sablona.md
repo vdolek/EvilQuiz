@@ -23,4 +23,4 @@ Co to přináší, co to stojí a na co si dát pozor.
 
 ## Zdroje
 
-Commity, PR, soubory a dokumenty.
+Commity, pull requesty, issues a soubory tohoto repozitáře; vnější odkaz jen na veřejnou dokumentaci.

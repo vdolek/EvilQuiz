@@ -12,7 +12,7 @@ interface Limits {
 }
 
 const limits = JSON.parse(readFileSync('.claude/instruction-limits.json', 'utf8')) as Limits;
-const files = globSync(limits.globs, { exclude: ['**/node_modules/**'] }).sort();
+const files = globSync(limits.globs, { exclude: ['**/node_modules/**', '.claude/worktrees/**'] }).sort();
 if (files.length === 0) {
   console.error('No instruction file matched the configured globs.');
   process.exit(1);

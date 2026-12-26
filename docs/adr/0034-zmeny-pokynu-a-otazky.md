@@ -15,7 +15,7 @@ tomu dávají meze: pokyny mají vyjadřovat vůli vlastníka, ne stav kódu.
 - `CLAUDE.md` a `.claude/**` se mění jen na výslovnou žádost vlastníka.
 - Kód, který pokynu odporuje, je otázka na vlastníka, ne důvod pokyn upravit.
 - Co je nejasné, je otázka na vlastníka, položená dřív, než práce pokračuje.
-- Změna závislosti je napřed rozhodnutí vlastníka ([ADR-0028](0028-zavislosti.md)).
+- O čem rozhoduje předem vlastník, říká [ADR-0045](0045-plan-opravy-a-meze-samostatnosti.md).
 - Pravidla jsou v [.claude/rules/instructions.md](../../.claude/rules/instructions.md)
   a v [.claude/rules/code.md](../../.claude/rules/code.md).
 
