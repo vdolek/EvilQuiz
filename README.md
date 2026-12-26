@@ -38,7 +38,8 @@ Service worker je jen v produkčním buildu: `pnpm build && pnpm preview` ho ser
 ## Docker
 
 Větev `master` publikuje `ghcr.io/vdolek/evilquiz:edge` a `:master-<sha>`; GitHub Release `vX.Y.Z`
-publikuje `:X.Y.Z`, `:X.Y`, `:X` a `:latest`. Obraz je nginx, který servíruje statický build na portu
+publikuje `:X.Y.Z`, `:X.Y`, `:X` a `:latest`. Každé pondělí se `edge` sestaví znovu bez cache, aby
+dostal opravy základních obrazů; `latest` je dostane s dalším vydáním. Obraz je nginx, který servíruje statický build na portu
 8080. Na `/healthz` odpovídá kontrole stavu a na `/version` vrací verzi, commit a datum sestavení.
 Build z větve `master` má verzi `<poslední vydání>-edge.<počet commitů od něj>`. TLS končí před
 obrazem; mimo `localhost` potřebuje service worker HTTPS.

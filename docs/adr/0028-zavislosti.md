@@ -16,8 +16,8 @@ balíčcích nebo malých skupinách. PR #49 je spojil, aby bylo méně pull req
   a aktualizaci navrhne nejdřív sedm dní po jejím vydání.
 - Aktualizace minor a patch jdou v jednom pull requestu na ekosystém. Major jdou zvlášť; u npm ve
   skupinách `react`, `lint` a `test`.
-- Akce a základní obrazy jsou připnuté na značku verze, ne na SHA nebo digest. Výjimkou je akce
-  v `pr-state.yml`, připnutá na SHA.
+- Základní obrazy jsou připnuté na značku verze, ne na digest. Akce byly také na značce; na commit
+  je připíná [ADR-0046](0046-akce-na-commit-a-tydenni-edge.md).
 - Přidat, odebrat nebo vyměnit závislost bylo napřed rozhodnutí vlastníka. U udržované a široce
   používané závislosti to nahradil
   [ADR-0045](0045-plan-opravy-a-meze-samostatnosti.md).
@@ -27,7 +27,7 @@ balíčcích nebo malých skupinách. PR #49 je spojil, aby bylo méně pull req
 ## Zvažované alternativy
 
 - Pull request na každou aktualizaci: stav před PR #49.
-- Připnutí na SHA nebo digest: PR #8 nechává značky verzí a vlastník to tak chce. Důvod zapsaný není.
+- Připnutí základních obrazů na digest: PR #8 nechává značky verzí. Důvod zapsaný není.
 - Automatické slučování aktualizací: vlastník ho 2026-12-14 odložil. Zamítnuté není, zavedené také ne.
 
 ## Důsledky

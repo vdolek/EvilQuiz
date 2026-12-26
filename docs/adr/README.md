@@ -90,3 +90,4 @@ vybíralo. Co už říká jiný dokument nebo pravidlo, neopisuje a odkazuje na 
 | [0043](0043-revize-pred-predanim.md) | AI pracuje přes pull requesty a před předáním je zreviduje; schvaluje a slučuje jen vlastník | Práce s AI | 2026-12-26 | Platí |
 | [0044](0044-stitky-stavu-pull-requestu.md) | Stav pull requestu od AI ukazuje jeden štítek; přepíná ho AI a doplňuje workflow | Práce s AI | 2026-12-26 | Platí |
 | [0045](0045-plan-opravy-a-meze-samostatnosti.md) | Větší změna má schválený plán, opravy patří do původních commitů a běžnou závislost smí AI přidat sama | Práce s AI | 2026-12-26 | Platí |
+| [0046](0046-akce-na-commit-a-tydenni-edge.md) | Akce v CI jsou připnuté na commit, `edge` se týdně sestaví znovu a vydání nečte sdílenou cache | CI, verze a závislosti | 2026-12-26 | Platí |
