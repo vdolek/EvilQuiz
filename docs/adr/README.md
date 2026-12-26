@@ -133,6 +133,8 @@ Významná rozhodnutí o této aplikaci, která dnes platí. Jeden soubor na roz
   před kódem a větší práce jde navazujícími pull requesty
 - [ADR-0043](0043-revize-pred-predanim.md): AI pracuje přes pull requesty a před předáním je zreviduje;
   schvaluje a slučuje jen vlastník
+- [ADR-0044](0044-stitky-stavu-pull-requestu.md): Stav pull requestu od AI ukazuje jeden štítek;
+  přepíná ho AI a doplňuje workflow
 
 ### Dokumentace a pravidla repozitáře
 

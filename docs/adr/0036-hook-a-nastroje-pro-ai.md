@@ -30,7 +30,9 @@ nastavení pro AI zvolil vlastník při založení repozitáře; proč právě t
 - Postup práce drží jen pravidla ([ADR-0033](0033-pokyny-pro-ai.md),
   [ADR-0034](0034-zmeny-pokynu-a-otazky.md),
   [ADR-0041](0041-schvaleni-kresby-a-navazujici-pull-requesty.md)
-  a [ADR-0043](0043-revize-pred-predanim.md)), ne automatizace. Jejich dodržení hlídá revize a CI.
+  a [ADR-0043](0043-revize-pred-predanim.md)). Jejich dodržení hlídá revize a CI.
+- Jedinou automatizací postupu je workflow, které doplňuje štítky stavu pull requestu
+  ([ADR-0044](0044-stitky-stavu-pull-requestu.md)).
 - Hook potřebuje síť k registru balíčků.
 
 ## Zdroje
