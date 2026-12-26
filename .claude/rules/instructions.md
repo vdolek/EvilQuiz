@@ -8,6 +8,10 @@
   instruction is a question to the owner, never the edit. Never write down what the code already
   shows.
 - Whatever is unclear is a question to the owner, asked before the work it concerns goes on.
+- An instruction file carries commands, never scripts. A block with control flow, failure handling
+  or state to clean up is a script beside the instruction that calls it, with a header stating
+  parameters and failures.
+- Detail needed only occasionally goes to `docs/**` or a README and is referenced from the rule.
 - A new rule file raises `maxLinesTotal` in `.claude/instruction-limits.json` by its own length.
   Otherwise shorten elsewhere to fit a limit; never raise one.
 - No `@path` imports.

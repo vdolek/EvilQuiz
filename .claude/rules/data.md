@@ -13,4 +13,5 @@ browser.
 - A table has a TypeScript type per row and is declared on the database class.
 - A schema change adds a new `version()` with its `upgrade()` where existing rows change; a
   released version is never edited or removed.
+- A test of `src/app/data/` runs on `fake-indexeddb`, never on a mocked `db`.
 - `localStorage` holds no data, only a per-device preference.

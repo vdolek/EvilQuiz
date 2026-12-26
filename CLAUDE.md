@@ -28,7 +28,11 @@ and the code. Everything outside it belongs to the repository as a whole.
 - `docs/adr/` the records of the significant decisions (ADR), in Czech, indexed in its `README.md`.
 
 The rules are in `.claude/rules/` and load themselves — always, or when a file in their area is read.
-A pull request that makes or changes a significant decision carries its ADR in `docs/adr/`.
+
+## Project rules
+
+- `/security-review` (`github.md`) also covers stored data and Markdown rendering.
+- The repository is public.
 
 ## Commands
 
@@ -41,4 +45,5 @@ Run everything from `src/`.
 - `pnpm e2e` — Playwright tests against `pnpm preview` of the last `pnpm build`
 - `pnpm ai-check` — verify the AI instruction length limits
 - `pnpm verify` — all of the above
-- `pnpm screenshots <dir> <name>=<path>…` — desktop and mobile screenshots for a pull request
+- `pnpm screenshots <dir> <name>=<path>…` — desktop and mobile screenshots for a pull request,
+  against `pnpm preview` of the last `pnpm build`

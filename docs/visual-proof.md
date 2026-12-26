@@ -1,27 +1,22 @@
 # Snímky v pull requestu
 
-Pull request, který mění obrazovku, nese snímky každé změněné obrazovky ve velikosti pro desktop
-(1440×900) a pro mobil (390×844). Obrázky nejsou součástí diffu: leží na osiřelé větvi `docs/images`
-v adresáři `pull-request/<číslo>/`.
+Pull request, který mění obrazovku, nese snímky každé změněné obrazovky v desktopové (1440×900)
+a mobilní velikosti (390×844). Data na nich jsou smyšlená. Obrázky nejsou součástí diffu: leží na
+osiřelé větvi `docs/images` pod `pull-request/<číslo>/`.
 
-1. V `src/` sestav a spusť produkční build: `pnpm build`, potom `pnpm preview` na pozadí.
-2. Pořiď snímky, jedno `<název>=<cesta>` na obrazovku:
-
-   ```
-   pnpm screenshots /tmp/shots/<větev> home=/ not-found=/neexistuje
-   ```
-
-   Nenulový návratový kód znamená, že stránka vyhodila chybu; obrazovka se opraví dřív, než se cokoli
-   pushne. `EVILQUIZ_URL` nasměruje skript na jiný server.
-3. Otevři pull request, v těle zatím bez obrázků.
-4. Z kořene repozitáře pushni obrázky a vypiš blok pro oddíl Screenshots:
+1. Spusťte aplikaci a pořiďte snímky do jednoho adresáře, na každou obrazovku
+   `<obrazovka>-desktop.png` a `<obrazovka>-mobile.png`. Příkazy uvádí `CLAUDE.md` nebo skill
+   `run-app`. Když stránka vyhodí chybu, nejdřív se opraví obrazovka.
+2. Otevřete pull request, tělo zatím bez obrázků.
+3. Z kořene repozitáře obrázky pushněte a vypište blok snímků:
 
    ```
-   .github/scripts/push-pr-images.sh <číslo> /tmp/shots/<větev>
+   .github/scripts/push-pr-images.sh <číslo> <adresář>
    ```
 
-   Odkazy míří na větev `docs/images`, ne na commit. Nový push souboru stejného jména tak obrázek
-   v těle vymění.
-5. Vypsané řádky vlož beze změny pod `## Screenshots` v anglické části těla, nic dalšího v tom oddílu
-   není. V české části se obrázky neopakují. Každá adresa vrací 200 a každý řádek se vykreslí jako
-   obrázek; jinak se tělo napíše znovu.
+4. Vypsané řádky vložte beze změny pod `## Screenshots` v anglické části těla; nic jiného v tom
+   oddílu není a v české části se obrázky neopakují.
+5. Každá adresa vrací 200 a každý řádek se vykreslí jako obrázek; jinak se tělo zapíše znovu.
+
+Adresy míří na větev `docs/images`, ne na commit. Nový push souboru téhož jména obrázek v popisu
+vymění.

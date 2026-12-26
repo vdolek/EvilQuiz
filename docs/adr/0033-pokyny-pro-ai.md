@@ -9,17 +9,16 @@
 
 Kód, dokumentaci i pull requesty v repozitáři píše AI (Claude Code) podle zadání vlastníka. Pokyny
 se načítají do každé relace. Krátké pokyny se do ní vejdou celé a snáz se drží v souladu s kódem. Proč
-jsou limity právě 80 a 160 řádků, zapsáno není.
+byly limity právě 80 a 160 řádků, zapsáno není.
 
 ## Rozhodnutí
 
 - [CLAUDE.md](../../CLAUDE.md) nese popis aplikace, mapu repozitáře a příkazy.
-- Pravidla jsou v `.claude/rules/`, jeden soubor na oblast: kód, data, GitHub, pokyny, testy, UI
-  a psaní. Načítají se vždy, nebo až při čtení souboru z cest uvedených v jejich hlavičce.
+- Pravidla jsou v `.claude/rules/`, jeden soubor na oblast. Načítají se vždy, nebo až při čtení souboru z cest uvedených v jejich hlavičce.
 - Pravidlo říká, co dělat, a tím končí. Neuvádí důvod, historii ani stav. Žije v jednom souboru
   a ostatní na něj odkazují.
-- Délku omezuje `.claude/instruction-limits.json`: 80 řádků na soubor a 160 celkem. Kontroluje to
-  `pnpm ai-check` v CI. Nový soubor pravidel zvedá celkový limit o svou délku; jinak se limit
+- Délku omezuje `.claude/instruction-limits.json`: 80 řádků na soubor a 218 celkem
+  ([ADR-0045](0045-plan-opravy-a-meze-samostatnosti.md)). Kontroluje to `pnpm ai-check` v CI. Nový soubor pravidel zvedá celkový limit o svou délku; jinak se limit
   nezvedá a zkracuje se jinde.
 - Jak se pokyny píšou, říká [.claude/rules/instructions.md](../../.claude/rules/instructions.md).
 

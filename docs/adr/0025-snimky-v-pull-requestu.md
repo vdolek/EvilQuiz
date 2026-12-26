@@ -39,6 +39,6 @@ Vzhled obrazovek nehlídají testy ([ADR-0023](0023-testy.md)) a návrh není v 
 - PR #4 (`cdb2630`)
 - [src/scripts/screenshots.ts](../../src/scripts/screenshots.ts),
   [.github/scripts/push-pr-images.sh](../../.github/scripts/push-pr-images.sh)
-- [.claude/rules/github.md](../../.claude/rules/github.md)
+- [.claude/rules/screens.md](../../.claude/rules/screens.md)
 - Nastavení repozitáře na GitHubu: ruleset `docs/images`
 - Důvod potvrdil vlastník 2026-12-26, mimo repozitář

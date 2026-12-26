@@ -18,6 +18,8 @@ odvozeno: z přehledu pull requestů má být vidět, na kom který čeká, bez 
   - `agent-in-progress`: pracuje na něm AI;
   - `agent-done`: čeká na vlastníka;
   - `waiting-for-agent`: čeká na AI.
+- Issue, na kterém AI pracuje, nese tentýž štítek, dokud nevznikne pull request; pak ho nese pull
+  request. Issue, které skončí bez pull requestu, dostane `agent-done`.
 - `ci-failed` je příznak vedle stavu: poslední dokončené CI selhalo.
 - Stav přepíná AI: `agent-in-progress` před prací, `agent-done` po předání.
 - [pr-state.yml](../../.github/workflows/pr-state.yml) stav doplňuje a opravuje:
@@ -29,15 +31,20 @@ odvozeno: z přehledu pull requestů má být vidět, na kom který čeká, bez 
   - Neúspěšné CI, i zrušené nebo ukončené časovým limitem, přidá `ci-failed` a komentář s odkazem na
     běh a změní `agent-done` na `waiting-for-agent`. Úspěšné CI `ci-failed` odstraní.
   - Zavření i sloučení odstraní všechny čtyři štítky.
-- Štítek stavu dostane jen pull request z větve `claude/` tohoto repozitáře. `ci-failed` dostane každý
-  pull request z větve tohoto repozitáře, i od Dependabota.
-- Workflow běží na události `pull_request` a má jediné oprávnění, `pull-requests: write`
+  - Na issue drží jen jeden štítek stavu, po komentáři vlastníka změní `agent-done` na
+    `waiting-for-agent`, při zavření štítky odstraní a po znovuotevření nastaví
+    `waiting-for-agent`, pokud na něm AI nepracuje.
+    První štítek dává issue AI nebo vlastník; issue, které štítek stavu nikdy nemělo, se nedotkne.
+- Z pull requestů dostane štítek stavu jen ten z větve `claude/` tohoto repozitáře. `ci-failed`
+  dostane každý pull request z větve tohoto repozitáře, i od Dependabota.
+- Workflow má jen oprávnění `pull-requests: write` a `issues: write`
   ([ADR-0022](0022-opravneni-workflow.md)).
 
 ## Zvažované alternativy
 
 - Událost `pull_request_target`: běžela by i při konfliktu a s právem zápisu i pro Dependabota a forky.
   GitHub ji od 2. 12. 2026 ve veřejných repozitářích ve výchozím stavu blokuje.
+- Štítky jen na pull requestech: platilo při zavedení. Vlastník je chce i na issues.
 - Štítky jen od AI, bez workflow: stav by zastaral, kdyby AI štítek zapomněla přepnout, a na komentář
   vlastníka nebo pád CI by nereagoval nikdo.
 
@@ -49,8 +56,9 @@ odvozeno: z přehledu pull requestů má být vidět, na kom který čeká, bez 
   zapisovat. Pull request, který zavře sám Dependabot, si `ci-failed` ponechá.
 - Komentáře v konverzaci a výsledky CI zpracuje workflow z větve `master`. Reakce na ně proto platí,
   až když v ní workflow je.
-- Běhy workflow na sebe nečekají. Změní-li se štítky dvakrát během několika sekund, může zůstat starší
-  stav nebo dva štítky. Opraví to další přepnutí.
+- Běhy workflow na sebe nečekají. Ze dvou štítků stavu zůstane ten, který AI nebo vlastník přidali
+  naposled, ať doběhne kterýkoli běh první. Jen `agent-done` ustoupí pozdějšímu
+  `waiting-for-agent` od workflow.
 - Push ani úspěšné CI stav nemění. Kdo na předaném pull requestu znovu pracuje, přepne štítek sám,
   i když review dokončil dřív, než zmizel `ci-failed`.
 - CI zrušené novějším během na stejném commitu, například po znovuotevření pull requestu, se počítá

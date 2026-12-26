@@ -36,6 +36,7 @@ repozitář držel statické exporty canvasu.
 ## Zdroje
 
 - PR #2 (`1b60b9a`), PR #15 (`69218a9`), PR #56 (`beea53e`)
-- [.claude/rules/ui.md](../../.claude/rules/ui.md)
+- [.claude/rules/screens.md](../../.claude/rules/screens.md),
+  [.claude/rules/ui.md](../../.claude/rules/ui.md)
 - Rozhodnutí vlastníka z 2026-11-29 a 2026-12-24, mimo repozitář
 - Důvod potvrdil vlastník 2026-12-26, mimo repozitář
