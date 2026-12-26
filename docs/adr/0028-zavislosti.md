@@ -16,9 +16,11 @@ balíčcích nebo malých skupinách. PR #49 je spojil, aby bylo méně pull req
   a aktualizaci navrhne nejdřív sedm dní po jejím vydání.
 - Aktualizace minor a patch jdou v jednom pull requestu na ekosystém. Major jdou zvlášť; u npm ve
   skupinách `react`, `lint` a `test`.
-- Akce a základní obrazy jsou připnuté na značku verze, ne na SHA nebo digest.
-- Přidat, odebrat nebo vyměnit závislost je napřed rozhodnutí vlastníka
-  ([.claude/rules/code.md](../../.claude/rules/code.md)).
+- Akce a základní obrazy jsou připnuté na značku verze, ne na SHA nebo digest. Výjimkou je akce
+  v `pr-state.yml`, připnutá na SHA.
+- Přidat, odebrat nebo vyměnit závislost bylo napřed rozhodnutí vlastníka. U udržované a široce
+  používané závislosti to nahradil
+  [ADR-0045](0045-plan-opravy-a-meze-samostatnosti.md).
 - Pull requesty Dependabota schvaluje a slučuje vlastník jako každé jiné
   ([ADR-0026](0026-brana-ci.md)).
 
