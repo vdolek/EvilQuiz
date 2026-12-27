@@ -13,7 +13,7 @@ Served as static files by nginx from the Docker image.
 and the code. Everything outside it belongs to the repository as a whole.
 
 - `src/app/main.tsx` mounts the router and the PWA update prompt.
-- `src/app/shell/` the routes, the layout and the route error page.
+- `src/app/shell/` the routes, the layout, the route error page and the error dialog.
 - `src/app/pages/` one component per route.
 - `src/app/components/eq/` the `Eq` primitives every screen is built from.
 - `src/app/styles/` the design tokens and the base styles.

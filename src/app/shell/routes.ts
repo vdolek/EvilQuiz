@@ -24,6 +24,7 @@ export const routes: RouteObject[] = [
   {
     path: '/',
     Component: AppLayout,
+    ErrorBoundary: RouteErrorPage,
     children: [
       {
         ErrorBoundary: RouteErrorPage,

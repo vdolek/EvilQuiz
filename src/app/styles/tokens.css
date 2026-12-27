@@ -52,6 +52,8 @@
 
   /* Font */
   --eq-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --eq-font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --eq-font-size-code: 0.78125rem;
   --eq-font-size-2xs: 0.75rem;
   --eq-font-size-xs: 0.8125rem;
   --eq-font-size-sm: 0.875rem;
@@ -166,6 +168,9 @@
   --eq-icon-stroke-bold: 3;
   --eq-logo-size: 30px;
   --eq-dialog-icon-size: 44px;
+  --eq-dialog-icon-size-sm: 36px;
+  --eq-error-label-width: 5.25rem;
+  --eq-error-trace-height: 10rem;
   --eq-content-width: 70rem;
   --eq-narrow-width: 47.5rem;
   --eq-filter-width: 17.5rem;
