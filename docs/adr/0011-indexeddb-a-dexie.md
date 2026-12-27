@@ -17,7 +17,7 @@ aplikace i práci offline. Dexie vybral vlastník při založení repozitáře.
 - Pravidla vrstvy jsou v [.claude/rules/data.md](../../.claude/rules/data.md): komponenta nesahá na
   `db`, schéma se mění jen novou verzí a `localStorage` data nenese.
 - Při otevření databáze aplikace požádá prohlížeč o trvalé úložiště.
-- Export, import ani synchronizace dat nejsou.
+- Export ([ADR-0056](0056-bez-exportu-dat-uzivatele.md)), import ani synchronizace dat nejsou.
 
 ## Zvažované alternativy
 

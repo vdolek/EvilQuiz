@@ -102,3 +102,4 @@ Oblast určuje téma rozhodnutí, ne místo, kde se projeví:
 | [0053](0053-prohlizec-pro-ai.md) | AI zkouší v prohlížeči přes rozšíření Claude in Chrome | Práce s AI | 2026-12-28 | Platí |
 | [0054](0054-nejprisnejsi-bezpecnostni-hlavicky.md) | Bezpečnostní hlavičky začínají zákazem všeho a nese je každá odpověď | Bezpečnost a přihlášení | 2026-12-27 | Platí |
 | [0055](0055-delka-pokynu-jen-na-soubor.md) | Pokyny pro AI jsou `CLAUDE.md` a krátká pravidla a CI hlídá jen délku jednoho souboru | Práce s AI | 2026-12-27 | Platí |
+| [0056](0056-bez-exportu-dat-uzivatele.md) | Aplikace záměrně nenabízí export dat uživatele | Data | 2026-12-28 | Platí |
