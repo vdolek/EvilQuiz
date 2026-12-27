@@ -12,16 +12,23 @@ přes víc řádků (PR #6) a povolovala i to, co aplikace nepoužívá (PR #7).
 
 ## Rozhodnutí
 
-- Hlavičky jsou v `deploy/nginx/security-headers.inc`: CSP omezená na vlastní původ
-  (`default-src 'self'`) se zákazem vložení do rámce, dále `X-Content-Type-Options`,
-  `Referrer-Policy`, `Cross-Origin-Opener-Policy` a `Permissions-Policy`.
-- CSP nedovoluje inline styly ani skripty a nedovoluje zdroje `data:` a `blob:`.
+- Hlavičky jsou v `deploy/nginx/security-headers.inc` a nese je každá odpověď, i chybová.
+- CSP začíná zákazem všeho (`default-src 'none'`) a z vlastního původu povoluje jen druhy zdrojů,
+  které aplikace může potřebovat: skripty, styly, obrázky, písma, spojení, manifest a service worker.
+  Inline styly a skripty ani zdroje `data:` a `blob:` nedovoluje.
+- Vložení do rámce zakazuje CSP (`frame-ancestors 'none'`) i `X-Frame-Options`.
+- `Cross-Origin-Opener-Policy` a `Cross-Origin-Resource-Policy` jsou `same-origin`, `Referrer-Policy`
+  je `no-referrer`, `X-Content-Type-Options` je `nosniff`.
+- `Permissions-Policy` vypíná funkce prohlížeče, které aplikace nepoužívá: kameru, mikrofon, polohu,
+  snímání obrazovky, senzory, platby a zařízení přes USB, HID, MIDI a sériový port.
 - Každá direktiva `add_header` je na jednom řádku.
 - Image mluví HTTP. TLS končí na reverzní proxy před ním; HSTS image neposílá.
 - Komentáře k otázkám se renderují z Markdownu bez surového HTML.
 
 ## Zvažované alternativy
 
+- `default-src 'self'` s výjimkami: platilo do 2026-12-27. Povolovalo i druhy zdrojů, které aplikace
+  nepoužívá, třeba rámce a média.
 - `'unsafe-inline'` pro styly a `data:` a `blob:` pro obrázky: byly v první verzi. PR #7 je
   odstranil, protože je aplikace nepoužívá.
 - HSTS v image: image TLS neukončuje, hlavička patří vrstvě před ním (potvrdil vlastník).
@@ -31,12 +38,16 @@ přes víc řádků (PR #6) a povolovala i to, co aplikace nepoužívá (PR #7).
 - Kód nesmí používat inline styl ani skript a nesmí načítat nic z cizího původu; prohlížeč by to
   zablokoval.
 - Zalomená hodnota hlavičky vede za proxy k chybě 502 a bez proxy k zablokování obrázků (PR #6).
-- Hlavičky nese jen `location`, která soubor vkládá. Nová `location` ho musí vložit také.
+- Nový druh zdroje, třeba video nebo rámec, potřebuje vlastní direktivu v CSP.
+- Soubor vkládá jen `server`. Díky `add_header_inherit merge` ho `location` s vlastní hlavičkou
+  nepřepíše. Direktiva potřebuje nginx 1.29.3 nebo novější.
 - Konfiguraci nginx nehlídá žádný automatický test; E2E běží proti náhledovému serveru Vite
   ([ADR-0023](0023-testy.md)).
 
 ## Zdroje
 
+- Rozhodnutí vlastníka z 2026-12-27, mimo repozitář
+- [Dokumentace `add_header_inherit`](https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header_inherit)
 - PR #6 (`e4d43ba`), PR #7 (`335e49d`)
 - [deploy/nginx/security-headers.inc](../../deploy/nginx/security-headers.inc),
   [deploy/nginx/default.conf](../../deploy/nginx/default.conf)
