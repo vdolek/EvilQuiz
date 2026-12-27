@@ -7,7 +7,7 @@
 
 ## Kontext
 
-Pokyny pro AI říkají, co platí, ne proč ([ADR-0033](0033-pokyny-pro-ai.md)). Zdůvodnění změn bylo
+Pokyny pro AI říkají, co platí, ne proč ([ADR-0055](0055-delka-pokynu-jen-na-soubor.md)). Zdůvodnění změn bylo
 v popisech pull requestů a část rozhodnutí vlastníka nebyla v repozitáři zapsaná vůbec. Vlastník
 zadal sepsat rozhodnutí, která dnes platí, s jejich důvody a zvažovanými alternativami.
 
@@ -27,7 +27,7 @@ zadal sepsat rozhodnutí, která dnes platí, s jejich důvody a zvažovanými a
 
 ## Zvažované alternativy
 
-- Důvody přímo v pravidlech pro AI: pravidla to vylučují ([ADR-0033](0033-pokyny-pro-ai.md)).
+- Důvody přímo v pravidlech pro AI: pravidla to vylučují ([ADR-0055](0055-delka-pokynu-jen-na-soubor.md)).
 - Jen popisy pull requestů: rozhodnutí učiněná mimo ně v nich chybí a platný stav se z nich musí
   skládat.
 

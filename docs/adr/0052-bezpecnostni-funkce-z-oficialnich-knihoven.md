@@ -17,7 +17,7 @@ přehlédne a rozšířenou knihovnu prověřuje víc lidí.
 - Aplikace dnes žádnou kryptografii ani ověřování podpisů nemá. Nemá přihlášení
   ([ADR-0020](0020-bez-prihlaseni.md)) ani backend ([ADR-0006](0006-spa-bez-backendu.md)).
 - Komentáře k otázkám převádí z Markdownu knihovna `react-markdown`, bez surového HTML
-  ([ADR-0021](0021-csp-a-bezpecnostni-hlavicky.md)).
+  ([ADR-0054](0054-nejprisnejsi-bezpecnostni-hlavicky.md)).
 
 ## Zvažované alternativy
 

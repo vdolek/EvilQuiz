@@ -67,7 +67,7 @@ Oblast určuje téma rozhodnutí, ne místo, kde se projeví:
 | [0018](0018-trasy-url-a-klavesy.md) | Trasy jsou česky, filtry žijí v URL a kvíz i test jdou ovládat klávesnicí | Frontend a UI | 2026-11-29 | Platí |
 | [0019](0019-ikony-aplikace.md) | Ikony aplikace vznikají při sestavení z jediného SVG loga | Frontend a UI | 2026-12-08 | Platí |
 | [0020](0020-bez-prihlaseni.md) | Aplikace nemá přihlášení ani účty | Bezpečnost a přihlášení | 2026-11-29 | Platí |
-| [0021](0021-csp-a-bezpecnostni-hlavicky.md) | Přísnou CSP a bezpečnostní hlavičky posílá nginx v image; TLS končí před ním | Bezpečnost a přihlášení | 2026-11-29 | Platí |
+| [0021](0021-csp-a-bezpecnostni-hlavicky.md) | Přísnou CSP a bezpečnostní hlavičky posílá nginx v image; TLS končí před ním | Bezpečnost a přihlášení | 2026-11-29 | Nahrazeno [ADR-0054](0054-nejprisnejsi-bezpecnostni-hlavicky.md) |
 | [0022](0022-opravneni-workflow.md) | Workflow běží s nejmenšími oprávněními a image nese attestation | CI, verze a závislosti | 2026-11-29 | Platí |
 | [0023](0023-testy.md) | Testy hlídají logiku a data, ne značkování; jedno chování se testuje na jedné vrstvě | Testování a kvalita | 2026-11-29 | Platí |
 | [0024](0024-lint-a-typy.md) | Pravidla kódu vynucuje ESLint a striktní TypeScript; nález se opravuje v kódu | Testování a kvalita | 2026-11-29 | Platí |
@@ -79,7 +79,7 @@ Oblast určuje téma rozhodnutí, ne místo, kde se projeví:
 | [0030](0030-automaticke-nasazeni.md) | Publikovaný image se nasazuje sám: `edge` na staging, vydání do produkce | Nasazení a provoz | 2026-12-24 | Platí |
 | [0031](0031-cache-a-chunky.md) | Soubory s hashem v názvu se cachují natrvalo, vstupní soubory se vždy ověřují a obsah i knihovny mají vlastní chunk | Nasazení a provoz | 2026-11-30 | Platí |
 | [0032](0032-nic-neopousti-prohlizec.md) | Aplikace záměrně nemá žádnou telemetrii a z prohlížeče nic neodchází | Telemetrie | 2026-11-29 | Platí |
-| [0033](0033-pokyny-pro-ai.md) | Pokyny pro AI tvoří `CLAUDE.md` jako mapa a krátká pravidla v `.claude/rules/`, jejichž délku hlídá CI | Práce s AI | 2026-11-29 | Platí |
+| [0033](0033-pokyny-pro-ai.md) | Pokyny pro AI tvoří `CLAUDE.md` jako mapa a krátká pravidla v `.claude/rules/`, jejichž délku hlídá CI | Práce s AI | 2026-11-29 | Nahrazeno [ADR-0055](0055-delka-pokynu-jen-na-soubor.md) |
 | [0034](0034-zmeny-pokynu-a-otazky.md) | Pokyny pro AI mění jen vlastník a nejasnost je otázka položená před prací | Práce s AI | 2026-11-29 | Platí |
 | [0035](0035-ai-a-pull-requesty.md) | AI pracuje přes pull requesty; reviduje, schvaluje a slučuje jen vlastník | Práce s AI | 2026-11-29 | Nahrazeno [ADR-0043](0043-revize-pred-predanim.md) |
 | [0036](0036-hook-a-nastroje-pro-ai.md) | Repozitář nese pro AI jen pravidla, hook, který připraví vzdálené prostředí, a nastavení lokálního náhledu | Práce s AI | 2026-11-29 | Platí |
@@ -100,3 +100,5 @@ Oblast určuje téma rozhodnutí, ne místo, kde se projeví:
 | [0051](0051-vykon-a-dohled.md) | Výkon se neměří a dohled s upozorněními se zatím neřeší | Nasazení a provoz | 2026-12-26 | Platí |
 | [0052](0052-bezpecnostni-funkce-z-oficialnich-knihoven.md) | Bezpečnostní funkce se berou z oficiálních knihoven | Bezpečnost a přihlášení | 2026-12-26 | Platí |
 | [0053](0053-prohlizec-pro-ai.md) | AI zkouší v prohlížeči přes rozšíření Claude in Chrome | Práce s AI | 2026-12-28 | Platí |
+| [0054](0054-nejprisnejsi-bezpecnostni-hlavicky.md) | Bezpečnostní hlavičky začínají zákazem všeho a nese je každá odpověď | Bezpečnost a přihlášení | 2026-12-27 | Platí |
+| [0055](0055-delka-pokynu-jen-na-soubor.md) | Pokyny pro AI jsou `CLAUDE.md` a krátká pravidla a CI hlídá jen délku jednoho souboru | Práce s AI | 2026-12-27 | Platí |
