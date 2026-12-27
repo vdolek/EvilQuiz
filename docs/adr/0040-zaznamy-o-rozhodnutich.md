@@ -20,7 +20,7 @@ zadal sepsat rozhodnutí, která dnes platí, s jejich důvody a zvažovanými a
 - Záznamy jsou česky a uvádějí i důvod rozhodnutí. Pravidla psaní to pro ADR výslovně dovolují
   ([.claude/rules/writing.md](../../.claude/rules/writing.md)).
 - Pull request, který přináší nové významné rozhodnutí nebo mění stávající, obsahuje i jeho ADR.
-  Pravidlo je v [CLAUDE.md](../../CLAUDE.md).
+  Pravidlo je v [.claude/rules/workflow.md](../../.claude/rules/workflow.md).
 - Záznam neopisuje dokumentaci, která už existuje; odkazuje na ni.
 - Záznamy 0001 až 0039 vznikly zpětně 2026-12-26 z kódu, historie a rozhodnutí vlastníka.
   Rozhodnutí, která do té doby přestala platit, vlastní záznam nemají.
@@ -42,5 +42,6 @@ zadal sepsat rozhodnutí, která dnes platí, s jejich důvody a zvažovanými a
 ## Zdroje
 
 - [README.md](README.md), [0000-sablona.md](0000-sablona.md)
-- [CLAUDE.md](../../CLAUDE.md), [.claude/rules/writing.md](../../.claude/rules/writing.md)
+- [.claude/rules/workflow.md](../../.claude/rules/workflow.md),
+  [.claude/rules/writing.md](../../.claude/rules/writing.md)
 - Zadání vlastníka z 2026-12-26, mimo repozitář
