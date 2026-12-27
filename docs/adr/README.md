@@ -97,3 +97,4 @@ vybíralo. Co už říká jiný dokument nebo pravidlo, neopisuje a odkazuje na 
 | [0050](0050-bez-pozadavku-na-pristupnost.md) | Aplikace nemusí splňovat žádnou přístupnost | Frontend a UI | 2026-12-26 | Platí |
 | [0051](0051-vykon-a-dohled.md) | Výkon se neměří a dohled s upozorněními se zatím neřeší | Nasazení a provoz | 2026-12-26 | Platí |
 | [0052](0052-bezpecnostni-funkce-z-oficialnich-knihoven.md) | Bezpečnostní funkce se berou z oficiálních knihoven | Bezpečnost a přihlášení | 2026-12-26 | Platí |
+| [0053](0053-prohlizec-pro-ai.md) | AI zkouší v prohlížeči přes rozšíření Claude in Chrome | Práce s AI | 2026-12-28 | Platí |
