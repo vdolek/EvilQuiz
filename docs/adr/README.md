@@ -105,3 +105,4 @@ Oblast určuje téma rozhodnutí, ne místo, kde se projeví:
 | [0056](0056-bez-exportu-dat-uzivatele.md) | Aplikace záměrně nenabízí export dat uživatele | Data | 2026-12-28 | Platí |
 | [0057](0057-presne-verze-balicku.md) | `package.json` jmenuje přesné verze balíčků a aplikace žádá Node.js 26 | CI, verze a závislosti | 2026-12-28 | Platí |
 | [0058](0058-zakaz-vyhledavacu.md) | Aplikace zakazuje indexování všem vyhledávačům | Bezpečnost a přihlášení | 2026-12-28 | Platí |
+| [0059](0059-snimky-pred-a-po.md) | Popis pull requestu končí tabulkou snímků před změnou a po ní | Práce s AI | 2026-12-28 | Platí |
