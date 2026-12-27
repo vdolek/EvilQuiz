@@ -35,27 +35,6 @@ pnpm verify                                            # vše, co běží v CI
 Service worker je jen v produkčním buildu: `pnpm build && pnpm preview` ho servíruje na
 `http://localhost:4173`.
 
-## Docker
+## Nasazení
 
-Větev `master` publikuje `ghcr.io/vdolek/evilquiz:edge` a `:master-<sha>`; GitHub Release `vX.Y.Z`
-publikuje `:X.Y.Z`, `:X.Y`, `:X` a `:latest`. Každé pondělí se `edge` sestaví znovu bez cache, aby
-dostal opravy základních obrazů; `latest` je dostane s dalším vydáním. Obraz je nginx, který servíruje statický build na portu
-8080. Na `/healthz` odpovídá kontrole stavu a na `/version` vrací verzi, commit a datum sestavení.
-Build z větve `master` má verzi `<poslední vydání>-edge.<počet commitů od něj>`. TLS končí před
-obrazem; mimo `localhost` potřebuje service worker HTTPS.
-
-```
-docker build -t evilquiz .   # z kořene repozitáře
-docker run --rm -p 8080:8080 evilquiz
-```
-
-`deploy/docker-compose.yml` spouští publikovaný obraz za reverzní proxy, na které končí TLS. Značku
-obrazu a port hostitele určuje `deploy/.env` (v `.gitignore`; klíče popisuje `deploy/.env.example`).
-
-```
-cd deploy
-cp .env.example .env
-docker compose up -d
-```
-
-Klíče a tokeny, jejich výměnu a co se jí rozbije, popisuje [deploy/README.md](deploy/README.md).
+Image, jeho tagy, spuštění a výměnu klíčů popisuje [deploy/README.md](deploy/README.md).

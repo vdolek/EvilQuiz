@@ -41,5 +41,5 @@ možnost ověřit, co je nasazené a co má uživatel v prohlížeči.
 - [deploy/nginx/default.conf](../../deploy/nginx/default.conf)
 - [src/app/shell/AppVersion.tsx](../../src/app/shell/AppVersion.tsx)
 - [src/e2e/smoke.spec.ts](../../src/e2e/smoke.spec.ts)
-- [README.md](../../README.md)
+- [deploy/README.md](../../deploy/README.md)
 - Důvod potvrdil vlastník 2026-12-26, mimo repozitář

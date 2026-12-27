@@ -1,8 +1,40 @@
 # Nasazení
 
-`docker-compose.yml` je ukázkové nasazení publikovaného obrazu; spuštění popisuje
-[README.md](../README.md#docker). Jak se obraz nasazuje sám, říká
+Image a jeho spuštění. Jak se publikovaný image nasazuje sám, říká
 [ADR-0030](../docs/adr/0030-automaticke-nasazeni.md).
+
+## Tagy v registru
+
+- Větev `master` publikuje `ghcr.io/vdolek/evilquiz:edge` a `:master-<sha>`.
+- GitHub Release `vX.Y.Z` publikuje `:X.Y.Z`, `:X.Y`, `:X` a `:latest`.
+- Každé pondělí se `edge` sestaví znovu bez cache, aby dostal opravy základních image; `latest` je
+  dostane s dalším vydáním.
+
+Build z větve `master` má verzi `<poslední vydání>-edge.<počet commitů od něj>`.
+
+## Image
+
+Image je nginx, který servíruje statický build na portu 8080. Na `/healthz` odpovídá kontrole stavu
+a na `/version` vrací verzi, commit a datum sestavení. TLS končí před ním; mimo `localhost` potřebuje
+service worker HTTPS.
+
+Sestavení a spuštění z repozitáře:
+
+```
+docker build -t evilquiz .   # z kořene repozitáře
+docker run --rm -p 8080:8080 evilquiz
+```
+
+## Compose
+
+`docker-compose.yml` je ukázkové nasazení: spouští publikovaný image za reverzní proxy, na které končí
+TLS. Tag image a port hostitele určuje `.env` (v `.gitignore`; klíče popisuje `.env.example`).
+
+```
+cd deploy
+cp .env.example .env
+docker compose up -d
+```
 
 ## Klíče a tokeny
 
