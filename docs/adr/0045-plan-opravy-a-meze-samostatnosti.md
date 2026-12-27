@@ -22,8 +22,6 @@ Zpráva commitu v `master` se skládá ze zpráv commitů pull requestu ([ADR-00
   hlaviček a o přepsání něčeho, co funguje.
 - Pomocná funkce, hook nebo komponenta smí mít jedno místo použití, když pojmenuje krok nebo
   výsledek.
-- Celkový limit délky pokynů je 218 řádků ([ADR-0033](0033-pokyny-pro-ai.md)). Zvedl se o řádky
-  pravidel, která vlastník schválil.
 - Pravidla jsou v [workflow.md](../../.claude/rules/workflow.md),
   [github.md](../../.claude/rules/github.md) a [code.md](../../.claude/rules/code.md).
 
@@ -42,6 +40,5 @@ Zpráva commitu v `master` se skládá ze zpráv commitů pull requestu ([ADR-00
 
 ## Zdroje
 
-- [.claude/rules/](../../.claude/rules/),
-  [.claude/instruction-limits.json](../../.claude/instruction-limits.json)
+- [.claude/rules/](../../.claude/rules/)
 - Rozhodnutí vlastníka z 2026-12-26, mimo repozitář
