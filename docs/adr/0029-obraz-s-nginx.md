@@ -41,4 +41,4 @@ proxy, která ukončuje TLS. Důvod volby nginx a neprivilegovaného obrazu zaps
 - [Dockerfile](../../Dockerfile), [.dockerignore](../../.dockerignore)
 - [deploy/nginx/default.conf](../../deploy/nginx/default.conf)
 - [deploy/docker-compose.yml](../../deploy/docker-compose.yml), [deploy/.env.example](../../deploy/.env.example)
-- [README.md](../../README.md): oddíl Docker
+- [deploy/README.md](../../deploy/README.md)

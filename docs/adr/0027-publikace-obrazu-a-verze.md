@@ -39,5 +39,5 @@ verze.
 - PR #1 (`8b8cdbc`), PR #57 (`7252ae8`)
 - [.github/workflows/Docker.yml](../../.github/workflows/Docker.yml)
 - [Dockerfile](../../Dockerfile), [src/vite.config.ts](../../src/vite.config.ts)
-- [README.md](../../README.md): oddíl Docker
+- [deploy/README.md](../../deploy/README.md): oddíl Tagy v registru
 - Důvod a to, kdo a kdy vydává, potvrdil vlastník 2026-12-26, mimo repozitář

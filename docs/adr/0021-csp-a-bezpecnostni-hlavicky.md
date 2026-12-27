@@ -41,4 +41,4 @@ přes víc řádků (PR #6) a povolovala i to, co aplikace nepoužívá (PR #7).
 - [deploy/nginx/security-headers.inc](../../deploy/nginx/security-headers.inc),
   [deploy/nginx/default.conf](../../deploy/nginx/default.conf)
 - [src/app/components/eq/EqMarkdown.tsx](../../src/app/components/eq/EqMarkdown.tsx)
-- [README.md](../../README.md): TLS před obrazem
+- [deploy/README.md](../../deploy/README.md): TLS před obrazem
