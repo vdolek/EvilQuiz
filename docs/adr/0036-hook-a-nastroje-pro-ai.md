@@ -1,4 +1,4 @@
-# ADR-0036: Repozitář nese pro AI jen pravidla a jeden hook, který připraví vzdálené prostředí
+# ADR-0036: Repozitář nese pro AI jen pravidla, hook, který připraví vzdálené prostředí, a nastavení lokálního náhledu
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
@@ -15,6 +15,7 @@ nastavení pro AI zvolil vlastník při založení repozitáře; proč právě t
 - `.claude/settings.json` registruje jediný hook, při startu relace. Jeho skript ve vzdáleném
   prostředí nainstaluje pnpm ve verzi z `package.json`, závislosti a prohlížeč pro Playwright. Na
   místním stroji nedělá nic a jde pustit opakovaně.
+- `.claude/launch.json` říká, jak spustit vývojový server pro náhled aplikace.
 - Repozitář nedefinuje vlastní agenty, skilly, příkazy, další hooky ani oprávnění nástrojů.
 - Místní stav AI se necommituje (`.gitignore`).
 
@@ -40,5 +41,7 @@ nastavení pro AI zvolil vlastník při založení repozitáře; proč právě t
 - PR #1 (`8b8cdbc`)
 - [.claude/settings.json](../../.claude/settings.json)
 - [.claude/hooks/session-start.sh](../../.claude/hooks/session-start.sh)
+- [.claude/launch.json](../../.claude/launch.json),
+  [popis formátu](https://code.claude.com/docs/en/desktop#configure-preview-servers)
 - [.gitignore](../../.gitignore)
 - Rozhodnutí vlastníka z 2026-11-29, mimo repozitář
