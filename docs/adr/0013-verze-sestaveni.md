@@ -18,9 +18,9 @@ možnost ověřit, co je nasazené a co má uživatel v prohlížeči.
   verzi `0.0.0`, ostatní pole jsou `null`.
 - Rozhraní ukazuje verzi malým textem vpravo dole, na telefonu na konci Přehledu nad lištou záložek.
   Klepnutí otevře dialog s commitem a daty.
-- Jak verze vzniká, říká [ADR-0027](0027-publikace-obrazu-a-verze.md).
+- Jak verze vzniká, říká [ADR-0027](0027-publikace-image-a-verze.md).
 - Jiné strojové rozhraní image nemá, kromě `/healthz` pro kontrolu běhu
-  ([ADR-0029](0029-obraz-s-nginx.md)). Aplikace sama žádné API nevolá.
+  ([ADR-0029](0029-image-s-nginx.md)). Aplikace sama žádné API nevolá.
 
 ## Zvažované alternativy
 

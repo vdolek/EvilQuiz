@@ -7,7 +7,7 @@
 
 ## Kontext
 
-Aplikace se dodává jako image kontejneru ([ADR-0029](0029-obraz-s-nginx.md)). Tagy image jsou
+Aplikace se dodává jako image kontejneru ([ADR-0029](0029-image-s-nginx.md)). Tagy image jsou
 z 2026-11-29, číslování sestavení z 2026-12-25. Schéma má odlišit průběžný stav větve od vydané
 verze.
 

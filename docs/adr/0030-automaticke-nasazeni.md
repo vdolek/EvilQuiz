@@ -32,7 +32,7 @@ produkce, kterou vlastník skutečně používá.
 
 - Každý commit v `master` míří na staging a každé vydání do produkce.
 - Kdo vytvoří vydání, schvaluje tím nasazení do produkce
-  ([ADR-0027](0027-publikace-obrazu-a-verze.md)).
+  ([ADR-0027](0027-publikace-image-a-verze.md)).
 - Chybí-li secret nebo vyprší-li token, workflow nasazení selže. Publikace image tím dotčená není.
 - Ruční spuštění s číslem verze nasadí zvolené vydání.
 
