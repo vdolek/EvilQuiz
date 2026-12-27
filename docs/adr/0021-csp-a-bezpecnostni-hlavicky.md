@@ -20,7 +20,7 @@ přes víc řádků (PR #6) a povolovala i to, co aplikace nepoužívá (PR #7).
 - `Cross-Origin-Opener-Policy` a `Cross-Origin-Resource-Policy` jsou `same-origin`, `Referrer-Policy`
   je `no-referrer`, `X-Content-Type-Options` je `nosniff`.
 - `Permissions-Policy` vypíná funkce prohlížeče, které aplikace nepoužívá: kameru, mikrofon, polohu,
-  snímání obrazovky, senzory, platby a zařízení přes Bluetooth, USB, HID, MIDI a sériový port.
+  snímání obrazovky, senzory, platby a zařízení přes USB, HID, MIDI a sériový port.
 - Každá direktiva `add_header` je na jednom řádku.
 - Image mluví HTTP. TLS končí na reverzní proxy před ním; HSTS image neposílá.
 - Komentáře k otázkám se renderují z Markdownu bez surového HTML.
