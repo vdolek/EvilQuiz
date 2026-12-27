@@ -21,7 +21,7 @@ chyby opravené.
   jako kód.
 - Pull request, který mění chování, projde před předáním vlastníkovi code review. Přepracování projde
   code review nad vlastním diffem.
-- Security review má každý pull request, který mění uložená data, vykreslování Markdownu, obraz,
+- Security review má každý pull request, který mění uložená data, vykreslování Markdownu, image,
   nasazení, tajemství, workflow, skript nebo hook. Řada pull requestů ho má jednou, nad celou řadou.
 - Nálezy se opraví před předáním. Výsledek zapíše komentář podle
   [šablony](../../.github/code_review_template.md).

@@ -15,7 +15,7 @@ a čistě frontendová.
 
 - Aplikace neodesílá analytiku, hlášení chyb ani měření používání. Kód neobsahuje žádné volání ven
   a CSP ho nedovolí ([ADR-0021](0021-csp-a-bezpecnostni-hlavicky.md)).
-- Provozní signály obrazu jsou `/healthz`, `/version` a přístupový log nginx.
+- Provozní signály image jsou `/healthz`, `/version` a přístupový log nginx.
 
 ## Zvažované alternativy
 

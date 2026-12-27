@@ -7,14 +7,14 @@
 
 ## Kontext
 
-Obraz se publikuje z větve `master` a z vydání. Má vzniknout jen z commitu, který prošel stejnými
+Image se publikuje z větve `master` a z vydání. Má vzniknout jen z commitu, který prošel stejnými
 kontrolami jako pull request.
 
 ## Rozhodnutí
 
 - `CI.yml` běží na každém pull requestu: limity pokynů pro AI, formát, lint, build, jednotkové testy
   a E2E. Lokálně dělá totéž `pnpm verify`.
-- `Docker.yml` volá `CI.yml` jako první job. Obraz se sestaví až po jeho úspěchu.
+- `Docker.yml` volá `CI.yml` jako první job. Image se sestaví až po jeho úspěchu.
 - Ruleset větve `master` žádá pull request schválený vlastníkem kódu a úspěšnou kontrolu
   „Lint, Build and Test“. Větev nejde smazat ani přepsat.
 - Slučuje se jen metodou squash. Zprávu commitu tvoří název pull requestu a zprávy jeho
@@ -22,15 +22,15 @@ kontrolami jako pull request.
 
 ## Zvažované alternativy
 
-- Kroky CI zopakované ve workflow pro obraz: komentář v `Docker.yml` volí volání, aby `master`
+- Kroky CI zopakované ve workflow pro image: komentář v `Docker.yml` volí volání, aby `master`
   i vydání prošly stejnými kroky jako pull request.
 - Merge commit nebo rebase: v nastavení repozitáře jsou vypnuté. Důvod zapsaný není.
 
 ## Důsledky
 
 - Každý commit v `master` odpovídá jednomu pull requestu a nese jeho popis.
-- Publikace obrazu trvá o běh CI déle.
-- Sestavení obrazu samo typy nekontroluje; spoléhá na CI (komentář v `Dockerfile`).
+- Publikace image trvá o běh CI déle.
+- Sestavení image samo typy nekontroluje; spoléhá na CI (komentář v `Dockerfile`).
 
 ## Zdroje
 

@@ -17,7 +17,7 @@ Playwright. ESLint a Prettier.
 Mapa projektu a konvence: [CLAUDE.md](CLAUDE.md) a `.claude/rules/` (anglicky). Rozhodnutí a jejich
 důvody: [docs/adr/](docs/adr/README.md).
 
-## Místní vývoj
+## Lokální vývoj
 
 Předpoklady: Node.js podle `src/.node-version` (nejméně 22.18) a pnpm podle `packageManager`
 v `src/package.json` (`npm install --global pnpm`; pnpm se pak samo přepne na připnutou verzi).

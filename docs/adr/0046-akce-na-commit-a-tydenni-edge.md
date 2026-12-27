@@ -7,15 +7,15 @@
 
 ## Kontext
 
-Workflow mají přístup k tokenům a publikují obraz. Akce byly připnuté na značku verze
-([ADR-0028](0028-zavislosti.md)). Oprava základního obrazu se do `edge` dostala až se změnou
+Workflow mají přístup k tokenům a publikují image. Akce byly připnuté na tag verze
+([ADR-0028](0028-zavislosti.md)). Oprava základního image se do `edge` dostala až se změnou
 v `master` a vrstvy mohla dál držet cache.
 
 ## Rozhodnutí
 
 - Každá akce ve workflow je připnutá na commit, s verzí v komentáři. Novou verzi přináší
   Dependabot.
-- `edge` se v pondělí v 03:17 UTC sestaví z `master` bez cache a s čerstvými základními obrazy.
+- `edge` se v pondělí v 03:17 UTC sestaví z `master` bez cache a s čerstvými základními image.
 - Plán drží vlastní workflow `weekly-edge.yml`, které volá `Docker.yml`.
 - Vydání sdílenou cache nečte ani do ní nezapisuje.
 - Sestavení z jedné větve čekají ve frontě, takže se žádné neztratí a starší commit
@@ -23,7 +23,7 @@ v `master` a vrstvy mohla dál držet cache.
 
 ## Zvažované alternativy
 
-- Akce na značce verze: platilo od 2026-11-29. Odvozeno: značku může vydavatel přesunout.
+- Akce na tagu verze: platilo od 2026-11-29. Odvozeno: tag může vydavatel přesunout.
 - Vydání se sdílenou cache: platilo do tohoto rozhodnutí. Do cache může zapsat kterékoli workflow
   repozitáře.
 - Plán přímo v `Docker.yml`: GitHub vypne workflow s plánem po 60 dnech bez aktivity v repozitáři;

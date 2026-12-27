@@ -7,19 +7,19 @@
 
 ## Kontext
 
-Z běžící aplikace ani z nasazeného obrazu nešlo poznat, ze kterého commitu pochází. Vlastník chce mít
+Z běžící aplikace ani z nasazeného image nešlo poznat, ze kterého commitu pochází. Vlastník chce mít
 možnost ověřit, co je nasazené a co má uživatel v prohlížeči.
 
 ## Rozhodnutí
 
 - Sestavení nese `version`, `commit`, `committedAt` a `builtAt`. Časy jsou ISO 8601 v UTC.
-- `GET /version` je vrací jako JSON. V obrazu je to soubor sestavení, který nginx servíruje bez cache
-  a mimo service worker. Vývojový a náhledový server vracejí stejný JSON. Místní sestavení zná jen
+- `GET /version` je vrací jako JSON. V image je to soubor sestavení, který nginx servíruje bez cache
+  a mimo service worker. Vývojový a náhledový server vracejí stejný JSON. Lokální sestavení zná jen
   verzi `0.0.0`, ostatní pole jsou `null`.
 - Rozhraní ukazuje verzi malým textem vpravo dole, na telefonu na konci Přehledu nad lištou záložek.
   Klepnutí otevře dialog s commitem a daty.
 - Jak verze vzniká, říká [ADR-0027](0027-publikace-obrazu-a-verze.md).
-- Jiné strojové rozhraní obraz nemá, kromě `/healthz` pro kontrolu běhu
+- Jiné strojové rozhraní image nemá, kromě `/healthz` pro kontrolu běhu
   ([ADR-0029](0029-obraz-s-nginx.md)). Aplikace sama žádné API nevolá.
 
 ## Zvažované alternativy
@@ -30,7 +30,7 @@ možnost ověřit, co je nasazené a co má uživatel v prohlížeči.
 
 ## Důsledky
 
-- Každý nový obraz má jinou verzi a datum sestavení. Změní se tím build, takže se otevřeným klientům
+- Každý nový image má jinou verzi a datum sestavení. Změní se tím build, takže se otevřeným klientům
   nabídne aktualizace, i když se kód nezměnil (riziko uvedené v PR #57).
 - Nasazení jde ověřit dotazem na `/version`.
 
