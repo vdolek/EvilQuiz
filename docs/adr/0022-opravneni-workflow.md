@@ -1,4 +1,4 @@
-# ADR-0022: Workflow běží s nejmenšími oprávněními a obraz nese atestaci původu
+# ADR-0022: Workflow běží s nejmenšími oprávněními a image nese atestaci původu
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
@@ -7,28 +7,28 @@
 
 ## Kontext
 
-Workflow sestavují kód z pull requestů a publikují obraz do veřejného registru. PR #8 je zpřísnil.
+Workflow sestavují kód z pull requestů a publikují image do veřejného registru. PR #8 je zpřísnil.
 
 ## Rozhodnutí
 
 - Výchozí oprávnění workflow je `contents: read`. Zápis do `packages`, `attestations` a `id-token`
-  má jen job, který obraz publikuje. Workflow nasazení nemá oprávnění žádná, workflow štítků jen
+  má jen job, který image publikuje. Workflow nasazení nemá oprávnění žádná, workflow štítků jen
   `pull-requests: write`, `issues: write` a `checks: read` ([ADR-0044](0044-stitky-stavu-pull-requestu.md)).
 - Každý checkout má `persist-credentials: false`.
-- Publikovaný obraz dostane atestaci původu sestavení, uloženou na GitHubu.
+- Publikovaný image dostane atestaci původu sestavení, uloženou na GitHubu.
 - Nasazení spouští token ze secretu, omezený na spouštění akcí
   ([ADR-0030](0030-automaticke-nasazeni.md)).
 
 ## Zvažované alternativy
 
 - Oprávnění k zápisu na úrovni celého workflow: stav před PR #8.
-- Akce na značce verze: PR #8 ji výslovně nechal. Připnutí na commit zavádí
+- Akce na tagu verze: PR #8 je výslovně nechal. Připnutí na commit zavádí
   [ADR-0046](0046-akce-na-commit-a-tydenni-edge.md).
 
 ## Důsledky
 
 - Nový job si o potřebná oprávnění musí říct sám.
-- Původ obrazu jde ověřit příkazem z komentáře v `Docker.yml`.
+- Původ image jde ověřit příkazem z komentáře v `Docker.yml`.
 
 ## Zdroje
 

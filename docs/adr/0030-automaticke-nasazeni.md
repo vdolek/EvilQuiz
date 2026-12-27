@@ -1,4 +1,4 @@
-# ADR-0030: Publikovaný obraz se nasazuje sám: `edge` do zkušebního prostředí, vydání do produkce
+# ADR-0030: Publikovaný image se nasazuje sám: `edge` do zkušebního prostředí, vydání do produkce
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-12-24
@@ -7,7 +7,7 @@
 
 ## Kontext
 
-Po publikaci obrazu čekalo nasazení na další plánovaný běh aktualizací (PR #53). Vlastník chce, aby
+Po publikaci image čekalo nasazení na další plánovaný běh aktualizací (PR #53). Vlastník chce, aby
 schválením nasazení do produkce bylo samo vydání verze a nasazení po něm už proběhlo automaticky.
 Zkušební prostředí stojí vedle produkce, aby se nové funkce zkoušely odděleně a nezasahovaly do
 produkce, kterou vlastník skutečně používá.
@@ -25,7 +25,7 @@ produkce, kterou vlastník skutečně používá.
 
 - Čekat na plánovaný běh aktualizací: nová verze se nasadila se zpožděním (PR #53).
 - Pobídnout po publikaci plánovaný nástroj aktualizací: zavedl to PR #53. PR #54 to nahradil, protože
-  čerstvý obraz mohl minout.
+  čerstvý image mohl minout.
 - Ruční schválení nasazení do produkce: vlastník ho nechce. Schválením je vydání verze.
 
 ## Důsledky
@@ -33,7 +33,7 @@ produkce, kterou vlastník skutečně používá.
 - Každý commit v `master` míří do zkušebního prostředí a každé vydání do produkce.
 - Kdo vytvoří vydání, schvaluje tím nasazení do produkce
   ([ADR-0027](0027-publikace-obrazu-a-verze.md)).
-- Chybí-li secret nebo vyprší-li token, workflow nasazení selže. Publikace obrazu tím dotčená není.
+- Chybí-li secret nebo vyprší-li token, workflow nasazení selže. Publikace image tím dotčená není.
 - Ruční spuštění s číslem verze nasadí zvolené vydání.
 
 ## Zdroje

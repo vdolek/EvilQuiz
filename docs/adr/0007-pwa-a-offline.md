@@ -31,7 +31,7 @@ dnešní podobu 2026-11-30 (PR #28, PR #34).
 
 ## Důsledky
 
-- Každý nový obraz nabídne otevřeným klientům aktualizaci, i když se kód nezměnil
+- Každý nový image nabídne otevřeným klientům aktualizaci, i když se kód nezměnil
   ([ADR-0013](0013-verze-sestaveni.md)).
 - Offline režim začíná až po první návštěvě s připojením. Mimo `localhost` service worker vyžaduje HTTPS.
 - Service worker existuje jen v produkčním buildu; proti němu běží i E2E test offline režimu

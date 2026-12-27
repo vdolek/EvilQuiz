@@ -39,8 +39,8 @@ docker compose up -d
 ## Klíče a tokeny
 
 Mění se jen při podezření na únik nebo při vypršení
-([ADR-0048](../docs/adr/0048-vymena-klicu-a-tokenu.md)). Workflow používají dva tokeny. Aplikace, obraz
-ani `deploy/.env` žádný klíč nemají a stažení obrazu přihlášení nepotřebuje.
+([ADR-0048](../docs/adr/0048-vymena-klicu-a-tokenu.md)). Workflow používají dva tokeny. Aplikace, image
+ani `deploy/.env` žádný klíč nemají a stažení image přihlášení nepotřebuje.
 
 ### `DOCKER_HOME_TOKEN`
 
@@ -58,7 +58,7 @@ Při podezření na únik nejdřív starý token smažte (krok 4). Jinak se maž
 4. Smažte starý token.
 
 Co se rozbije: od smazání nebo vypršení starého tokenu do uložení nového workflow
-`Update docker-home` selže a nová verze se nenasadí do zkušebního prostředí ani do produkce. Obrazy se
+`Update docker-home` selže a nová verze se nenasadí do zkušebního prostředí ani do produkce. Image se
 publikují dál a nasazené verze běží. Zmeškané nasazení se dožene ručním spuštěním workflow s verzí
 `edge` nebo s číslem vydání bez `v`.
 

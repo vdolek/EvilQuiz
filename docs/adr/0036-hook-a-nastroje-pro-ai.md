@@ -14,10 +14,10 @@ nastavení pro AI zvolil vlastník při založení repozitáře; proč právě t
 
 - `.claude/settings.json` registruje jediný hook, při startu relace. Jeho skript ve vzdáleném
   prostředí nainstaluje pnpm ve verzi z `package.json`, závislosti a prohlížeč pro Playwright. Na
-  místním stroji nedělá nic a jde pustit opakovaně.
+  lokálním stroji nedělá nic a jde pustit opakovaně.
 - `.claude/launch.json` říká, jak spustit vývojový server pro náhled aplikace.
 - Repozitář nedefinuje vlastní agenty, skilly, příkazy, další hooky ani oprávnění nástrojů.
-- Místní stav AI se necommituje (`.gitignore`).
+- Lokální stav AI se necommituje (`.gitignore`).
 
 ## Zvažované alternativy
 

@@ -7,7 +7,7 @@
 
 ## Kontext
 
-Aplikace nemá telemetrii ([ADR-0032](0032-nic-neopousti-prohlizec.md)). Obraz má kontrolu stavu na
+Aplikace nemá telemetrii ([ADR-0032](0032-nic-neopousti-prohlizec.md)). Image má kontrolu stavu na
 `/healthz` ([ADR-0029](0029-obraz-s-nginx.md)). Důvod rozhodnutí zapsaný není.
 
 ## Rozhodnutí

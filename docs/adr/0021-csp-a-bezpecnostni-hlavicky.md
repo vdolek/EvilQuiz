@@ -1,4 +1,4 @@
-# ADR-0021: Přísnou CSP a bezpečnostní hlavičky posílá nginx v obrazu; TLS končí před ním
+# ADR-0021: Přísnou CSP a bezpečnostní hlavičky posílá nginx v image; TLS končí před ním
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
@@ -17,14 +17,14 @@ přes víc řádků (PR #6) a povolovala i to, co aplikace nepoužívá (PR #7).
   `Referrer-Policy`, `Cross-Origin-Opener-Policy` a `Permissions-Policy`.
 - CSP nedovoluje inline styly ani skripty a nedovoluje zdroje `data:` a `blob:`.
 - Každá direktiva `add_header` je na jednom řádku.
-- Obraz mluví HTTP. TLS končí na reverzní proxy před ním; HSTS obraz neposílá.
+- Image mluví HTTP. TLS končí na reverzní proxy před ním; HSTS image neposílá.
 - Komentáře k otázkám se renderují z Markdownu bez surového HTML.
 
 ## Zvažované alternativy
 
 - `'unsafe-inline'` pro styly a `data:` a `blob:` pro obrázky: byly v první verzi. PR #7 je
   odstranil, protože je aplikace nepoužívá.
-- HSTS v obrazu: obraz TLS neukončuje, hlavička patří vrstvě před ním (potvrdil vlastník).
+- HSTS v image: image TLS neukončuje, hlavička patří vrstvě před ním (potvrdil vlastník).
 
 ## Důsledky
 
@@ -41,4 +41,4 @@ přes víc řádků (PR #6) a povolovala i to, co aplikace nepoužívá (PR #7).
 - [deploy/nginx/security-headers.inc](../../deploy/nginx/security-headers.inc),
   [deploy/nginx/default.conf](../../deploy/nginx/default.conf)
 - [src/app/components/eq/EqMarkdown.tsx](../../src/app/components/eq/EqMarkdown.tsx)
-- [deploy/README.md](../../deploy/README.md): TLS před obrazem
+- [deploy/README.md](../../deploy/README.md): TLS před image

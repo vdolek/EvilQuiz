@@ -1,4 +1,4 @@
-# ADR-0029: Obraz je neprivilegovaný nginx, který servíruje statický build na portu 8080
+# ADR-0029: Image je neprivilegovaný nginx, který servíruje statický build na portu 8080
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
@@ -8,7 +8,7 @@
 ## Kontext
 
 Aplikace je statická ([ADR-0006](0006-spa-bez-backendu.md)) a provozuje se v kontejneru za reverzní
-proxy, která ukončuje TLS. Důvod volby nginx a neprivilegovaného obrazu zapsaný není.
+proxy, která ukončuje TLS. Důvod volby nginx a neprivilegovaného image zapsaný není.
 
 ## Rozhodnutí
 
@@ -17,21 +17,21 @@ proxy, která ukončuje TLS. Důvod volby nginx a neprivilegovaného obrazu zaps
 - nginx vrací `index.html` pro neznámé cesty, komprimuje, odpovídá na `/healthz` pro kontrolu běhu
   a na `/version` ([ADR-0013](0013-verze-sestaveni.md)). Hlavičky řeší
   [ADR-0021](0021-csp-a-bezpecnostni-hlavicky.md), cache [ADR-0031](0031-cache-a-chunky.md).
-- Obraz má `HEALTHCHECK` nad `/healthz` a nese `LICENSE.txt`.
+- Image má `HEALTHCHECK` nad `/healthz` a nese `LICENSE.txt`.
 - Aplikace běží v kořeni domény; cestu pod prefixem nepodporuje.
-- `deploy/docker-compose.yml` je ukázkové nasazení publikovaného obrazu. Kontejneru odebírá všechny
+- `deploy/docker-compose.yml` je ukázkové nasazení publikovaného image. Kontejneru odebírá všechny
   capabilities a zakazuje získání nových práv.
 
 ## Zvažované alternativy
 
 - Jiný webový server nebo hosting bez kontejneru: nikde zapsané nejsou.
-- Typová kontrola při sestavení obrazu: vynechaná, commit už zkontrolovalo CI (komentář v `Dockerfile`).
+- Typová kontrola při sestavení image: vynechaná, commit už zkontrolovalo CI (komentář v `Dockerfile`).
 
 ## Důsledky
 
 - Kontejner nemá stav a jde kdykoli nahradit jinou verzí.
-- HTTPS musí zajistit vrstva před obrazem; bez něj mimo `localhost` nefunguje service worker.
-- Licence putuje s obrazem, protože obraz je ve veřejném registru bez repozitáře kolem sebe
+- HTTPS musí zajistit vrstva před image; bez něj mimo `localhost` nefunguje service worker.
+- Licence putuje s image, protože image je ve veřejném registru bez repozitáře kolem sebe
   (komentář v `Dockerfile`).
 - Nasazení pod cestou by vyžadovalo změnit sestavení i konfiguraci nginx.
 

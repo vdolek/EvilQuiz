@@ -7,15 +7,15 @@
 
 ## Kontext
 
-Kód je veřejně na GitHubu a obraz ve veřejném registru. Vlastník chce repozitář veřejný, protože
+Kód je veřejně na GitHubu a image ve veřejném registru. Vlastník chce repozitář veřejný, protože
 neobsahuje nic tajného a protože chce mít historii veřejně na GitHubu. Licence k tomu říká, že
 zveřejnění slouží pohodlí držitele práv a těch, které oprávnil.
 
 ## Rozhodnutí
 
-- Repozitář i obraz jsou veřejné ke čtení. [LICENSE.txt](../../LICENSE.txt) neuděluje právo software
+- Repozitář i image jsou veřejné ke čtení. [LICENSE.txt](../../LICENSE.txt) neuděluje právo software
   spouštět, kopírovat, měnit ani šířit a výslovně zakazuje použít ho k trénování modelů strojového učení.
-- Licence je v kořeni repozitáře a v obrazu; README na ni upozorňuje hned v úvodu.
+- Licence je v kořeni repozitáře a v image; README na ni upozorňuje hned v úvodu.
 - Osobní údaje do repozitáře nepatří ([.claude/rules/github.md](../../.claude/rules/github.md)).
 - Tajné hodnoty se necommitují: soubory `.env` jsou ignorované a tokeny jsou v secrets GitHubu.
 
