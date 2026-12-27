@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { addAnswers } from '@/data/answers';
@@ -67,7 +67,9 @@ describe('QuestionsPage', () => {
     renderAt('/otazky');
 
     fireEvent.click(await screen.findByRole('radio', { name: 'Naposledy správně' }));
-    expect(await screen.findByRole('status')).toHaveTextContent('Nalezeny 2 otázky');
+    await waitFor(() => {
+      expect(screen.getByRole('status')).toHaveTextContent('Nalezeny 2 otázky');
+    });
     expect(screen.getByRole('link', { name: /Čas náleží v rámci skutkové podstaty do:/ })).toHaveTextContent('Správně');
 
     fireEvent.click(screen.getByRole('radio', { name: 'Naposledy špatně' }));
@@ -81,7 +83,12 @@ describe('QuestionsPage', () => {
     await excludeQuestion('079a98b8');
     renderAt('/otazky?testovani=vyrazene');
 
-    expect(await screen.findByRole('status')).toHaveTextContent('Nalezena 1 otázka');
+    expect(await screen.findByRole('status'), 'no count before the exclusions load').not.toHaveTextContent(
+      'Nalezeno 0 otázek',
+    );
+    await waitFor(() => {
+      expect(screen.getByRole('status')).toHaveTextContent('Nalezena 1 otázka');
+    });
     expect(screen.getByRole('link', { name: /Samosoudce okresního soudu/ })).toHaveTextContent('Vyřazená');
 
     fireEvent.click(screen.getByRole('radio', { name: 'Jen v testování' }));
@@ -95,7 +102,9 @@ describe('QuestionsPage', () => {
 
     fireEvent.click(await screen.findByRole('radio', { name: /Jen těžké/ }));
 
-    expect(screen.getByRole('status')).toHaveTextContent('Nalezena 1 otázka');
+    await waitFor(() => {
+      expect(screen.getByRole('status')).toHaveTextContent('Nalezena 1 otázka');
+    });
     expect(screen.getByRole('link', { name: /Samosoudce okresního soudu/ })).toHaveTextContent('Těžká');
   });
 });

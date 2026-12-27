@@ -156,9 +156,15 @@ export function QuestionsPage() {
       : []),
   ];
 
+  // Only the count waits, as a non-breaking space that keeps its line: the scroll restoration needs the list at once.
+  const loading =
+    (state !== undefined && last === undefined) ||
+    (testing !== undefined && excluded === undefined) ||
+    (hardOnly && hard === undefined);
   const foundForm = plural.select(found.length);
-  const summary =
-    foundForm === 'one'
+  const summary = loading
+    ? '\u00a0'
+    : foundForm === 'one'
       ? `Nalezena ${String(found.length)} otázka`
       : foundForm === 'few'
         ? `Nalezeny ${String(found.length)} otázky`
