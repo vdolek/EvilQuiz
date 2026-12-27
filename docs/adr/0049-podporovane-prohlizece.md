@@ -2,7 +2,7 @@
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-12-26
-- **Oblast:** Testování a kvalita
+- **Oblast:** Frontend a UI
 - **Důvod:** odvozený
 
 ## Kontext
