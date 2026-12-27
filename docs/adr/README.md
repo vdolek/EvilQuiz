@@ -80,7 +80,7 @@ vybíralo. Co už říká jiný dokument nebo pravidlo, neopisuje a odkazuje na 
 | [0033](0033-pokyny-pro-ai.md) | Pokyny pro AI tvoří `CLAUDE.md` jako mapa a krátká pravidla v `.claude/rules/`, jejichž délku hlídá CI | Práce s AI | 2026-11-29 | Platí |
 | [0034](0034-zmeny-pokynu-a-otazky.md) | Pokyny pro AI mění jen vlastník a nejasnost je otázka položená před prací | Práce s AI | 2026-11-29 | Platí |
 | [0035](0035-ai-a-pull-requesty.md) | AI pracuje přes pull requesty; reviduje, schvaluje a slučuje jen vlastník | Práce s AI | 2026-11-29 | Nahrazeno [ADR-0043](0043-revize-pred-predanim.md) |
-| [0036](0036-hook-a-nastroje-pro-ai.md) | Repozitář nese pro AI jen pravidla a jeden hook, který připraví vzdálené prostředí | Práce s AI | 2026-11-29 | Platí |
+| [0036](0036-hook-a-nastroje-pro-ai.md) | Repozitář nese pro AI jen pravidla, hook, který připraví vzdálené prostředí, a nastavení lokálního náhledu | Práce s AI | 2026-11-29 | Platí |
 | [0037](0037-komentare-od-ai.md) | Studijní komentáře píše AI a každý ověřuje druhý, nezávislý agent proti zdrojům | Práce s AI | 2026-11-29 | Platí |
 | [0038](0038-jazyk-a-styl-textu.md) | Texty v repozitáři a na GitHubu jsou anglicky, rozhraní česky; píše se stručně | Dokumentace a pravidla repozitáře | 2026-11-29 | Nahrazeno [ADR-0042](0042-jazyk-textu.md) |
 | [0039](0039-verejny-repozitar-a-licence.md) | Repozitář je veřejný, software proprietární a do repozitáře nepatří osobní údaje ani tajné hodnoty | Dokumentace a pravidla repozitáře | 2026-11-29 | Platí |

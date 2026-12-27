@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "evilquiz",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev", "--port", "5173"],
+      "cwd": "src",
+      "port": 5173
+    }
+  ]
+}
