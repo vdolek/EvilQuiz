@@ -57,9 +57,12 @@ odvozeno: z přehledu pull requestů má být vidět, na kom který čeká, bez 
   zapisovat. Pull request, který zavře sám Dependabot, si `ci-failed` ponechá.
 - Komentáře v konverzaci a výsledky CI zpracuje workflow z větve `master`. Reakce na ně proto platí,
   až když v ní workflow je.
-- Běhy workflow na sebe nečekají. Ze dvou štítků stavu zůstane ten, který AI nebo vlastník přidali
-  naposled, ať doběhne kterýkoli běh první. Jen `agent-done` ustoupí pozdějšímu
+- Běhy workflow na sebe nečekají. Ze dvou štítků stavu, které přidali AI nebo vlastník, zůstane ten
+  poslední, ať doběhne kterýkoli běh první. Jen `agent-done` ustoupí pozdějšímu
   `waiting-for-agent` od workflow.
+- Štítek od workflow další běh nespustí. Když AI nebo vlastník přidají štítek ve chvíli, kdy stav mění
+  workflow, můžou proto zůstat dva. Srovná je až další přidaný štítek stavu nebo další změna
+  stavu od workflow.
 - Push ani úspěšné CI stav nemění. Kdo na předaném pull requestu znovu pracuje, přepne štítek sám,
   i když review dokončil dřív, než zmizel `ci-failed`.
 - Překročený časový limit hlásí GitHub také jako zrušení. Workflow ho pozná podle textu poznámky
