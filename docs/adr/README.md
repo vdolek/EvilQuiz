@@ -68,7 +68,7 @@ Oblast určuje téma rozhodnutí, ne místo, kde se projeví:
 | [0019](0019-ikony-aplikace.md) | Ikony aplikace vznikají při sestavení z jediného SVG loga | Frontend a UI | 2026-12-08 | Platí |
 | [0020](0020-bez-prihlaseni.md) | Aplikace nemá přihlášení ani účty | Bezpečnost a přihlášení | 2026-11-29 | Platí |
 | [0021](0021-csp-a-bezpecnostni-hlavicky.md) | Přísnou CSP a bezpečnostní hlavičky posílá nginx v image; TLS končí před ním | Bezpečnost a přihlášení | 2026-11-29 | Platí |
-| [0022](0022-opravneni-workflow.md) | Workflow běží s nejmenšími oprávněními a image nese atestaci původu | CI, verze a závislosti | 2026-11-29 | Platí |
+| [0022](0022-opravneni-workflow.md) | Workflow běží s nejmenšími oprávněními a image nese attestation | CI, verze a závislosti | 2026-11-29 | Platí |
 | [0023](0023-testy.md) | Testy hlídají logiku a data, ne značkování; jedno chování se testuje na jedné vrstvě | Testování a kvalita | 2026-11-29 | Platí |
 | [0024](0024-lint-a-typy.md) | Pravidla kódu vynucuje ESLint a striktní TypeScript; nález se opravuje v kódu | Testování a kvalita | 2026-11-29 | Platí |
 | [0025](0025-snimky-v-pull-requestu.md) | Pull request, který mění obrazovku, nese snímky desktopu i mobilu z větve `docs/images` | Práce s AI | 2026-11-29 | Platí |
@@ -76,7 +76,7 @@ Oblast určuje téma rozhodnutí, ne místo, kde se projeví:
 | [0027](0027-publikace-obrazu-a-verze.md) | Image se publikuje do GHCR: `edge` z větve `master`, číslované verze z GitHub Release | CI, verze a závislosti | 2026-12-25 | Platí |
 | [0028](0028-zavislosti.md) | Závislosti aktualizuje Dependabot týdně, ve skupinách a s odkladem; o jejich změně rozhoduje vlastník | CI, verze a závislosti | 2026-12-14 | Platí |
 | [0029](0029-obraz-s-nginx.md) | Image je neprivilegovaný nginx, který servíruje statický build na portu 8080 | Nasazení a provoz | 2026-11-29 | Platí |
-| [0030](0030-automaticke-nasazeni.md) | Publikovaný image se nasazuje sám: `edge` do zkušebního prostředí, vydání do produkce | Nasazení a provoz | 2026-12-24 | Platí |
+| [0030](0030-automaticke-nasazeni.md) | Publikovaný image se nasazuje sám: `edge` na staging, vydání do produkce | Nasazení a provoz | 2026-12-24 | Platí |
 | [0031](0031-cache-a-chunky.md) | Soubory s hashem v názvu se cachují natrvalo, vstupní soubory se vždy ověřují a obsah i knihovny mají vlastní chunk | Nasazení a provoz | 2026-11-30 | Platí |
 | [0032](0032-nic-neopousti-prohlizec.md) | Aplikace záměrně nemá žádnou telemetrii a z prohlížeče nic neodchází | Telemetrie | 2026-11-29 | Platí |
 | [0033](0033-pokyny-pro-ai.md) | Pokyny pro AI tvoří `CLAUDE.md` jako mapa a krátká pravidla v `.claude/rules/`, jejichž délku hlídá CI | Práce s AI | 2026-11-29 | Platí |

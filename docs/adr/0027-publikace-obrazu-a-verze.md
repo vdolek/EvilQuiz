@@ -19,7 +19,7 @@ verze.
   ručně, když chce verzi nasadit do produkce.
 - Verze sestavení je u vydání číslo jeho tagu, u jiného sestavení
   `<poslední vydání>-edge.<počet commitů od něj>` a u lokálního `0.0.0`. `package.json` verzi nenese.
-- Image nese štítky licence a dodavatele a atestaci původu
+- Image nese štítky licence a dodavatele a attestation
   ([ADR-0022](0022-opravneni-workflow.md)).
 
 ## Zvažované alternativy
