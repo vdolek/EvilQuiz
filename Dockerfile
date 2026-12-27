@@ -3,7 +3,7 @@
 FROM node:26-alpine AS build
 WORKDIR /app
 
-COPY src/package.json src/pnpm-lock.yaml ./
+COPY src/package.json src/pnpm-lock.yaml src/pnpm-workspace.yaml ./
 RUN npm install --global --no-audit --no-fund "$(node -p 'require("./package.json").packageManager')" \
     && pnpm install --frozen-lockfile
 
