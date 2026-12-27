@@ -8,33 +8,45 @@ je česky a počítá stejně s desktopem i mobilem.
 > Neuděluje se žádné právo software spouštět, kopírovat, měnit ani šířit; viz
 > [LICENSE.txt](LICENSE.txt). Před jakýmkoli použitím se zeptejte.
 
-## Stack
+## Technologie
 
 Vite, React s React Compilerem, TypeScript, CSS Modules nad designovými tokeny s vlastními
 komponentami, React Router, Dexie nad IndexedDB, vite-plugin-pwa (Workbox). Vitest s Testing Library,
-Playwright. ESLint a Prettier.
+Playwright. ESLint a Prettier. Statický build servíruje nginx.
 
-Mapa projektu a konvence: [CLAUDE.md](CLAUDE.md) a `.claude/rules/` (anglicky). Rozhodnutí a jejich
-důvody: [docs/adr/](docs/adr/README.md).
+Mapa projektu a příkazy: [CLAUDE.md](CLAUDE.md); konvence: `.claude/rules/` (anglicky); rozhodnutí
+a jejich důvody: [docs/adr/](docs/adr/README.md). Nasazení: [deploy/README.md](deploy/README.md).
+
+## Rozvržení repozitáře
+
+- `src/` projekt aplikace: kód, testy a konfigurace nástrojů.
+- `deploy/` popis nasazení, ukázkový Compose a konfigurace nginx.
+- `docs/` rozhodnutí, podklady otázek a postupy.
+- `.github/` workflow, šablony a skripty.
 
 ## Lokální vývoj
 
-Předpoklady: Node.js podle `src/.node-version` (nejméně 26) a pnpm podle `packageManager`
-v `src/package.json` (`npm install --global pnpm`; pnpm se pak samo přepne na připnutou verzi).
+### Předpoklady
+
+Node.js podle `src/.node-version` (nejméně 26) a pnpm podle `packageManager` v `src/package.json`
+(`npm install --global pnpm`; pnpm se pak samo přepne na připnutou verzi).
+
+### Sestavení a spuštění
 
 Projekt aplikace je `src/`; všechny příkazy se pouštějí odtud.
 
 ```
 cd src
 pnpm install
-pnpm exec playwright install chromium-headless-shell   # jednou, kvůli pnpm e2e
 pnpm dev                                               # http://localhost:5173
-pnpm verify                                            # vše, co běží v CI
 ```
 
 Service worker je jen v produkčním buildu: `pnpm build && pnpm preview` ho servíruje na
 `http://localhost:4173`.
 
-## Nasazení
+### Testy
 
-Image, jeho tagy, spuštění a výměnu klíčů popisuje [deploy/README.md](deploy/README.md).
+```
+pnpm exec playwright install chromium-headless-shell   # jednou, kvůli pnpm e2e
+pnpm verify                                            # vše, co běží v CI
+```

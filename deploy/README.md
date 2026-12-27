@@ -3,6 +3,19 @@
 Image a jeho spuštění. Jak se publikovaný image nasazuje sám, říká
 [ADR-0030](../docs/adr/0030-automaticke-nasazeni.md).
 
+## Image
+
+Sestavuje se z `Dockerfile` v kořeni repozitáře: `node` sestaví statický build a neprivilegovaný
+nginx ho servíruje na portu 8080. `HEALTHCHECK` volá `/healthz` přes `wget` z busyboxu, mimo proxy
+z prostředí. `/version` vrací verzi, commit a datum sestavení.
+
+Sestavení a spuštění z repozitáře:
+
+```
+docker build -t evilquiz .   # z kořene repozitáře
+docker run --rm -p 8080:8080 evilquiz
+```
+
 ## Tagy v registru
 
 - Větev `master` publikuje `ghcr.io/vdolek/evilquiz:edge` a `:master-<sha>`.
@@ -12,31 +25,12 @@ Image a jeho spuštění. Jak se publikovaný image nasazuje sám, říká
 
 Build z větve `master` má verzi `<poslední vydání>-edge.<počet commitů od něj>`.
 
-## Image
+## Konfigurace
 
-Image je nginx, který servíruje statický build na portu 8080. Na `/healthz` odpovídá kontrole stavu
-a na `/version` vrací verzi, commit a datum sestavení. TLS končí před ním; mimo `localhost` potřebuje
-service worker HTTPS.
+Aplikace nemá žádnou proměnnou prostředí ani tajemství. `.env` pro Compose určuje jen tag image
+(`EVILQUIZ_TAG`, výchozí `latest`) a port hostitele (`EVILQUIZ_PORT`, výchozí `8080`).
 
-Sestavení a spuštění z repozitáře:
-
-```
-docker build -t evilquiz .   # z kořene repozitáře
-docker run --rm -p 8080:8080 evilquiz
-```
-
-## Compose
-
-`docker-compose.yml` je ukázkové nasazení: spouští publikovaný image za reverzní proxy, na které končí
-TLS. Tag image a port hostitele určuje `.env` (v `.gitignore`; klíče popisuje `.env.example`).
-
-```
-cd deploy
-cp .env.example .env
-docker compose up -d
-```
-
-## Klíče a tokeny
+## Výměna klíčů a tokenů
 
 Mění se jen při podezření na únik nebo při vypršení
 ([ADR-0048](../docs/adr/0048-vymena-klicu-a-tokenu.md)). Workflow používají dva tokeny. Aplikace, image
@@ -66,3 +60,22 @@ publikují dál a nasazené verze běží. Zmeškané nasazení se dožene ručn
 
 GitHub ho vydá každému jobu a po jeho skončení zneplatní. Nikde se neukládá a ručně se nemění. Workflow
 `Docker` se jím přihlašuje do GHCR, workflow `Agent state` jím mění štítky a píše komentáře.
+
+## Reverzní proxy
+
+TLS končí před image na reverzní proxy; image mluví HTTP. Mimo `localhost` potřebuje service worker
+HTTPS.
+
+## Sondy
+
+`/healthz` odpovídá `200`, když nginx běží.
+
+## Stack Compose
+
+`docker-compose.yml` je ukázkové nasazení: spouští publikovaný image za reverzní proxy. Proměnné drží
+`.env` vedle něj (je v `.gitignore`, klíče popisuje `.env.example`).
+
+```
+cp .env.example .env
+docker compose up -d
+```
