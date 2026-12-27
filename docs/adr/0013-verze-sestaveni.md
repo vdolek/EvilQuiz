@@ -2,7 +2,7 @@
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-12-25
-- **Oblast:** API a integrace
+- **Oblast:** CI, verze a závislosti
 - **Důvod:** potvrzený vlastníkem
 
 ## Kontext

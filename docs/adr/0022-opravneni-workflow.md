@@ -2,7 +2,7 @@
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
-- **Oblast:** Bezpečnost a přihlášení
+- **Oblast:** CI, verze a závislosti
 - **Důvod:** doložený
 
 ## Kontext

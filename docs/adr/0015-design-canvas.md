@@ -2,7 +2,7 @@
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-12-24
-- **Oblast:** Frontend a UI
+- **Oblast:** Práce s AI
 - **Důvod:** potvrzený vlastníkem
 
 ## Kontext
