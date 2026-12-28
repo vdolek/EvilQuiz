@@ -1,4 +1,4 @@
-# ADR-0054: Bezpečnostní hlavičky začínají zákazem všeho a nese je každá odpověď
+# ADR-0054: Bezpečnostní hlavičky posílá nginx v image ze souboru `security-headers.inc`
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-12-27
@@ -8,26 +8,24 @@
 ## Kontext
 
 Aplikace je statická a načítá jen vlastní soubory. Do tohoto rozhodnutí CSP povolovala vše z vlastního
-původu a hlavičky nesla jen `location`, která je sama vložila ([ADR-0021](0021-csp-a-bezpecnostni-hlavicky.md)).
+původu a hlavičky nesla jen `location`, která je sama vložila ([ADR-0021](superseded/0021-csp-a-bezpecnostni-hlavicky.md)).
 
 ## Rozhodnutí
 
-- Hlavičky jsou v `deploy/nginx/security-headers.inc` a nese je každá odpověď, i chybová.
-- CSP začíná zákazem všeho (`default-src 'none'`) a z vlastního původu povoluje jen druhy zdrojů,
-  které aplikace může potřebovat: skripty, styly, obrázky, písma, spojení, manifest a service worker.
-  Inline styly a skripty ani zdroje `data:` a `blob:` nedovoluje.
-- Vložení do rámce zakazuje CSP (`frame-ancestors 'none'`) i `X-Frame-Options`.
-- `Cross-Origin-Opener-Policy` a `Cross-Origin-Resource-Policy` jsou `same-origin`, `Referrer-Policy`
-  je `no-referrer`, `X-Content-Type-Options` je `nosniff`.
-- `Permissions-Policy` vypíná funkce prohlížeče, které aplikace nepoužívá: kameru, mikrofon, polohu,
-  snímání obrazovky, senzory, platby a zařízení přes USB, HID, MIDI a sériový port.
-- Každá direktiva `add_header` je na jednom řádku.
-- Image mluví HTTP. TLS končí na reverzní proxy před ním; HSTS image neposílá.
-- Komentáře k otázkám se renderují z Markdownu bez surového HTML.
+Sadu hlaviček, CSP, zákaz rámování a HSTS na proxy určuje
+[SHR-0018](shared/SHR-0018-bezpecnostni-hlavicky.md). Aplikace CSP nijak nerozšiřuje.
+
+- Hlavičky jsou v `deploy/nginx/security-headers.inc`, každá `add_header` na jednom řádku. Soubor
+  vkládá jen `server`; díky `add_header_inherit merge` ho `location` s vlastní hlavičkou nepřepíše.
+  Potřebuje nginx 1.29.3 nebo novější.
+- Image mluví HTTP, TLS končí na reverzní proxy.
+- Komentáře k otázkám se renderují z Markdownu (`react-markdown`) bez surového HTML.
+- Změna vykreslování Markdownu má i `/security-review`
+  ([SHR-0002](shared/SHR-0002-pull-requesty-review-a-slucovani.md)).
 
 ## Zvažované alternativy
 
-- `default-src 'self'` s výjimkami: platilo do tohoto rozhodnutí ([ADR-0021](0021-csp-a-bezpecnostni-hlavicky.md)). Povolovalo i druhy zdrojů, které aplikace
+- `default-src 'self'` s výjimkami: platilo do tohoto rozhodnutí ([ADR-0021](superseded/0021-csp-a-bezpecnostni-hlavicky.md)). Povolovalo i druhy zdrojů, které aplikace
   nepoužívá, třeba rámce a média.
 - `'unsafe-inline'` pro styly a `data:` a `blob:` pro obrázky: byly v první verzi. PR #7 je
   odstranil, protože je aplikace nepoužívá.
@@ -39,8 +37,6 @@ původu a hlavičky nesla jen `location`, která je sama vložila ([ADR-0021](00
   zablokoval.
 - Zalomená hodnota hlavičky vede za proxy k chybě 502 a bez proxy k zablokování obrázků (PR #6).
 - Nový druh zdroje, třeba video nebo rámec, potřebuje vlastní direktivu v CSP.
-- Soubor vkládá jen `server`. Díky `add_header_inherit merge` ho `location` s vlastní hlavičkou
-  nepřepíše. Direktiva potřebuje nginx 1.29.3 nebo novější.
 - Konfiguraci nginx nehlídá žádný automatický test; E2E běží proti náhledovému serveru Vite
   ([ADR-0023](0023-testy.md)).
 

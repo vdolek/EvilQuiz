@@ -13,6 +13,7 @@ Aplikace nemá backend ([ADR-0006](0006-spa-bez-backendu.md)) a mimo prohlíže�
 ## Rozhodnutí
 
 - Aplikace nemá přihlášení, účty, role ani ochranu obsahu. Sama přístup nijak neomezuje.
+- Celá aplikace je veřejně dostupná bez přihlášení.
 - Uživatelská data chrání jen to, že jsou v prohlížeči uživatele.
 
 ## Zvažované alternativy

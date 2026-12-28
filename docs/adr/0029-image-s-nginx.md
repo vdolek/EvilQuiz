@@ -21,6 +21,7 @@ proxy, která ukončuje TLS. Důvod volby nginx a neprivilegovaného image zapsa
 - Aplikace běží v kořeni domény; cestu pod prefixem nepodporuje.
 - `deploy/docker-compose.yml` je ukázkové nasazení publikovaného image. Kontejneru odebírá všechny
   capabilities a zakazuje získání nových práv.
+- Repozitář nasazení jen spouští. Prostředí, proxy ani doménu nepopisuje.
 
 ## Zvažované alternativy
 
@@ -34,6 +35,11 @@ proxy, která ukončuje TLS. Důvod volby nginx a neprivilegovaného image zapsa
 - Licence putuje s image, protože image je ve veřejném registru bez repozitáře kolem sebe
   (komentář v `Dockerfile`).
 - Nasazení pod cestou by vyžadovalo změnit sestavení i konfiguraci nginx.
+- Týdenní sestavení `edge` opravy základního image nepřináší: balíčky zamyká `pnpm-lock.yaml`
+  a `Dockerfile` systémové balíčky neinstaluje. Ověří jen, že `master` projde CI a sestaví se od
+  začátku.
+- Výkon se neměří a nemá stanovené meze. Dohled nad `/healthz` s upozorněním je odložený, ne
+  zamítnutý.
 
 ## Zdroje
 

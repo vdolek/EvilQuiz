@@ -1,4 +1,4 @@
-# ADR-0060: Nečekaná chyba otevře okno s popisem a podrobnostmi ke zkopírování
+# ADR-0060: Okno pro nečekané chyby nemá variantu pro API a otevře ho i neúspěšný zápis do databáze
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-12-28
@@ -12,29 +12,21 @@ ukázala vlastní stránka „Něco se pokazilo“ bez podrobností.
 
 ## Rozhodnutí
 
-- Okno otevře výjimka, kterou v prohlížeči nikdo nezachytil, odmítnutý příslib bez obsluhy a chyba
-  při vykreslení. Na místě toho, co se nevykreslilo, je pod oknem hláška s tlačítkem „Načíst stránku
-  znovu“.
-- Výpadek připojení, vypršený časový limit, přerušený požadavek a nenačtený chunk okno neotevřou.
-  Neúspěšný zápis do databáze ho otevře.
-- Okno má nadpis „Něco se pokazilo“, jednu větu o tom, co se stalo, rozbalovací „Podrobnosti“,
-  „Kopírovat“, „Zavřít“ a „Načíst stránku znovu“.
-- Podrobnosti nesou chybu, stránku, čas, verzi, prohlížeč a výpis volání. Parametry adres nenesou ani
-  text chyby a výpis volání.
+Okno, kdy se otevře a co nese, určuje [SHR-0026](shared/SHR-0026-okno-pro-necekane-chyby.md).
+
+- Okno otevře i chyba při vykreslení; na místě toho, co se nevykreslilo, je pod oknem hláška
+  s tlačítkem „Načíst stránku znovu“.
+- Neúspěšný zápis do databáze v prohlížeči okno otevře.
+- Aplikace nemá API, takže okno nemá variantu pro odpověď 5xx, ID trasy ani požadavek.
 - Když kopírování selže, podrobnosti se rozbalí a tlačítko to řekne.
-- Aplikace nemá API ([ADR-0006](0006-spa-bez-backendu.md)), takže okno nemá variantu pro odpověď 5xx,
-  ID trasy ani požadavek.
-- Dokud je okno otevřené, další chyba ho nezmění.
-- Chyby z prohlížeče se nikam neposílají ([ADR-0032](0032-nic-neopousti-prohlizec.md)).
+- Z prohlížeče se chyby nikam neposílají.
 
 ## Zvažované alternativy
 
-- Vlastní stránka chyby: platila dosud. Zahodila, co bylo na stránce, a neřekla, co se stalo.
-- Otevírat okno i při výpadku připojení: na mobilu je běžný a aplikace funguje offline.
+- Jiné varianty zapsané nejsou.
 
 ## Důsledky
 
-- Text výjimky může obsahovat hodnotu, se kterou kód pracoval; uživatel ho před odesláním vidí.
 - Pád rozložení má po zavření okna jen hlášku s tlačítkem, bez navigace.
 
 ## Zdroje

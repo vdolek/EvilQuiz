@@ -1,7 +1,7 @@
 # Nasazení
 
 Image a jeho spuštění. Jak se publikovaný image nasazuje sám, říká
-[ADR-0030](../docs/adr/0030-automaticke-nasazeni.md).
+[SHR-0009](../docs/adr/shared/SHR-0009-produkce-a-staging.md).
 
 ## Image
 
@@ -22,7 +22,8 @@ docker run --rm -p 8080:8080 evilquiz
 - GitHub Release `vX.Y.Z` publikuje `:X.Y.Z`, `:X.Y`, `:X` a `:latest`.
 - Každé pondělí se `edge` sestaví znovu bez cache. Nový základní image tím nedostane: `Dockerfile` ho
   připíná na digest a posouvá ho sloučený pull request Dependabota
-  ([ADR-0062](../docs/adr/0062-pripnute-zakladni-image.md)). `latest` ho dostane s dalším vydáním.
+  ([SHR-0028](../docs/adr/shared/SHR-0028-pripnute-zakladni-image.md)). `latest` ho dostane s dalším
+  vydáním.
 
 Build z větve `master` má verzi `<poslední vydání>-edge.<počet commitů od něj>`.
 
@@ -34,8 +35,8 @@ Aplikace nemá žádnou proměnnou prostředí ani tajemství. `.env` pro Compos
 ## Výměna klíčů a tokenů
 
 Mění se jen při podezření na únik nebo při vypršení
-([ADR-0048](../docs/adr/0048-vymena-klicu-a-tokenu.md)). Workflow používají dva tokeny. Aplikace, image
-ani `deploy/.env` žádný klíč nemají a stažení image přihlášení nepotřebuje.
+([SHR-0013](../docs/adr/shared/SHR-0013-zranitelnosti-a-klice.md)). Workflow používají dva tokeny.
+Aplikace, image ani `deploy/.env` žádný klíč nemají a stažení image přihlášení nepotřebuje.
 
 ### `DOCKER_HOME_TOKEN`
 
@@ -45,7 +46,7 @@ který je uvedený v [docker-home.yml](../.github/workflows/docker-home.yml).
 
 Prostředí zakládá vlastník ručně a povoluje v něm jen větev `master` (Deployment branches and tags →
 Selected branches and tags → `master`). Secret repozitáře stejného jména existovat nesmí: přečetl by
-ho workflow z kterékoli větve ([ADR-0061](../docs/adr/0061-token-nasazeni-v-prostredi.md)).
+ho workflow z kterékoli větve ([SHR-0027](../docs/adr/shared/SHR-0027-token-nasazeni-v-prostredi.md)).
 
 Při podezření na únik nejdřív starý token smažte (krok 4). Jinak se maže až po ověření nového.
 

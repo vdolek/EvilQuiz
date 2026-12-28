@@ -9,8 +9,8 @@ paths:
 - The design canvas (`screens.md`) is binding on values; code follows it, never the other way round.
   A replaced board is titled `Nahrazeno – …`.
 - Components are our own `Eq` primitives in `src/app/components/eq/`; a screen composes them and adds
-  no styles of its own. A primitive is added when a screen needs it. A library only positions
-  floating elements (`@floating-ui/react`); modal and date stay native.
+  no styles of its own. A primitive is added when a screen needs it. A library only does
+  layout and positioning (`@floating-ui/react`); modal and date stay native.
 - Styles are CSS Modules, one beside each component. The design tokens, fonts included, are in
   `src/app/styles/tokens.css`.
 - Mobile first: the base rules are the phone layout, `@media (min-width: 48rem)` adds the desktop
