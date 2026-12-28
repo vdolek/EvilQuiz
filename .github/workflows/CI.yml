@@ -2,6 +2,8 @@ name: CI
 
 # Every pull request, whatever it targets. Docker.yml calls this workflow for master and releases,
 # so an image is only published from a commit that passed it.
+# A pull request to master that changes only docs/adr/ skips the steps the ADRs cannot affect; the jobs still
+# run, so the required checks report.
 on:
   pull_request:
   workflow_call:
@@ -29,6 +31,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The merge commit and its parents, for adr-only.sh
+          fetch-depth: 2
+
+      - name: Find out whether only ADRs change
+        id: changes
+        # A stacked pull request runs everything: a change of its base starts no new run
+        if: github.base_ref == 'master'
+        run: ../.github/scripts/adr-only.sh >> "$GITHUB_OUTPUT"
 
       # Reads the version from packageManager in package.json
       - name: Setup pnpm
@@ -53,21 +63,27 @@ jobs:
         run: pnpm adr-check
 
       - name: Check formatting
+        if: steps.changes.outputs.adr_only != 'true'
         run: pnpm format:check
 
       - name: Lint
+        if: steps.changes.outputs.adr_only != 'true'
         run: pnpm lint
 
       - name: Build
+        if: steps.changes.outputs.adr_only != 'true'
         run: pnpm build
 
       - name: Unit tests
+        if: steps.changes.outputs.adr_only != 'true'
         run: pnpm test
 
       - name: Install Playwright browser
+        if: steps.changes.outputs.adr_only != 'true'
         run: pnpm exec playwright install --with-deps chromium-headless-shell
 
       - name: E2E tests
+        if: steps.changes.outputs.adr_only != 'true'
         run: pnpm e2e
 
       - name: Upload Playwright report
@@ -93,11 +109,21 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The merge commit and its parents, for adr-only.sh
+          fetch-depth: 2
+
+      - name: Find out whether only ADRs change
+        id: changes
+        # A stacked pull request runs everything: a change of its base starts no new run
+        if: github.base_ref == 'master'
+        run: .github/scripts/adr-only.sh >> "$GITHUB_OUTPUT"
 
       - name: Build the image
+        if: steps.changes.outputs.adr_only != 'true'
         run: docker build --tag app:ci .
 
       - name: Start the application and ask whether it answers
+        if: steps.changes.outputs.adr_only != 'true'
         run: |
           docker run --detach --name app --publish 127.0.0.1:8080:8080 app:ci
           curl --fail --silent --show-error --max-time 5 --retry 30 --retry-delay 2 --retry-all-errors \
