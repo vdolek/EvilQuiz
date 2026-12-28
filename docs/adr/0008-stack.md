@@ -14,10 +14,11 @@ verze TypeScriptu.
 
 - Sestavení dělá Vite. Rozhraní je React s React Compilerem; memoizuje kompilátor, ruční memoizaci
   zakazuje lint ([ADR-0024](0024-lint-a-typy.md)). Komponenty jsou jen funkční.
-- TypeScript běží ve striktním režimu a drží se na verzi 6.0 (`~6.0`), dokud `typescript-eslint`
+- TypeScript běží ve striktním režimu a drží se na verzi 6.0, dokud `typescript-eslint`
   nepodporuje TypeScript 7.
 - Směruje React Router; trasy jsou v `routes.ts`.
-- Správce balíčků je pnpm ve verzi z `packageManager`, Node.js podle `src/.node-version`.
+- Správce balíčků je pnpm ve verzi z `packageManager`, Node.js podle `src/.node-version`. Balíčky mají
+  přesné verze ([ADR-0057](0057-presne-verze-balicku.md)).
 
 ## Zvažované alternativy
 
