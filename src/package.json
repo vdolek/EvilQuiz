@@ -19,7 +19,8 @@
     "e2e": "playwright test",
     "screenshots": "node scripts/screenshots.ts",
     "ai-check": "node ../.github/scripts/check-instruction-limits.ts",
-    "verify": "pnpm ai-check && pnpm format:check && pnpm lint && pnpm build && pnpm test && pnpm e2e"
+    "adr-check": "node ../.github/scripts/check-adr-references.mjs",
+    "verify": "pnpm ai-check && pnpm adr-check && pnpm format:check && pnpm lint && pnpm build && pnpm test && pnpm e2e"
   },
   "dependencies": {
     "dexie": "4.4.7",

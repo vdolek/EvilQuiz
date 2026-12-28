@@ -49,6 +49,9 @@ jobs:
       - name: Check instruction length limits
         run: pnpm ai-check
 
+      - name: Check the ADR references
+        run: pnpm adr-check
+
       - name: Check formatting
         run: pnpm format:check
 
