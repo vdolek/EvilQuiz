@@ -2,7 +2,7 @@
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
-- **Oblast:** Testování a kvalita
+- **Oblast:** Práce s AI
 - **Důvod:** potvrzený vlastníkem
 
 ## Kontext

@@ -16,7 +16,7 @@ proxy, která ukončuje TLS. Důvod volby nginx a neprivilegovaného image zapsa
   portu 8080.
 - nginx vrací `index.html` pro neznámé cesty, komprimuje, odpovídá na `/healthz` pro kontrolu běhu
   a na `/version` ([ADR-0013](0013-verze-sestaveni.md)). Hlavičky řeší
-  [ADR-0021](0021-csp-a-bezpecnostni-hlavicky.md), cache [ADR-0031](0031-cache-a-chunky.md).
+  [ADR-0054](0054-nejprisnejsi-bezpecnostni-hlavicky.md), cache [ADR-0031](0031-cache-a-chunky.md).
 - Image má `HEALTHCHECK` nad `/healthz` a nese `LICENSE.txt`.
 - Aplikace běží v kořeni domény; cestu pod prefixem nepodporuje.
 - `deploy/docker-compose.yml` je ukázkové nasazení publikovaného image. Kontejneru odebírá všechny

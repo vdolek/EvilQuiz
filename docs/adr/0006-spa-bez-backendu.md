@@ -13,7 +13,7 @@ aplikaci bez serverové části.
 ## Rozhodnutí
 
 - Aplikace je jednostránková aplikace v Reactu. Sestavení jsou statické soubory, které servíruje
-  nginx z image ([ADR-0029](0029-obraz-s-nginx.md)).
+  nginx z image ([ADR-0029](0029-image-s-nginx.md)).
 - Není žádný aplikační server, serverová databáze ani API. Obsah je součástí balíčku
   ([ADR-0010](0010-obsah-jako-json.md)), uživatelská data jsou v prohlížeči
   ([ADR-0011](0011-indexeddb-a-dexie.md)).

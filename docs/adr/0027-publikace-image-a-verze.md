@@ -7,7 +7,7 @@
 
 ## Kontext
 
-Aplikace se dodává jako image kontejneru ([ADR-0029](0029-obraz-s-nginx.md)). Tagy image jsou
+Aplikace se dodává jako image kontejneru ([ADR-0029](0029-image-s-nginx.md)). Tagy image jsou
 z 2026-11-29, číslování sestavení z 2026-12-25. Schéma má odlišit průběžný stav větve od vydané
 verze.
 
@@ -19,7 +19,7 @@ verze.
   ručně, když chce verzi nasadit do produkce.
 - Verze sestavení je u vydání číslo jeho tagu, u jiného sestavení
   `<poslední vydání>-edge.<počet commitů od něj>` a u lokálního `0.0.0`. `package.json` verzi nenese.
-- Image nese štítky licence a dodavatele a atestaci původu
+- Image nese štítky licence a dodavatele a attestation
   ([ADR-0022](0022-opravneni-workflow.md)).
 
 ## Zvažované alternativy

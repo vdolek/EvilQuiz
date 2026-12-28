@@ -54,11 +54,11 @@ Při podezření na únik nejdřív starý token smažte (krok 4). Jinak se maž
    vytvořte nový token: přístup jen k cílovému repozitáři, oprávnění _Actions: Read and write_.
 2. Vložte ho jako novou hodnotu secretu `DOCKER_HOME_TOKEN`.
 3. Spusťte ručně workflow `Update docker-home` z větve `master` s verzí `edge`. Úspěšný běh token
-   ověří a znovu spustí nasazení `edge` do zkušebního prostředí.
+   ověří a znovu spustí nasazení `edge` na staging.
 4. Smažte starý token.
 
 Co se rozbije: od smazání nebo vypršení starého tokenu do uložení nového workflow
-`Update docker-home` selže a nová verze se nenasadí do zkušebního prostředí ani do produkce. Image se
+`Update docker-home` selže a nová verze se nenasadí na staging ani do produkce. Image se
 publikují dál a nasazené verze běží. Zmeškané nasazení se dožene ručním spuštěním workflow s verzí
 `edge` nebo s číslem vydání bez `v`.
 

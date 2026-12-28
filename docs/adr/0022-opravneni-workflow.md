@@ -1,8 +1,8 @@
-# ADR-0022: Workflow běží s nejmenšími oprávněními a image nese atestaci původu
+# ADR-0022: Workflow běží s nejmenšími oprávněními a image nese attestation
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
-- **Oblast:** Bezpečnost a přihlášení
+- **Oblast:** CI, verze a závislosti
 - **Důvod:** doložený
 
 ## Kontext
@@ -15,7 +15,7 @@ Workflow sestavují kód z pull requestů a publikují image do veřejného regi
   má jen job, který image publikuje. Workflow nasazení nemá oprávnění žádná, workflow štítků jen
   `pull-requests: write`, `issues: write` a `checks: read` ([ADR-0044](0044-stitky-stavu-pull-requestu.md)).
 - Každý checkout má `persist-credentials: false`.
-- Publikovaný image dostane atestaci původu sestavení, uloženou na GitHubu.
+- Publikovaný image dostane attestation o původu sestavení, uloženou na GitHubu.
 - Nasazení spouští token ze secretu, omezený na spouštění akcí
   ([ADR-0030](0030-automaticke-nasazeni.md)).
 

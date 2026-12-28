@@ -21,7 +21,7 @@ Pravidla pro kód stála jen v pokynech pro AI. Část z nich umí zkontrolovat 
 ## Zvažované alternativy
 
 - Pravidla jen jako text v pokynech: stav před PR #9. Pravidlo, které hlídá stroj, nejde přehlédnout
-  a nezabírá místo v pokynech ([ADR-0033](0033-pokyny-pro-ai.md)).
+  a nezabírá místo v pokynech ([ADR-0055](0055-delka-pokynu-jen-na-soubor.md)).
 - Výjimka komentářem v kódu: konfigurace ji dělá neúčinnou.
 
 ## Důsledky

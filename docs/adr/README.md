@@ -28,18 +28,20 @@ vybíralo. Co už říká jiný dokument nebo pravidlo, neopisuje a odkazuje na 
 
 ## Oblasti
 
-- Produkt a rozsah
-- Architektura
-- Data
-- API a integrace
-- Frontend a UI
-- Bezpečnost a přihlášení
-- Testování a kvalita
-- CI, verze a závislosti
-- Nasazení a provoz
-- Telemetrie
-- Práce s AI
-- Dokumentace a pravidla repozitáře
+Oblast určuje téma rozhodnutí, ne místo, kde se projeví:
+
+- Produkt a rozsah: k čemu aplikace je a co nedělá
+- Architektura: vrstvy, procesy, stack
+- Data: schéma, úložiště, enumerace, export
+- API a integrace: smlouva API, vnější zdroje
+- Frontend a UI: vzhled, ovládání, podporované prohlížeče, hlášení chyb
+- Bezpečnost a přihlášení: přihlášení, hlavičky, vyhledávače, tajemství, výměna klíčů, zranitelnosti
+- Testování a kvalita: rozsah testů, styl kódu, lint
+- CI, verze a závislosti: brána CI, oprávnění workflow, číslování a publikace image, balíčky
+- Nasazení a provoz: image, proxy, prostředí, dohled
+- Telemetrie: logy a trasy
+- Práce s AI: pull requesty, review, štítky, plán, kresba, snímky, instrukce
+- Dokumentace a pravidla repozitáře: ADR, jazyk, veřejnost repozitáře
 
 ## Rejstřík
 
@@ -57,27 +59,27 @@ vybíralo. Co už říká jiný dokument nebo pravidlo, neopisuje a odkazuje na 
 | [0010](0010-obsah-jako-json.md) | Otázky a komentáře jsou statický JSON v balíčku aplikace | Data | 2026-11-29 | Platí |
 | [0011](0011-indexeddb-a-dexie.md) | Uživatelská data žijí jen v IndexedDB a čtou se přes datovou vrstvu nad Dexie | Data | 2026-11-29 | Platí |
 | [0012](0012-denik-odpovedi-a-rozpracovane-behy.md) | Odpovědi tvoří deník; rozpracovaný kvíz a test i jejich výsledky se ukládají | Data | 2026-12-04 | Platí |
-| [0013](0013-verze-sestaveni.md) | Verzi sestavení ukazuje rozhraní a vrací ji `GET /version` | API a integrace | 2026-12-25 | Platí |
+| [0013](0013-verze-sestaveni.md) | Verzi sestavení ukazuje rozhraní a vrací ji `GET /version` | CI, verze a závislosti | 2026-12-25 | Platí |
 | [0014](0014-vlastni-komponenty.md) | Rozhraní tvoří vlastní komponenty `Eq` nad CSS Modules a tokeny, v jediném světlém vzhledu | Frontend a UI | 2026-11-29 | Platí |
-| [0015](0015-design-canvas.md) | Každá obrazovka se nejdřív nakreslí na design canvas, jediný a závazný zdroj návrhu | Frontend a UI | 2026-12-24 | Platí |
+| [0015](0015-design-canvas.md) | Každá obrazovka se nejdřív nakreslí na design canvas, jediný a závazný zdroj návrhu | Práce s AI | 2026-12-24 | Platí |
 | [0016](0016-desktop-i-mobil.md) | Desktop i mobil jsou rovnocenné; rozložení je mobile first s jediným breakpointem | Frontend a UI | 2026-11-29 | Platí |
 | [0017](0017-stabilni-rozlozeni.md) | Obsah obrazovky se při změně stavu nepohne | Frontend a UI | 2026-11-30 | Platí |
 | [0018](0018-trasy-url-a-klavesy.md) | Trasy jsou česky, filtry žijí v URL a kvíz i test jdou ovládat klávesnicí | Frontend a UI | 2026-11-29 | Platí |
 | [0019](0019-ikony-aplikace.md) | Ikony aplikace vznikají při sestavení z jediného SVG loga | Frontend a UI | 2026-12-08 | Platí |
 | [0020](0020-bez-prihlaseni.md) | Aplikace nemá přihlášení ani účty | Bezpečnost a přihlášení | 2026-11-29 | Platí |
-| [0021](0021-csp-a-bezpecnostni-hlavicky.md) | Přísnou CSP a bezpečnostní hlavičky posílá nginx v image; TLS končí před ním | Bezpečnost a přihlášení | 2026-11-29 | Platí |
-| [0022](0022-opravneni-workflow.md) | Workflow běží s nejmenšími oprávněními a image nese atestaci původu | Bezpečnost a přihlášení | 2026-11-29 | Platí |
+| [0021](0021-csp-a-bezpecnostni-hlavicky.md) | Přísnou CSP a bezpečnostní hlavičky posílá nginx v image; TLS končí před ním | Bezpečnost a přihlášení | 2026-11-29 | Nahrazeno [ADR-0054](0054-nejprisnejsi-bezpecnostni-hlavicky.md) |
+| [0022](0022-opravneni-workflow.md) | Workflow běží s nejmenšími oprávněními a image nese attestation | CI, verze a závislosti | 2026-11-29 | Platí |
 | [0023](0023-testy.md) | Testy hlídají logiku a data, ne značkování; jedno chování se testuje na jedné vrstvě | Testování a kvalita | 2026-11-29 | Platí |
 | [0024](0024-lint-a-typy.md) | Pravidla kódu vynucuje ESLint a striktní TypeScript; nález se opravuje v kódu | Testování a kvalita | 2026-11-29 | Platí |
-| [0025](0025-snimky-v-pull-requestu.md) | Pull request, který mění obrazovku, nese snímky desktopu i mobilu z větve `docs/images` | Testování a kvalita | 2026-11-29 | Platí |
+| [0025](0025-snimky-v-pull-requestu.md) | Pull request, který mění obrazovku, nese snímky desktopu i mobilu z větve `docs/images` | Práce s AI | 2026-11-29 | Platí |
 | [0026](0026-brana-ci.md) | Jedna brána CI platí pro pull requesty, `master` i vydání; do `master` vede jen schválený pull request | CI, verze a závislosti | 2026-11-29 | Platí |
-| [0027](0027-publikace-obrazu-a-verze.md) | Image se publikuje do GHCR: `edge` z větve `master`, číslované verze z GitHub Release | CI, verze a závislosti | 2026-12-25 | Platí |
+| [0027](0027-publikace-image-a-verze.md) | Image se publikuje do GHCR: `edge` z větve `master`, číslované verze z GitHub Release | CI, verze a závislosti | 2026-12-25 | Platí |
 | [0028](0028-zavislosti.md) | Závislosti aktualizuje Dependabot týdně, ve skupinách a s odkladem; o jejich změně rozhoduje vlastník | CI, verze a závislosti | 2026-12-14 | Platí |
-| [0029](0029-obraz-s-nginx.md) | Image je neprivilegovaný nginx, který servíruje statický build na portu 8080 | Nasazení a provoz | 2026-11-29 | Platí |
-| [0030](0030-automaticke-nasazeni.md) | Publikovaný image se nasazuje sám: `edge` do zkušebního prostředí, vydání do produkce | Nasazení a provoz | 2026-12-24 | Platí |
+| [0029](0029-image-s-nginx.md) | Image je neprivilegovaný nginx, který servíruje statický build na portu 8080 | Nasazení a provoz | 2026-11-29 | Platí |
+| [0030](0030-automaticke-nasazeni.md) | Publikovaný image se nasazuje sám: `edge` na staging, vydání do produkce | Nasazení a provoz | 2026-12-24 | Platí |
 | [0031](0031-cache-a-chunky.md) | Soubory s hashem v názvu se cachují natrvalo, vstupní soubory se vždy ověřují a obsah i knihovny mají vlastní chunk | Nasazení a provoz | 2026-11-30 | Platí |
 | [0032](0032-nic-neopousti-prohlizec.md) | Aplikace záměrně nemá žádnou telemetrii a z prohlížeče nic neodchází | Telemetrie | 2026-11-29 | Platí |
-| [0033](0033-pokyny-pro-ai.md) | Pokyny pro AI tvoří `CLAUDE.md` jako mapa a krátká pravidla v `.claude/rules/`, jejichž délku hlídá CI | Práce s AI | 2026-11-29 | Platí |
+| [0033](0033-pokyny-pro-ai.md) | Pokyny pro AI tvoří `CLAUDE.md` jako mapa a krátká pravidla v `.claude/rules/`, jejichž délku hlídá CI | Práce s AI | 2026-11-29 | Nahrazeno [ADR-0055](0055-delka-pokynu-jen-na-soubor.md) |
 | [0034](0034-zmeny-pokynu-a-otazky.md) | Pokyny pro AI mění jen vlastník a nejasnost je otázka položená před prací | Práce s AI | 2026-11-29 | Platí |
 | [0035](0035-ai-a-pull-requesty.md) | AI pracuje přes pull requesty; reviduje, schvaluje a slučuje jen vlastník | Práce s AI | 2026-11-29 | Nahrazeno [ADR-0043](0043-revize-pred-predanim.md) |
 | [0036](0036-hook-a-nastroje-pro-ai.md) | Repozitář nese pro AI jen pravidla, hook, který připraví vzdálené prostředí, a nastavení lokálního náhledu | Práce s AI | 2026-11-29 | Platí |
@@ -98,3 +100,6 @@ vybíralo. Co už říká jiný dokument nebo pravidlo, neopisuje a odkazuje na 
 | [0051](0051-vykon-a-dohled.md) | Výkon se neměří a dohled s upozorněními se zatím neřeší | Nasazení a provoz | 2026-12-26 | Platí |
 | [0052](0052-bezpecnostni-funkce-z-oficialnich-knihoven.md) | Bezpečnostní funkce se berou z oficiálních knihoven | Bezpečnost a přihlášení | 2026-12-26 | Platí |
 | [0053](0053-prohlizec-pro-ai.md) | AI zkouší v prohlížeči přes rozšíření Claude in Chrome | Práce s AI | 2026-12-28 | Platí |
+| [0054](0054-nejprisnejsi-bezpecnostni-hlavicky.md) | Bezpečnostní hlavičky začínají zákazem všeho a nese je každá odpověď | Bezpečnost a přihlášení | 2026-12-27 | Platí |
+| [0055](0055-delka-pokynu-jen-na-soubor.md) | Pokyny pro AI jsou `CLAUDE.md` a krátká pravidla a CI hlídá jen délku jednoho souboru | Práce s AI | 2026-12-27 | Platí |
+| [0056](0056-bez-exportu-dat-uzivatele.md) | Aplikace záměrně nenabízí export dat uživatele | Data | 2026-12-28 | Platí |
