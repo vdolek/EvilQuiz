@@ -25,5 +25,6 @@ COPY LICENSE.txt /usr/share/licenses/evilquiz/LICENSE.txt
 
 EXPOSE 8080
 
+# -Y off: busybox wget would send the probe through http_proxy and ignores no_proxy.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-    CMD wget --quiet --spider http://127.0.0.1:8080/healthz || exit 1
+    CMD wget -Y off --quiet --spider http://127.0.0.1:8080/healthz || exit 1
