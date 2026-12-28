@@ -108,3 +108,4 @@ Oblast určuje téma rozhodnutí, ne místo, kde se projeví:
 | [0059](0059-snimky-pred-a-po.md) | Popis pull requestu končí tabulkou snímků před změnou a po ní | Práce s AI | 2026-12-28 | Platí |
 | [0060](0060-okno-pro-necekane-chyby.md) | Nečekaná chyba otevře okno s popisem a podrobnostmi ke zkopírování | Frontend a UI | 2026-12-28 | Platí |
 | [0061](0061-token-nasazeni-v-prostredi.md) | Token nasazení je secret prostředí `docker-home`, které smí použít jen větev `master` | Bezpečnost a přihlášení | 2026-12-28 | Platí |
+| [0062](0062-pripnute-zakladni-image.md) | Základní image jsou připnuté na tag a digest; obojí posouvá Dependabot | CI, verze a závislosti | 2026-12-28 | Platí |

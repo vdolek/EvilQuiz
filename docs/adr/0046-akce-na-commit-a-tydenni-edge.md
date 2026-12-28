@@ -15,7 +15,8 @@ v `master` a vrstvy mohla dál držet cache.
 
 - Každá akce ve workflow je připnutá na commit, s verzí v komentáři. Novou verzi přináší
   Dependabot.
-- `edge` se v pondělí v 03:17 UTC sestaví z `master` bez cache a s čerstvými základními image.
+- `edge` se v pondělí v 03:17 UTC sestaví z `master` bez cache. Základní image určuje digest
+  v `Dockerfile` ([ADR-0062](0062-pripnute-zakladni-image.md)).
 - Plán drží vlastní workflow `weekly-edge.yml`, které volá `Docker.yml`.
 - Vydání sdílenou cache nečte ani do ní nezapisuje.
 - Sestavení z jedné větve čekají ve frontě, takže se žádné neztratí a starší commit
@@ -33,7 +34,7 @@ v `master` a vrstvy mohla dál držet cache.
 
 ## Důsledky
 
-- Týdenní sestavení opraví jen staging. Produkce opravy dostane s dalším vydáním.
+- Týdenní sestavení opravy základních image nepřináší ([ADR-0062](0062-pripnute-zakladni-image.md)).
   Když na stagingu běží vydání ze stejného commitu, týdenní `edge` ho nenahradí.
 - Po 60 dnech bez aktivity se týdenní sestavení zastaví, dokud ho někdo znovu nezapne.
 - Sestavení vydání trvá déle.

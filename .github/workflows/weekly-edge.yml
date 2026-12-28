@@ -1,8 +1,10 @@
 name: Weekly edge
 
-# Rebuilds edge without the cache, which picks up the security updates of the base images and the
-# system packages. The schedule stands apart from Docker.yml, because GitHub disables a workflow with
-# a schedule after 60 days without activity in the repository and releases have to keep publishing.
+# Rebuilds edge without the cache, which shows that master still passes CI and builds from scratch. It
+# brings no newer base image or package: the Dockerfile pins the base images by digest and
+# pnpm-lock.yaml the packages. The schedule stands apart from Docker.yml, because GitHub disables a
+# workflow with a schedule after 60 days without activity in the repository and releases have to keep
+# publishing.
 on:
   schedule:
     - cron: "17 3 * * 1"
