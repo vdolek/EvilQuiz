@@ -16,7 +16,8 @@ nastavení pro AI zvolil vlastník při založení repozitáře; proč právě t
   prostředí nainstaluje pnpm ve verzi z `package.json`, závislosti a prohlížeč pro Playwright. Na
   lokálním stroji nedělá nic a jde pustit opakovaně.
 - `.claude/launch.json` říká, jak spustit vývojový server pro náhled aplikace.
-- Repozitář nedefinuje vlastní agenty, skilly, příkazy, další hooky ani oprávnění nástrojů.
+- `.claude/settings.json` povoluje bez dotazu jen čtení pull requestů přes GitHub.
+- Repozitář nedefinuje vlastní agenty, skilly, příkazy, další hooky ani další oprávnění nástrojů.
 - Lokální stav AI se necommituje (`.gitignore`).
 
 ## Zvažované alternativy
@@ -44,4 +45,4 @@ nastavení pro AI zvolil vlastník při založení repozitáře; proč právě t
 - [.claude/launch.json](../../.claude/launch.json),
   [popis formátu](https://code.claude.com/docs/en/desktop#configure-preview-servers)
 - [.gitignore](../../.gitignore)
-- Rozhodnutí vlastníka z 2026-11-29, mimo repozitář
+- Rozhodnutí vlastníka z 2026-11-29 a 2026-12-27, mimo repozitář

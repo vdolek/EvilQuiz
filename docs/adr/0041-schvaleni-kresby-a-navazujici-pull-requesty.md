@@ -18,6 +18,8 @@ navazoval na předchozí. Vlastník 2026-12-26 zadal zapsat postup do pravidel.
 - Kresbu obrazovky na canvasu schvaluje vlastník dřív, než podle ní vznikne kód.
 - Práce, která stojí na dosud nesloučeném pull requestu, jde novým pull requestem založeným na jeho
   větvi. Každý pull request má dál jedno téma ([ADR-0043](0043-revize-pred-predanim.md)).
+- Práce nad jedno téma, nebo větší, než jde naráz zkontrolovat, končí vždy řadou pull requestů.
+  Vlastník je dostane společně v pořadí slučování.
 - Plán větší změny a skládání oprav určuje [ADR-0045](0045-plan-opravy-a-meze-samostatnosti.md).
 - Pravidla jsou v [.claude/rules/screens.md](../../.claude/rules/screens.md)
   a v [.claude/rules/github.md](../../.claude/rules/github.md).
@@ -44,4 +46,4 @@ navazoval na předchozí. Vlastník 2026-12-26 zadal zapsat postup do pravidel.
   PR #17 (`ba816d3`), PR #18 (`8aa514d`), PR #24 (`0acb1ed`), PR #25 (`02a87e4`), PR #26 (`951de22`),
   PR #27 (`09c8b84`), PR #28 (`437e854`), PR #29 (`7cedee8`), PR #30 (`de3a2a1`), PR #31 (`9856b1e`):
   popis každého říká, na který pull request navazuje
-- Zadání vlastníka z 2026-11-29, 2026-11-30 a 2026-12-26, mimo repozitář
+- Zadání vlastníka z 2026-11-29, 2026-11-30, 2026-12-26 a 2026-12-27, mimo repozitář
