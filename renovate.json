@@ -84,6 +84,20 @@
       "groupName": "Node.js"
     },
     {
+      "description": "A new major of a language, a framework or a runtime is a job of its own; it opens after a tick in the Dependency Dashboard",
+      "matchPackageNames": [
+        "@types/node",
+        "@types/react",
+        "@types/react-dom",
+        "node",
+        "react",
+        "react-dom",
+        "typescript"
+      ],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
       "description": "The application's own images are not dependencies",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/vdolek/**"],
