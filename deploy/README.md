@@ -21,7 +21,7 @@ docker run --rm -p 8080:8080 evilquiz
 - Větev `master` publikuje `ghcr.io/vdolek/evilquiz:edge` a `:master-<sha>`.
 - GitHub Release `vX.Y.Z` publikuje `:X.Y.Z`, `:X.Y`, `:X` a `:latest`.
 - Každé pondělí se `edge` sestaví znovu bez cache. Nový základní image tím nedostane: `Dockerfile` ho
-  připíná na digest a posouvá ho sloučený pull request Dependabota
+  připíná na digest a posouvá ho sloučený pull request od Renovate
   ([SHR-0028](../docs/adr/shared/SHR-0028-pripnute-zakladni-image.md)). `latest` ho dostane s dalším
   vydáním.
 

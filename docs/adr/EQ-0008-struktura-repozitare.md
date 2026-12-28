@@ -27,7 +27,7 @@ a pokynů pro AI.
 
 ## Důsledky
 
-- CI, Dockerfile, Dependabot i hook pro AI pracují se `src/` jako s pracovním adresářem.
+- CI, Dockerfile, Renovate i hook pro AI pracují se `src/` jako s pracovním adresářem.
 - Prettier a ESLint běží jen nad `src/`. V souborech mimo něj, tedy v dokumentaci, workflow
   a konfiguraci nginx, kontroluje CI jen odkazy na ADR a délku instrukcí.
 
