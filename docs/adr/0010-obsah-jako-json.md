@@ -14,6 +14,7 @@ akademie. Otázky se mezi testy opakují. Aplikace nemá server, ze kterého by 
 ## Rozhodnutí
 
 - Zdrojová PDF leží beze změny v `docs/sources/`.
+- Testy a metodika v `docs/sources/` jsou převzaté; licence repozitáře se na ně nevztahuje.
 - Data jsou v `src/app/content/`: `tests.json` (22 testů), `questions.json` (770 otázek po sloučení
   shodných, každá se seznamem testů a pozic, kde padla) a `comments.json` (komentář ke každé
   otázce). Čtou se jen přes `content.ts`.

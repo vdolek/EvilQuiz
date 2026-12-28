@@ -28,7 +28,7 @@ zapsáno není.
 ## Důsledky
 
 - Každá obrazovka se kreslí, snímá a testuje dvakrát ([ADR-0015](0015-design-canvas.md),
-  [ADR-0025](0025-snimky-v-pull-requestu.md), [ADR-0023](0023-testy.md)).
+  [SHR-0025](shared/SHR-0025-snimky-pred-a-po.md), [ADR-0023](0023-testy.md)).
 - Šířky mezi telefonem a desktopem vlastní návrh nemají.
 
 ## Zdroje

@@ -18,6 +18,8 @@ aplikace i práci offline. Dexie vybral vlastník při založení repozitáře.
   `db`, schéma se mění jen novou verzí a `localStorage` data nenese.
 - Při otevření databáze aplikace požádá prohlížeč o trvalé úložiště.
 - Export ([ADR-0056](0056-bez-exportu-dat-uzivatele.md)), import ani synchronizace dat nejsou.
+- Změna uložených dat má i `/security-review`
+  ([SHR-0002](shared/SHR-0002-pull-requesty-review-a-slucovani.md)).
 
 ## Zvažované alternativy
 

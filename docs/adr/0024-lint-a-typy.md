@@ -1,4 +1,4 @@
-# ADR-0024: Pravidla kódu vynucuje ESLint a striktní TypeScript; nález se opravuje v kódu
+# ADR-0024: Lint navíc zakazuje ruční memoizaci, importy přes `../` a výchozí exporty
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-11-29
@@ -11,24 +11,19 @@ Pravidla pro kód stála jen v pokynech pro AI. Část z nich umí zkontrolovat 
 
 ## Rozhodnutí
 
-- ESLint běží s typovými pravidly a bez tolerance varování. Formát drží Prettier.
-- Co lint zkontrolovat umí, je jeho chybou a v pokynech už nestojí: zákaz vypínat pravidla
-  komentářem, zákaz komentářů `@ts-`, zákaz ruční memoizace, zákaz importů přes `../` a zákaz
-  výchozích exportů v `app/`.
+ESLint, Prettier a opravu nálezů určuje [SHR-0022](shared/SHR-0022-lint-a-format-typescriptu.md).
+
+- Lint dále zakazuje ruční memoizaci, importy přes `../` a výchozí exporty v `app/`.
 - TypeScript má zapnuté striktní volby nad rámec `strict`.
-- Nález lintu nebo typů se opraví v kódu, nikdy uvolněním pravidla.
+- Velké verze jdou u npm v Dependabotu ve skupinách `react`, `lint` a `test`.
 
 ## Zvažované alternativy
 
-- Pravidla jen jako text v pokynech: stav před PR #9. Pravidlo, které hlídá stroj, nejde přehlédnout
-  a nezabírá místo v pokynech ([ADR-0055](0055-delka-pokynu-jen-na-soubor.md)).
-- Výjimka komentářem v kódu: konfigurace ji dělá neúčinnou.
+- Jiné varianty zapsané nejsou.
 
 ## Důsledky
 
-- Pravidlo nejde obejít v jednom souboru. Výjimka znamená změnit konfiguraci.
-- Důvod zákazu ruční memoizace je v konfiguraci: memoizuje React Compiler.
-- `code.md` nese jen to, co stroj nezkontroluje.
+- `code.md` nese jen to, co stroj nezkontroluje. Memoizuje React Compiler.
 
 ## Zdroje
 
@@ -36,4 +31,5 @@ Pravidla pro kód stála jen v pokynech pro AI. Část z nich umí zkontrolovat 
 - [src/eslint.config.ts](../../src/eslint.config.ts), [src/tsconfig.base.json](../../src/tsconfig.base.json)
 - [.claude/rules/code.md](../../.claude/rules/code.md)
 - [src/package.json](../../src/package.json): `lint`, `format:check`
+- [.github/dependabot.yml](../../.github/dependabot.yml)
 - Důvod potvrdil vlastník 2026-12-26, mimo repozitář

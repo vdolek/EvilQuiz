@@ -1,4 +1,4 @@
-# ADR-0013: Verzi sestavení ukazuje rozhraní a vrací ji `GET /version`
+# ADR-0013: Verzi sestavení ukazuje rozhraní a nginx ji vrací jako soubor
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-12-25
@@ -12,26 +12,26 @@ možnost ověřit, co je nasazené a co má uživatel v prohlížeči.
 
 ## Rozhodnutí
 
-- Sestavení nese `version`, `commit`, `committedAt` a `builtAt`. Časy jsou ISO 8601 v UTC.
-- `GET /version` je vrací jako JSON. V image je to soubor sestavení, který nginx servíruje bez cache
-  a mimo service worker. Vývojový a náhledový server vracejí stejný JSON. Lokální sestavení zná jen
-  verzi `0.0.0`, ostatní pole jsou `null`.
+Verzi, `/version` a její pole určuje [SHR-0008](shared/SHR-0008-image-verze-a-vydani.md).
+
+- V image je `/version` soubor sestavení, který nginx servíruje bez cache a mimo service worker.
+  Vývojový a náhledový server vracejí stejný JSON. Lokální sestavení zná jen verzi `0.0.0`, ostatní
+  pole jsou `null`.
 - Rozhraní ukazuje verzi malým textem vpravo dole, na telefonu na konci Přehledu nad lištou záložek.
   Klepnutí otevře dialog s commitem a daty.
-- Jak verze vzniká, říká [ADR-0027](0027-publikace-image-a-verze.md).
 - Jiné strojové rozhraní image nemá, kromě `/healthz` pro kontrolu běhu
   ([ADR-0029](0029-image-s-nginx.md)). Aplikace sama žádné API nevolá.
 
 ## Zvažované alternativy
 
-- Verze jen v rozhraní, nebo jen na adrese: PR #57 zavádí obojí. Jiné varianty zapsané nejsou.
+- Verze jen v rozhraní, nebo jen na adrese: zavedlo se obojí. Jiné varianty zapsané nejsou.
 - `/version` jako trasa aplikace: odpovídá server, ne aplikace, kterou drží service worker
   (komentář ve `vite.config.ts`, test v `smoke.spec.ts`).
 
 ## Důsledky
 
-- Každý nový image má jinou verzi a datum sestavení. Změní se tím build, takže se otevřeným klientům
-  nabídne aktualizace, i když se kód nezměnil (riziko uvedené v PR #57).
+- Každý nový image má jinou verzi nebo datum sestavení, takže se otevřeným klientům nabídne aktualizace, i když se kód
+  nezměnil (riziko uvedené v PR #57).
 - Nasazení jde ověřit dotazem na `/version`.
 
 ## Zdroje

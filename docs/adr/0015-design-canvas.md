@@ -1,4 +1,4 @@
-# ADR-0015: Každá obrazovka se nejdřív nakreslí na design canvas, jediný a závazný zdroj návrhu
+# ADR-0015: Design canvas v Claude je jediný a závazný zdroj návrhu
 
 - **Stav:** Platí
 - **Datum rozhodnutí:** 2026-12-24
@@ -7,15 +7,14 @@
 
 ## Kontext
 
-Bez knihovny komponent ([ADR-0014](0014-vlastni-komponenty.md)) potřebuje každá obrazovka vlastní
-návrh. Návrhy vznikají na design canvasu v Claude; tak to vlastník zadal 2026-11-29. Do 2026-12-24
-repozitář držel statické exporty canvasu.
+Každá obrazovka potřebuje vlastní návrh. Vlastník 2026-11-29 zadal, že návrhy vznikají na design
+canvasu v Claude. Do 2026-12-24 repozitář držel statické exporty canvasu.
 
 ## Rozhodnutí
 
-- Obrazovka se před kódem nakreslí na canvas, ve variantě pro desktop (1440 px) a pro mobil (390 px).
-- Kresbu schvaluje vlastník dřív, než podle ní vznikne kód
-  ([ADR-0041](0041-schvaleni-kresby-a-navazujici-pull-requesty.md)).
+Kresbu před kódem a její schválení určuje [SHR-0003](shared/SHR-0003-plan-kresba-a-rada-pull-requestu.md).
+
+- Návrhy vznikají na design canvasu v Claude.
 - Canvas je závazný v hodnotách. Kód ho následuje, nikdy naopak.
 - Deska, kterou nahradila novější kresba, nese v názvu předponu „Nahrazeno – “. Ostatní desky platí.
 - Repozitář návrhy ani jejich exporty nedrží. Jediným zdrojem je canvas.
@@ -29,9 +28,8 @@ repozitář držel statické exporty canvasu.
 ## Důsledky
 
 - Návrh není v repozitáři ani v jeho historii. Kdo nemá přístup ke canvasu, vidí jen kód a snímky
-  v pull requestech ([ADR-0025](0025-snimky-v-pull-requestu.md)).
+  v pull requestech ([SHR-0025](shared/SHR-0025-snimky-pred-a-po.md)).
 - Canvas je jediná kopie návrhů. Jeho záloha určená není.
-- Změna obrazovky má tři kroky: kresba na canvasu, schválení vlastníka, kód.
 
 ## Zdroje
 
