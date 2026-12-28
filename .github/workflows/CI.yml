@@ -77,3 +77,28 @@ jobs:
           name: playwright-report
           path: src/playwright-report/
           retention-days: 14
+
+  # Builds the image and starts it, so a broken Dockerfile or base image fails the pull request.
+  # Publishes nothing.
+  image:
+    name: Build and start the image
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the image
+        run: docker build --tag app:ci .
+
+      - name: Start the application and ask whether it answers
+        run: |
+          docker run --detach --name app --publish 127.0.0.1:8080:8080 app:ci
+          curl --fail --silent --show-error --max-time 5 --retry 30 --retry-delay 2 --retry-all-errors \
+            --output /dev/null http://127.0.0.1:8080/healthz || { docker logs app; exit 1; }
