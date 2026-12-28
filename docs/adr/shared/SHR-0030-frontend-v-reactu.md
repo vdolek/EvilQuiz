@@ -30,7 +30,7 @@ Stack vybral vlastník. Důvody jednotlivých voleb zapsané nejsou, s výjimkou
 
 ## Důsledky
 
-- Povýšení TypeScriptu čeká na `typescript-eslint`. Dependabot ho navrhne jako samostatný pull
+- Povýšení TypeScriptu čeká na `typescript-eslint`. Renovate ho navrhne jako samostatný pull
   request.
 - Verzi pnpm z `packageManager` čtou CI, `Dockerfile` i hook pro AI. Verzi z `.node-version` čte CI;
   image má Node.js ve svém tagu, takže se verze mění na obou místech.
