@@ -35,8 +35,9 @@ Aplikace nemá žádnou proměnnou prostředí ani tajemství. `.env` pro Compos
 ## Výměna klíčů a tokenů
 
 Mění se jen při podezření na únik nebo při vypršení
-([SHR-0013](../docs/adr/shared/SHR-0013-zranitelnosti-a-klice.md)). Workflow používají dva tokeny.
-Aplikace, image ani `deploy/.env` žádný klíč nemají a stažení image přihlášení nepotřebuje.
+([SHR-0013](../docs/adr/shared/SHR-0013-zranitelnosti-a-klice.md)). Workflow používají dva tokeny
+a klíč GitHub App. Aplikace, image ani `deploy/.env` žádný klíč nemají a stažení image přihlášení
+nepotřebuje.
 
 ### `DOCKER_HOME_TOKEN`
 
@@ -62,10 +63,22 @@ Co se rozbije: od smazání nebo vypršení starého tokenu do uložení nového
 publikují dál a nasazené verze běží. Zmeškané nasazení se dožene ručním spuštěním workflow s verzí
 `edge` nebo s číslem vydání bez `v`.
 
+### `AUTOMERGE_APP_PRIVATE_KEY`
+
+Privátní klíč GitHub App, přes kterou workflow `Renovate merge` slučuje pull requesty. Je to secret
+prostředí `automerge` a vedle něj je variable `AUTOMERGE_APP_CLIENT_ID`. Prostředí povoluje jen větev
+`master`.
+
+V nastavení App vygenerujte nový klíč (_Generate a private key_), nahraďte jím secret v každém
+prostředí `automerge`, které App používá, a starý klíč zrušte. Při úniku zrušte starý hned po
+vygenerování nového, až potom měňte secrety. Dokud secret neplatí, pull requesty od Renovate se samy
+neslučují.
+
 ### `GITHUB_TOKEN`
 
 GitHub ho vydá každému jobu a po jeho skončení zneplatní. Nikde se neukládá a ručně se nemění. Workflow
-`Docker` se jím přihlašuje do GHCR, workflow `Agent state` jím mění štítky a píše komentáře.
+`Docker` se jím přihlašuje do GHCR, workflow `Agent state` jím mění štítky a píše komentáře
+a workflow `Renovate merge` jím čte kontroly.
 
 ## Reverzní proxy
 
