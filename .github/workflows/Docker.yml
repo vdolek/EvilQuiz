@@ -121,7 +121,7 @@ jobs:
             SOURCE_DATE=${{ steps.info.outputs.source-date }}
             BUILD_DATE=${{ steps.info.outputs.build-date }}
           # A release builds without the shared cache, which any workflow of the repository can write; the weekly
-          # build reads none, so no cached layer keeps an old package.
+          # build reads none, so it builds every layer from scratch.
           pull: true
           no-cache: ${{ inputs.clean == true }}
           cache-from: ${{ github.ref_type != 'tag' && !inputs.clean && 'type=gha' || '' }}
