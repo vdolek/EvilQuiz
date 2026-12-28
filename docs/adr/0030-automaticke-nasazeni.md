@@ -19,7 +19,8 @@ produkce, kterou vlastník skutečně používá.
 - `edge` jde na staging, vydání do produkce. Mezi vydáním a nasazením není další
   schválení.
 - Tento repozitář nasazení jen spouští. Prostředí, proxy ani doménu nepopisuje.
-- Workflow jde spustit i ručně se zvolenou verzí.
+- Workflow jde spustit i ručně se zvolenou verzí, jen z větve `master`
+  ([ADR-0061](0061-token-nasazeni-v-prostredi.md)).
 
 ## Zvažované alternativy
 

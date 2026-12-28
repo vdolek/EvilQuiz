@@ -7,8 +7,8 @@
 
 ## Kontext
 
-Nasazení spouští token uložený v secrets GitHubu ([ADR-0022](0022-opravneni-workflow.md)). Kdy a jak se
-mění, zapsáno nebylo. Důvod rozhodnutí zapsaný není.
+Nasazení spouští token uložený v secrets GitHubu ([ADR-0061](0061-token-nasazeni-v-prostredi.md)). Kdy
+a jak se mění, zapsáno nebylo. Důvod rozhodnutí zapsaný není.
 
 ## Rozhodnutí
 
