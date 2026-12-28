@@ -13,7 +13,8 @@ Vzhled obrazovek nehlídají testy ([ADR-0023](0023-testy.md)) a návrh není v 
 ## Rozhodnutí
 
 - Pull request, který mění obrazovku, nese snímek každé změněné obrazovky ve velikosti pro desktop
-  a pro mobil.
+  a pro mobil. Stav před změnou a místo v popisu určuje
+  [ADR-0059](0059-snimky-pred-a-po.md).
 - Snímky pořizuje skript z produkčního buildu. Selže, když stránka vyhodí chybu.
 - Obrázky nejsou součástí diffu. Leží na osiřelé větvi `docs/images` a tělo pull requestu na ně
   odkazuje přes větev, ne přes commit.
