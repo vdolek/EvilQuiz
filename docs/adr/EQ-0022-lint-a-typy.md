@@ -15,7 +15,7 @@ ESLint, Prettier a opravu nálezů určuje [SHR-0022](shared/SHR-0022-lint-a-for
 
 - Lint dále zakazuje ruční memoizaci, importy přes `../` a výchozí exporty v `app/`.
 - TypeScript má zapnuté striktní volby nad rámec `strict`.
-- Velké verze jdou u npm v Dependabotu ve skupinách `react`, `lint` a `test`.
+- Velké verze jdou u npm v Renovate ve skupinách `React`, `lint` a `test`.
 
 ## Zvažované alternativy
 
@@ -31,5 +31,5 @@ ESLint, Prettier a opravu nálezů určuje [SHR-0022](shared/SHR-0022-lint-a-for
 - [src/eslint.config.ts](../../src/eslint.config.ts), [src/tsconfig.base.json](../../src/tsconfig.base.json)
 - [.claude/rules/code.md](../../.claude/rules/code.md)
 - [src/package.json](../../src/package.json): `lint`, `format:check`
-- [.github/dependabot.yml](../../.github/dependabot.yml)
+- [renovate.json](../../renovate.json)
 - Důvod potvrdil vlastník 2026-12-26, mimo repozitář
