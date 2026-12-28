@@ -38,15 +38,19 @@ ani `deploy/.env` žádný klíč nemají a stažení image přihlášení nepot
 
 ### `DOCKER_HOME_TOKEN`
 
-Fine-grained personal access token v secrets tohoto repozitáře (Settings → Secrets and variables →
-Actions). Workflow `Update docker-home` jím spouští nasazení v cílovém repozitáři, který je uvedený
-v [docker-home.yml](../.github/workflows/docker-home.yml).
+Fine-grained personal access token v secrets prostředí `docker-home` tohoto repozitáře (Settings →
+Environments → docker-home). Workflow `Update docker-home` jím spouští nasazení v cílovém repozitáři,
+který je uvedený v [docker-home.yml](../.github/workflows/docker-home.yml).
+
+Prostředí zakládá vlastník ručně a povoluje v něm jen větev `master` (Deployment branches and tags →
+Selected branches and tags → `master`). Secret repozitáře stejného jména existovat nesmí: přečetl by
+ho workflow z kterékoli větve ([ADR-0061](../docs/adr/0061-token-nasazeni-v-prostredi.md)).
 
 Při podezření na únik nejdřív starý token smažte (krok 4). Jinak se maže až po ověření nového.
 
 1. Na GitHubu v Settings → Developer settings → Personal access tokens → Fine-grained tokens
    vytvořte nový token: přístup jen k cílovému repozitáři, oprávnění _Actions: Read and write_.
-2. Vložte ho jako novou hodnotu secretu `DOCKER_HOME_TOKEN`.
+2. Vložte ho jako novou hodnotu secretu `DOCKER_HOME_TOKEN` v prostředí `docker-home`.
 3. Spusťte ručně workflow `Update docker-home` z větve `master` s verzí `edge`. Úspěšný běh token
    ověří a znovu spustí nasazení `edge` na staging.
 4. Smažte starý token.

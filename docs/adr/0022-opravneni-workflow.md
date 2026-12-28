@@ -16,8 +16,8 @@ Workflow sestavují kód z pull requestů a publikují image do veřejného regi
   `pull-requests: write`, `issues: write` a `checks: read` ([ADR-0044](0044-stitky-stavu-pull-requestu.md)).
 - Každý checkout má `persist-credentials: false`.
 - Publikovaný image dostane attestation o původu sestavení, uloženou na GitHubu.
-- Nasazení spouští token ze secretu, omezený na spouštění akcí
-  ([ADR-0030](0030-automaticke-nasazeni.md)).
+- Nasazení spouští token omezený na spouštění akcí ([ADR-0030](0030-automaticke-nasazeni.md)). Kde je
+  uložený, určuje [ADR-0061](0061-token-nasazeni-v-prostredi.md).
 
 ## Zvažované alternativy
 
