@@ -12,7 +12,7 @@ Served as static files by nginx from the Docker image.
 `src/` is the application project: `package.json`, the tool configurations, `index.html`, `public/`
 and the code. Everything outside it belongs to the repository as a whole.
 
-- `src/app/main.tsx` mounts the router and the PWA update prompt.
+- `src/app/main.tsx` mounts the router and installs the automatic PWA update.
 - `src/app/shell/` the routes, the layout, the route error page and the error dialog.
 - `src/app/pages/` one component per route.
 - `src/app/components/eq/` the `Eq` primitives every screen is built from.

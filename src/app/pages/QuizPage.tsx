@@ -50,6 +50,7 @@ import {
   scoreQuiz,
 } from '@/practice/practice';
 import { leftToFocus } from '@/practice/keys';
+import { useUpdateHold } from '@/pwa/updateHold';
 
 const questionById = new Map(questions.map((question) => [question.id, question]));
 const commentById = new Map(comments.map((comment) => [comment.id, comment]));
@@ -304,6 +305,7 @@ export function QuizPage() {
     }
   });
   const running = quiz !== undefined;
+  useUpdateHold(running || finishing);
   useEffect(() => {
     if (!running) {
       return;

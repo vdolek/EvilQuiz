@@ -30,8 +30,9 @@ Verzi, `/version` a její pole určuje [SHR-0008](shared/SHR-0008-image-verze-a-
 
 ## Důsledky
 
-- Každý nový image má jinou verzi nebo datum sestavení, takže se otevřeným klientům nabídne aktualizace, i když se kód
-  nezměnil (riziko uvedené v PR #57).
+- Každý nový image má jinou verzi nebo datum sestavení, takže se otevření klienti
+  aktualizují, i když se kód nezměnil (riziko uvedené v PR #57,
+  [EQ-0034](EQ-0034-automaticka-aktualizace.md)).
 - Nasazení jde ověřit dotazem na `/version`.
 
 ## Zdroje

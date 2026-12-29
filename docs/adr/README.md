@@ -69,7 +69,7 @@ Oblast určuje téma rozhodnutí, ne místo, kde se projeví:
 | [EQ-0004](EQ-0004-cvicny-test.md) | Cvičný test se řídí metodikou hodnocení písemného testu | Produkt a rozsah | 2026-11-30 | Platí |
 | [EQ-0005](EQ-0005-vyrazene-a-tezke-otazky.md) | Otázky se z testování vyřazují a jako těžké označují jen ručně | Produkt a rozsah | 2026-12-03 | Platí |
 | [EQ-0006](EQ-0006-spa-bez-backendu.md) | Aplikace je jednostránková, bez backendu, a servíruje se jako statické soubory | Architektura | 2026-11-29 | Platí |
-| [EQ-0007](EQ-0007-pwa-a-offline.md) | Aplikace je instalovatelná PWA, funguje offline a novou verzi nabízí výzvou | Architektura | 2026-11-30 | Platí |
+| [EQ-0007](EQ-0007-pwa-a-offline.md) | Aplikace je instalovatelná PWA a funguje offline | Architektura | 2026-11-30 | Platí |
 | [EQ-0008](EQ-0008-struktura-repozitare.md) | Projekt aplikace žije v `src/`, kořen patří repozitáři jako celku | Architektura | 2026-11-29 | Platí |
 | [EQ-0009](EQ-0009-obsah-jako-json.md) | Otázky a komentáře jsou statický JSON v balíčku aplikace | Data | 2026-11-29 | Platí |
 | [EQ-0010](EQ-0010-indexeddb-a-dexie.md) | Uživatelská data žijí jen v IndexedDB a čtou se přes datovou vrstvu nad Dexie | Data | 2026-11-29 | Platí |
@@ -92,6 +92,7 @@ Oblast určuje téma rozhodnutí, ne místo, kde se projeví:
 | [EQ-0031](EQ-0031-nejprisnejsi-bezpecnostni-hlavicky.md) | Bezpečnostní hlavičky posílá nginx v image ze souboru `security-headers.inc` | Bezpečnost a přihlášení | 2026-12-27 | Platí |
 | [EQ-0032](EQ-0032-bez-exportu-dat-uzivatele.md) | Aplikace záměrně nenabízí export dat uživatele | Data | 2026-12-28 | Platí |
 | [EQ-0033](EQ-0033-okno-pro-necekane-chyby.md) | Okno pro nečekané chyby nemá variantu pro API a otevře ho i neúspěšný zápis do databáze | Frontend a UI | 2026-12-28 | Platí |
+| [EQ-0034](EQ-0034-automaticka-aktualizace.md) | Aplikace se aktualizuje sama, jakmile není na obrazovce kvíz ani cvičný test | Architektura | 2026-12-29 | Platí |
 
 ### Zrušená a nahrazená
 
