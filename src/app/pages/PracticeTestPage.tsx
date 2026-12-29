@@ -49,6 +49,7 @@ import {
   testCounts,
   type TestItem,
 } from '@/practice/practice';
+import { useUpdateHold } from '@/pwa/updateHold';
 
 const resultPage = 10;
 const plural = new Intl.PluralRules('cs');
@@ -93,6 +94,8 @@ export function PracticeTestPage() {
         ? { items: storedItems, answers: stored.answers, current: stored.current, startedAt: stored.startedAt }
         : undefined;
   const running = test !== undefined && test.submittedAt === undefined;
+  // Also while a submitted test is being stored.
+  useUpdateHold(test !== undefined);
 
   function update(next: Test) {
     setLocal(next);

@@ -3,11 +3,14 @@ import { EqButton } from '@/components/eq/EqButton';
 import { EqDialog } from '@/components/eq/EqDialog';
 import { EqErrorReport } from '@/components/eq/EqErrorReport';
 import { EqIcon } from '@/components/eq/EqIcon';
+import { useUpdateHold } from '@/pwa/updateHold';
 import { reportText } from '@/shell/errorReport';
 import { dismissUnexpectedError, unexpectedError } from '@/shell/unexpectedError';
 
 export function ErrorDialog() {
   const report = useSyncExternalStore(unexpectedError.subscribe, unexpectedError.get);
+  // The report lives only in memory.
+  useUpdateHold(report !== null);
 
   return (
     <EqDialog
