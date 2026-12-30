@@ -22,10 +22,10 @@ export interface RunningTest {
 }
 
 /**
- * The questions of a quiz: every one, those without an answer, the last answered wrong, the hard ones, or the wrong
- * ones of an ended quiz.
+ * The questions of a quiz: every one, those without an answer, the last answered wrong, those ever answered wrong, the
+ * hard ones, or the wrong ones of an ended quiz.
  */
-export type QuizMode = 'all' | 'unanswered' | 'mistakes' | 'hard' | 'round';
+export type QuizMode = 'all' | 'unanswered' | 'mistakes' | 'everWrong' | 'hard' | 'round';
 
 /** The quiz in progress, the only row: its settings and every question shown so far, oldest first. */
 export interface RunningQuiz {

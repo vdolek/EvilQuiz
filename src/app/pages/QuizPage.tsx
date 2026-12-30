@@ -33,7 +33,7 @@ import { EqTile } from '@/components/eq/EqTile';
 import { EqTileGroup } from '@/components/eq/EqTileGroup';
 import { EqVisible } from '@/components/eq/EqVisible';
 import { categories, categoryById, comments, questions, type CategoryId, type Question } from '@/content/content';
-import { addAnswers, useLastAnswers } from '@/data/answers';
+import { addAnswers, useEverWrong, useLastAnswers } from '@/data/answers';
 import type { QuizMode, RunningQuiz } from '@/data/db';
 import { excludeQuestion, useExcluded } from '@/data/exclusions';
 import { markHard, useHard } from '@/data/hardQuestions';
@@ -145,13 +145,17 @@ export function QuizPage() {
   const [finishing, setFinishing] = useState(false);
   const stored = useRunningQuiz();
   const last = useLastAnswers();
+  const everWrong = useEverWrong();
   const excluded = useExcluded();
   const hard = useHard();
   const results = useQuizResults();
   const [resultsShown, setResultsShown] = useState(resultPage);
 
+  // Drawing from data still loading would find an empty pool and end the quiz.
+  const loaded = last !== undefined && everWrong !== undefined && excluded !== undefined && hard !== undefined;
+  const waiting = stored && stored.startedAt !== ended ? stored : undefined;
   // A quiz left running before a reload or a visit to another page goes on where it was.
-  const quiz = local ?? (stored && stored.startedAt !== ended ? fromStored(stored) : undefined);
+  const quiz = local ?? (loaded && waiting ? fromStored(waiting) : undefined);
 
   const lastRight = (id: string, results?: Map<string, boolean>) => results?.get(id) ?? last?.get(id)?.correct;
   const included = (id: string, sessionExcluded?: Set<string>) => !excluded?.has(id) && !sessionExcluded?.has(id);
@@ -164,6 +168,9 @@ export function QuizPage() {
         return results?.has(id) ? !results.get(id) : last?.has(id) === false;
       case 'mistakes':
         return lastRight(id, results) === false;
+      case 'everWrong':
+        // A question of this quiz stays until answered right.
+        return results?.has(id) ? !results.get(id) : everWrong?.has(id) === true;
       case 'hard':
         return hard?.has(id) === true;
       case 'round':
@@ -305,7 +312,7 @@ export function QuizPage() {
     }
   });
   const running = quiz !== undefined;
-  useUpdateHold(running || finishing);
+  useUpdateHold(running || finishing || (waiting !== undefined && !loaded));
   useEffect(() => {
     if (!running) {
       return;
@@ -320,15 +327,16 @@ export function QuizPage() {
     return null;
   }
   if (quiz === undefined) {
-    if (stored === undefined) {
+    if (stored === undefined || !loaded) {
       return null;
     }
     const allSelected = selected.length === categories.length;
     const unanswered = poolOf(selected, 'unanswered').length;
-    const mistakes = last === undefined ? 0 : poolOf(selected, 'mistakes').length;
+    const mistakes = poolOf(selected, 'mistakes').length;
+    const everWrongCount = poolOf(selected, 'everWrong').length;
     const hardCount = poolOf(selected, 'hard').length;
     const all = questions.filter((question) => selected.includes(question.category) && included(question.id)).length;
-    const pool = { all, unanswered, mistakes, hard: hardCount }[mode];
+    const pool = { all, unanswered, mistakes, everWrong: everWrongCount, hard: hardCount }[mode];
     const scored = results?.map((result) => ({ result, score: scoreQuiz(result.steps) }));
     const answeredRight = scored?.reduce((sum, { score }) => sum + score.right, 0) ?? 0;
     const answeredTotal = scored?.reduce((sum, { score }) => sum + score.total, 0) ?? 0;
@@ -435,6 +443,16 @@ export function QuizPage() {
             <EqTile
               type="radio"
               name="rezim"
+              label="Jen někdy chybné"
+              detail={`${String(everWrongCount)} s aspoň jednou chybnou odpovědí`}
+              checked={mode === 'everWrong'}
+              onChange={() => {
+                setMode('everWrong');
+              }}
+            />
+            <EqTile
+              type="radio"
+              name="rezim"
               label="Jen těžké"
               detail={hardDetail}
               checked={mode === 'hard'}
@@ -452,7 +470,7 @@ export function QuizPage() {
           >
             <EqButton
               size="lg"
-              disabled={last === undefined || excluded === undefined || hard === undefined || pool === 0}
+              disabled={pool === 0}
               onClick={() => {
                 const first = drawn({
                   categories: selected,

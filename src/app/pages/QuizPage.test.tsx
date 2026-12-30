@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { questions, type Question } from '@/content/content';
@@ -94,6 +94,81 @@ describe('QuizPage', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Výsledek kvízu' })).toBeInTheDocument();
     expect(screen.getByText(exhaustedText)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Procvičit chyby z tohoto kola' })).not.toBeInTheDocument();
+  });
+
+  it('asks the questions ever answered wrong until each is answered right', async () => {
+    const [mistake, other] = questions.slice(5, 7) as [Question, Question];
+    const wrong = (mistake.correct + 1) % 4;
+    await addAnswers([
+      { questionId: mistake.id, chosen: wrong, correct: false, mode: 'test' },
+      { questionId: other.id, chosen: other.correct, correct: true, mode: 'test' },
+    ]);
+    await addAnswers([{ questionId: mistake.id, chosen: mistake.correct, correct: true, mode: 'quiz' }]);
+    renderAt('/kviz');
+
+    fireEvent.click(await screen.findByRole('radio', { name: /Jen někdy chybné/ }));
+    expect(await screen.findByText('1 s aspoň jednou chybnou odpovědí')).toBeInTheDocument();
+    await start();
+
+    expect(main().getByRole('heading', { level: 1, name: mistake.text })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: key(mistake, wrong) });
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(main().getByRole('heading', { level: 1, name: mistake.text })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: key(mistake, mistake.correct) });
+    fireEvent.keyDown(window, { key: 'Enter' });
+
+    expect(await screen.findByText(exhaustedText)).toBeInTheDocument();
+  });
+
+  it('does not end a stored quiz by a key pressed while the answers load', async () => {
+    const [done, left] = questions.slice(5, 7) as [Question, Question];
+    await addAnswers(
+      [done, left].map((question) => ({
+        questionId: question.id,
+        chosen: (question.correct + 1) % 4,
+        correct: false,
+        mode: 'test' as const,
+      })),
+    );
+    await db.runningQuizzes.put({
+      id: 'running',
+      categories: [done.category, left.category],
+      mode: 'everWrong',
+      steps: [{ questionId: done.id, order: optionOrder(done, () => 0), chosen: done.correct }],
+      position: 0,
+      due: [],
+      excluded: [],
+      exhausted: false,
+      startedAt: Date.now(),
+    });
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const filter = db.answers.filter.bind(db.answers);
+    const spy = vi.spyOn(db.answers, 'filter').mockImplementation((matching) => {
+      const collection = filter(matching);
+      const toArray = collection.toArray.bind(collection);
+      collection.toArray = (() => gate.then(() => toArray())) as typeof collection.toArray;
+      return collection;
+    });
+    renderAt('/kviz');
+    await waitFor(() => {
+      expect(spy).toHaveBeenCalled();
+    });
+    // Time for the other queries to resolve.
+    await act(() => new Promise((resolve) => setTimeout(resolve, 100)));
+
+    fireEvent.keyDown(window, { key: 'Enter' });
+    release();
+
+    await screen.findByRole('button', { name: /Další otázka/ });
+    // The key listener may be added after the button shows.
+    await waitFor(() => {
+      fireEvent.keyDown(window, { key: 'Enter' });
+      expect(main().getByRole('heading', { level: 1, name: left.text })).toBeInTheDocument();
+    });
+    expect(screen.queryByText(exhaustedText)).not.toBeInTheDocument();
   });
 
   it('asks only the unanswered questions and brings a wrong one back until it is right', async () => {
