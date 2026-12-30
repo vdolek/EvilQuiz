@@ -151,8 +151,11 @@ export function QuizPage() {
   const results = useQuizResults();
   const [resultsShown, setResultsShown] = useState(resultPage);
 
+  // Drawing from data still loading would find an empty pool and end the quiz.
+  const loaded = last !== undefined && everWrong !== undefined && excluded !== undefined && hard !== undefined;
+  const waiting = stored && stored.startedAt !== ended ? stored : undefined;
   // A quiz left running before a reload or a visit to another page goes on where it was.
-  const quiz = local ?? (stored && stored.startedAt !== ended ? fromStored(stored) : undefined);
+  const quiz = local ?? (loaded && waiting ? fromStored(waiting) : undefined);
 
   const lastRight = (id: string, results?: Map<string, boolean>) => results?.get(id) ?? last?.get(id)?.correct;
   const included = (id: string, sessionExcluded?: Set<string>) => !excluded?.has(id) && !sessionExcluded?.has(id);
@@ -309,7 +312,7 @@ export function QuizPage() {
     }
   });
   const running = quiz !== undefined;
-  useUpdateHold(running || finishing);
+  useUpdateHold(running || finishing || (waiting !== undefined && !loaded));
   useEffect(() => {
     if (!running) {
       return;
@@ -324,12 +327,12 @@ export function QuizPage() {
     return null;
   }
   if (quiz === undefined) {
-    if (stored === undefined) {
+    if (stored === undefined || !loaded) {
       return null;
     }
     const allSelected = selected.length === categories.length;
     const unanswered = poolOf(selected, 'unanswered').length;
-    const mistakes = last === undefined ? 0 : poolOf(selected, 'mistakes').length;
+    const mistakes = poolOf(selected, 'mistakes').length;
     const everWrongCount = poolOf(selected, 'everWrong').length;
     const hardCount = poolOf(selected, 'hard').length;
     const all = questions.filter((question) => selected.includes(question.category) && included(question.id)).length;
@@ -467,13 +470,7 @@ export function QuizPage() {
           >
             <EqButton
               size="lg"
-              disabled={
-                last === undefined ||
-                everWrong === undefined ||
-                excluded === undefined ||
-                hard === undefined ||
-                pool === 0
-              }
+              disabled={pool === 0}
               onClick={() => {
                 const first = drawn({
                   categories: selected,
