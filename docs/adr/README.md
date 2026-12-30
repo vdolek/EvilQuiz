@@ -65,7 +65,7 @@ Oblast určuje téma rozhodnutí, ne místo, kde se projeví:
 | --- | --- | --- | --- | --- |
 | [EQ-0001](EQ-0001-ucel-a-rozsah.md) | Aplikace slouží k procvičování otázek z minulých písemných testů na právní čekatele | Produkt a rozsah | 2026-11-29 | Platí |
 | [EQ-0002](EQ-0002-oficialni-odpoved.md) | Správná je vždy oficiální odpověď, na zastaralou nebo spornou upozorní komentář | Produkt a rozsah | 2026-11-29 | Platí |
-| [EQ-0003](EQ-0003-nekonecny-kviz.md) | Kvíz je nekonečný, otázky vybírá váženě a chybnou vrací | Produkt a rozsah | 2026-12-24 | Platí |
+| [EQ-0003](EQ-0003-nekonecny-kviz.md) | Kvíz je nekonečný, otázky vybírá váženě a chybnou vrací | Produkt a rozsah | 2026-12-30 | Platí |
 | [EQ-0004](EQ-0004-cvicny-test.md) | Cvičný test se řídí metodikou hodnocení písemného testu | Produkt a rozsah | 2026-11-30 | Platí |
 | [EQ-0005](EQ-0005-vyrazene-a-tezke-otazky.md) | Otázky se z testování vyřazují a jako těžké označují jen ručně | Produkt a rozsah | 2026-12-03 | Platí |
 | [EQ-0006](EQ-0006-spa-bez-backendu.md) | Aplikace je jednostránková, bez backendu, a servíruje se jako statické soubory | Architektura | 2026-11-29 | Platí |

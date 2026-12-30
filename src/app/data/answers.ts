@@ -54,6 +54,14 @@ export function useLastAnswers() {
   });
 }
 
+/** The ids of the questions with at least one wrong answer; undefined while loading. */
+export function useEverWrong() {
+  return useLiveQuery(async () => {
+    const wrong = await db.answers.filter((answer) => !answer.correct).toArray();
+    return new Set(wrong.map((answer) => answer.questionId));
+  });
+}
+
 /** Questions answered and the right last answers among them. */
 export interface Tally {
   answered: number;

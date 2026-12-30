@@ -33,7 +33,7 @@ import { EqTile } from '@/components/eq/EqTile';
 import { EqTileGroup } from '@/components/eq/EqTileGroup';
 import { EqVisible } from '@/components/eq/EqVisible';
 import { categories, categoryById, comments, questions, type CategoryId, type Question } from '@/content/content';
-import { addAnswers, useLastAnswers } from '@/data/answers';
+import { addAnswers, useEverWrong, useLastAnswers } from '@/data/answers';
 import type { QuizMode, RunningQuiz } from '@/data/db';
 import { excludeQuestion, useExcluded } from '@/data/exclusions';
 import { markHard, useHard } from '@/data/hardQuestions';
@@ -145,6 +145,7 @@ export function QuizPage() {
   const [finishing, setFinishing] = useState(false);
   const stored = useRunningQuiz();
   const last = useLastAnswers();
+  const everWrong = useEverWrong();
   const excluded = useExcluded();
   const hard = useHard();
   const results = useQuizResults();
@@ -164,6 +165,9 @@ export function QuizPage() {
         return results?.has(id) ? !results.get(id) : last?.has(id) === false;
       case 'mistakes':
         return lastRight(id, results) === false;
+      case 'everWrong':
+        // A question of this quiz stays until answered right.
+        return results?.has(id) ? !results.get(id) : everWrong?.has(id) === true;
       case 'hard':
         return hard?.has(id) === true;
       case 'round':
@@ -326,9 +330,10 @@ export function QuizPage() {
     const allSelected = selected.length === categories.length;
     const unanswered = poolOf(selected, 'unanswered').length;
     const mistakes = last === undefined ? 0 : poolOf(selected, 'mistakes').length;
+    const everWrongCount = poolOf(selected, 'everWrong').length;
     const hardCount = poolOf(selected, 'hard').length;
     const all = questions.filter((question) => selected.includes(question.category) && included(question.id)).length;
-    const pool = { all, unanswered, mistakes, hard: hardCount }[mode];
+    const pool = { all, unanswered, mistakes, everWrong: everWrongCount, hard: hardCount }[mode];
     const scored = results?.map((result) => ({ result, score: scoreQuiz(result.steps) }));
     const answeredRight = scored?.reduce((sum, { score }) => sum + score.right, 0) ?? 0;
     const answeredTotal = scored?.reduce((sum, { score }) => sum + score.total, 0) ?? 0;
@@ -435,6 +440,16 @@ export function QuizPage() {
             <EqTile
               type="radio"
               name="rezim"
+              label="Jen někdy chybné"
+              detail={`${String(everWrongCount)} s aspoň jednou chybnou odpovědí`}
+              checked={mode === 'everWrong'}
+              onChange={() => {
+                setMode('everWrong');
+              }}
+            />
+            <EqTile
+              type="radio"
+              name="rezim"
               label="Jen těžké"
               detail={hardDetail}
               checked={mode === 'hard'}
@@ -452,7 +467,13 @@ export function QuizPage() {
           >
             <EqButton
               size="lg"
-              disabled={last === undefined || excluded === undefined || hard === undefined || pool === 0}
+              disabled={
+                last === undefined ||
+                everWrong === undefined ||
+                excluded === undefined ||
+                hard === undefined ||
+                pool === 0
+              }
               onClick={() => {
                 const first = drawn({
                   categories: selected,

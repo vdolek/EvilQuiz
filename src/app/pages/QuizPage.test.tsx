@@ -96,6 +96,30 @@ describe('QuizPage', () => {
     expect(screen.queryByRole('button', { name: 'Procvičit chyby z tohoto kola' })).not.toBeInTheDocument();
   });
 
+  it('asks the questions ever answered wrong until each is answered right', async () => {
+    const [mistake, other] = questions.slice(5, 7) as [Question, Question];
+    const wrong = (mistake.correct + 1) % 4;
+    await addAnswers([
+      { questionId: mistake.id, chosen: wrong, correct: false, mode: 'test' },
+      { questionId: other.id, chosen: other.correct, correct: true, mode: 'test' },
+    ]);
+    await addAnswers([{ questionId: mistake.id, chosen: mistake.correct, correct: true, mode: 'quiz' }]);
+    renderAt('/kviz');
+
+    fireEvent.click(await screen.findByRole('radio', { name: /Jen někdy chybné/ }));
+    expect(await screen.findByText('1 s aspoň jednou chybnou odpovědí')).toBeInTheDocument();
+    await start();
+
+    expect(main().getByRole('heading', { level: 1, name: mistake.text })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: key(mistake, wrong) });
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(main().getByRole('heading', { level: 1, name: mistake.text })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: key(mistake, mistake.correct) });
+    fireEvent.keyDown(window, { key: 'Enter' });
+
+    expect(await screen.findByText(exhaustedText)).toBeInTheDocument();
+  });
+
   it('asks only the unanswered questions and brings a wrong one back until it is right', async () => {
     const [wrong, right, ...answered] = questions as [Question, Question, ...Question[]];
     await addAnswers(

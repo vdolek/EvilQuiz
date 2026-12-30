@@ -167,6 +167,7 @@ export const quizModeNames = {
   all: 'Všechny otázky',
   unanswered: 'Jen nezodpovězené',
   mistakes: 'Jen chyby',
+  everWrong: 'Jen někdy chybné',
   hard: 'Jen těžké',
   round: 'Chyby z kola',
 } as const;
