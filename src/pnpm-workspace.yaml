@@ -2,4 +2,4 @@ savePrefix: ''
 
 overrides:
   # workbox-build asks for the vulnerable glob 11; drop this once it accepts 14 or later
-  workbox-build>glob: ^14.0.9
+  workbox-build>glob: ^15.0.0
